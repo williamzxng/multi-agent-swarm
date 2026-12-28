@@ -1,0 +1,25 @@
+--- a/lib/server/pipeline.ts
++++ b/lib/server/pipeline.ts
+@@ -1,4 +1,3 @@
+-import { checkGroup } from "./tools/group-checks.ts";
+ import { groupMath, grounded as groundedFormula, recover, template, type Rule } from "./group-math.ts";
+ import { providerLimit } from "./provider-limits.ts";
+ import { partitions } from "../partitions.ts";
+@@ -197,17 +196,6 @@
+       if ((name === "Writer" || candidateLog) && report) {
+         try {
+           if (jobs && !grounded(parsed.data)) return fail("A quote or citation could not be verified. This output was discarded.");
+-          if (jobs && batch) {
+-            const field = jobs[batch-1].field;
+-            const checked = checkGroup(question, evidence);
+-            if (checked && !report.sections[0].text.startsWith(field+"="+checked.value+". ")) {
+-              const text=field+"="+checked.value+". "+checked.method;
+-              const references=checked.references;
+-              report.sections=[{heading:field,text,references}];
+-              report.summary={text:field,references};
+-              recovery=field+" · Recomputed from the units and quantities in the cited records.";
+-            }
+-          }
+           Object.assign(report, resolveReport(report, evidence, calculations));
+           if (jobs && batch && calculations.length === 1) {
+             const math = groupMath(evidence, question);

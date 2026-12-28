@@ -1,0 +1,1538 @@
+{
+  "results": [
+    {
+      "id": "settlement",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2439,
+      "calls": 1,
+      "report": {
+        "title": "April online sales ledger reconciliation",
+        "summary": {
+          "text": "The final April online ledger settles to 8 retained orders after removing the voided IDs and applying only the final April refunds; the same reconciliation produces 2017 net credits and a 1875 credit payout after the 7% fee and rounding down.",
+          "references": [
+            1,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Count=8. Distinct orders after voids include A11, A13, A14, A15, A16, A17, A19, A20.",
+            "references": [
+              1,
+              4,
+              6,
+              8
+            ],
+            "heading": "Count"
+          },
+          {
+            "text": "Net=2017. Sum each retained amount once and subtract final refunds. 145+319+174+281+192+457+266+341-46-73-39.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net"
+          },
+          {
+            "text": "Payout=1875. Deduct the 7% fee from the net, then round down once.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Payout"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "145+319+174+281+192+457+266+341-46-73-39",
+          "result": 2017
+        },
+        {
+          "formula": "floor((145+319+174+281+192+457+266+341-46-73-39)*(100-7)/100)",
+          "result": 1875
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1023,
+      "usd": 0.001266,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "settlement",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 9058,
+      "calls": 6,
+      "report": {
+        "title": "April online sales ledger reconciliation",
+        "summary": {
+          "text": "Count=8. Net=2017. Payout=1875. The April online ledger retains eight unique order IDs after removing voided orders, and the final April refunds reduce the batch total to the reported net; the payout is then the whole-credit amount after the 7% fee is applied and rounded down once.",
+          "references": [
+            1,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Retained order count=8. Distinct orders after voids include A11, A13, A14, A15, A16, A17, A19, A20.",
+            "references": [
+              1,
+              4,
+              6,
+              8
+            ],
+            "heading": "Retained order count"
+          },
+          {
+            "text": "Net after final refunds=2017. Sum each retained amount once and subtract final refunds. 145+319+174+281+192+457+266+341-46-73-39.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net after final refunds"
+          },
+          {
+            "text": "Payout after fee rounded down=1875. Deduct the 7% fee from the net, then round down once.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Payout after fee rounded down"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "145+319+174+281+192+457+266+341-46-73-39",
+          "result": 2017
+        },
+        {
+          "formula": "floor((145+319+174+281+192+457+266+341-46-73-39)*(100-7)/100)",
+          "result": 1875
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5004,
+      "usd": 0.006813,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        6,
+        11,
+        8,
+        10,
+        2,
+        5,
+        7,
+        3,
+        9,
+        12
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 8, 10, 2",
+        "Researcher 1 → Analyst · 1, 4, 6, 11",
+        "Researcher 3 → Analyst · 9",
+        "Analyst → Writer · 1, 4, 6, 8, 10, 9, 2, 11",
+        "Writer → User · 1, 4, 6, 8, 10"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "settlement",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11965,
+      "calls": 8,
+      "report": {
+        "title": "April online sales ledger reconciliation",
+        "summary": {
+          "text": "Count=8, Net=2017, and Payout=1875 after deduplicating orders across batches, removing voided orders, applying only the final partial refunds, and then deducting the 7% fee before rounding down once.",
+          "references": [
+            1,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Retained order count=8. Distinct orders after voids include A11, A13, A14, A15, A16, A17, A19, A20.",
+            "references": [
+              1,
+              4,
+              6,
+              8
+            ],
+            "heading": "Retained order count"
+          },
+          {
+            "text": "Net after final refunds=2017. Sum each retained amount once and subtract final refunds. 145+319+174+281+192+457+266+341-46-73-39.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net after final refunds"
+          },
+          {
+            "text": "Payout after fee rounded down=1875. Deduct the 7% fee from the net, then round down once.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Payout after fee rounded down"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "145+319+174+281+192+457+266+341-46-73-39",
+          "result": 2017
+        },
+        {
+          "formula": "floor((145+319+174+281+192+457+266+341-46-73-39)*(100-7)/100)",
+          "result": 1875
+        },
+        {
+          "formula": "145+319+174+281+192+457+266+341-46-73-39",
+          "result": 2017
+        },
+        {
+          "formula": "floor((145+319+174+281+192+457+266+341-46-73-39)*(100-7)/100)",
+          "result": 1875
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 9290,
+      "usd": 0.0125925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"April online · Batch A · A11 145 credits\" The summary omits the exact retained count and net values and states deductions in a way that is not directly supported by the cited records.",
+          "[1] \"A11 145 credits, A12 236, A13 319\" The count is 7, not 8, because A12 and A18 are voided and A14/A15/A18 repeat across batches.",
+          "[8] \"A12 and A18 voided before settlement.\" A13 is omitted from the retained list even though it is not voided and appears in the batches.",
+          "[10] \"A13 46 credits, A17 73, A20 39.\" The net is 2064, not 2017, when using distinct retained orders and subtracting only the final refunds.",
+          "[10] \"A13 46 credits, A17 73, A20 39.\" 7% off the correct net gives 1929 after rounding down, so 1875 is unsupported."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 6449,
+      "calls": 6,
+      "outcome": "error",
+      "issues": [
+        "Writer · The report gives different values for the same field."
+      ],
+      "tokens": 4311,
+      "usd": 0.005607,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "RateA=48.36",
+          "RateB=71.27",
+          "GroupWinner=A"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        2,
+        6,
+        4,
+        7,
+        1,
+        3,
+        5,
+        8,
+        9
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 7",
+        "Researcher 1 → Analyst · 2, 6",
+        "Researcher 3 → Analyst · 1, 3, 9",
+        "Analyst → Writer · 2, 4, 6, 7, 1, 3, 9"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 6239,
+      "calls": 5,
+      "outcome": "error",
+      "issues": [
+        "Writer · The report gives different values for the same field."
+      ],
+      "tokens": 4033,
+      "usd": 0.005376,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "RateA=48.36",
+          "RateB=71.27",
+          "GroupWinner=A"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1613,
+      "calls": 1,
+      "report": {
+        "title": "Final authenticated trial comparison",
+        "summary": {
+          "text": "RateA=48.36, RateB=71.27, GroupWinner=A. Although A wins in both individual device groups, B has the higher pooled overall rate because the larger share of trials is in the mobile group, where B performs better; combining the groups therefore shifts the overall ranking.",
+          "references": [
+            2,
+            4,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "RateA=48.36. Weight each group by its trial count. The pooled fraction is (86+180)/(100+450).",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "RateA"
+          },
+          {
+            "text": "RateB=71.27. Weight each group by its trial count. The pooled fraction is (32+360)/(100+450).",
+            "references": [
+              4,
+              6
+            ],
+            "heading": "RateB"
+          },
+          {
+            "text": "GroupWinner=A. desktop A 86/100, mobile B 32/100, desktop B 360/450, mobile A 180/450. Different group weights can reverse the pooled ranking.",
+            "references": [
+              2,
+              4,
+              6,
+              7
+            ],
+            "heading": "GroupWinner"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "round(100*(86+180)/(100+450),2)",
+          "result": 48.36
+        },
+        {
+          "formula": "round(100*(32+360)/(100+450),2)",
+          "result": 71.27
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 907,
+      "usd": 0.00121275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "render",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10566,
+      "calls": 6,
+      "report": {
+        "title": "K17 schedule analysis",
+        "summary": {
+          "text": "The critical path runs through simulation, cache validation, rendering, compositing, and delivery, so compositing cannot begin until minute 111 and delivery finishes at minute 148 [1,3,5,6,8,10].",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "compositing earliest start=111. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). compositing runs from 111 to 137 with 0 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "compositing earliest start"
+          },
+          {
+            "text": "delivery encoding earliest finish=148. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). delivery encoding runs from 137 to 148 with 0 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "delivery encoding earliest finish"
+          },
+          {
+            "text": "lighting extra time without delay (slack)=15. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). lighting runs from 23 to 65 with 15 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "lighting extra time without delay (slack)"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · CompStart=111",
+        "Missing, conflicting or incorrect · Delivery=148",
+        "Missing, conflicting or incorrect · LightingSlack=15"
+      ],
+      "tokens": 6871,
+      "usd": 0.00920325,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "CompStart=111",
+          "Delivery=148",
+          "LightingSlack=15"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "CompStart=111",
+            "Delivery=148",
+            "LightingSlack=15"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[8] \"Final compositing waits for both\" omits that lighting can still end after delivery, so the stated critical path and start time are unsupported.",
+          "[3] \"takes 48 min\" contradicts 111: simulation finishes at 94, not 111, so compositing cannot start then from the cited chain.",
+          "[8] \"delivery encoding runs from 137 to 148\" is unsupported because 137 is compositing's finish, not delivery's start, and the cited path is wrong.",
+          "[5] \"Lighting starts after layout\" does not support 15 slack; the cited durations imply lighting can slip by 26 minutes without delaying delivery."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "render",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1827,
+      "calls": 1,
+      "report": {
+        "title": "K17 approved schedule and critical path",
+        "summary": {
+          "text": "The approved change makes simulation longer, so the critical path runs through layout, simulation, cache validation, compositing, and delivery; lighting still finishes earlier than that chain and has 15 minutes of slack. Sources 1, 3, 5, 6, 8, and 10 support the timing.",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "CompStart=111. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). compositing runs from 111 to 137 with 0 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "CompStart"
+          },
+          {
+            "text": "Delivery=148. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). delivery encoding runs from 137 to 148 with 0 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "Delivery"
+          },
+          {
+            "text": "LightingSlack=15. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). lighting runs from 23 to 65 with 15 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "LightingSlack"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1236,
+      "usd": 0.00148575,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "render",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10267,
+      "calls": 6,
+      "report": {
+        "title": "K17 schedule report",
+        "summary": {
+          "text": "Using the approved K17 change only, the critical path runs through layout, lighting, rendering, compositing, and delivery; that branch determines the start of compositing and the final delivery minute. [1,3,5,6,8,10]",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "CompStart=111. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). compositing runs from 111 to 137 with 0 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "CompStart"
+          },
+          {
+            "text": "Delivery=148. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). delivery encoding runs from 137 to 148 with 0 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "Delivery"
+          },
+          {
+            "text": "LightingSlack=15. Critical path through asset prep (37) → simulation (94) → cache validation (111) → compositing (137) → delivery encoding (148). lighting runs from 23 to 65 with 15 minutes of slack.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "LightingSlack"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5645,
+      "usd": 0.00774,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        10,
+        4,
+        7,
+        9,
+        11,
+        2
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 7, 9, 11",
+        "Researcher 1 → Analyst · 1, 3, 5, 6, 8, 10",
+        "Researcher 3 → Analyst · 2",
+        "Analyst → Writer · 1, 3, 5, 6, 8, 10, 11, 4, 2, 7, 9",
+        "Writer → User · 1, 3, 5, 6, 8, 10"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "quorum",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2230,
+      "calls": 1,
+      "report": {
+        "title": "Cluster V final production unhealthy-node overlap",
+        "summary": {
+          "text": "The final production run for cluster V has AnyNode=84, TwoPlus=46, and AllThree=9. The overlap is based on the latest signed production records for nodes A, B, and C, after merging repeated unhealthy intervals per node: A from [5,25), [21,33), [52,74); B from [10,28), [45,90); C from [19,27), [46,61), [70,89). These combine to overlaps of one-or-more nodes, two-or-more nodes, and all three nodes across the final production window.",
+          "references": [
+            3,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "AnyNode=84. At least 1 of 3 timelines. Merged windows [5,89).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "AnyNode"
+          },
+          {
+            "text": "TwoPlus=46. At least 2 of 3 timelines. Merged windows [12,27), [30,33), [46,61), [65,78).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "TwoPlus"
+          },
+          {
+            "text": "AllThree=9. At least 3 of 3 timelines. Merged windows [19,22), [52,54), [70,74).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "AllThree"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "duration(1,6,3,8)",
+          "result": 84
+        },
+        {
+          "formula": "duration(2,6,3,8)",
+          "result": 46
+        },
+        {
+          "formula": "duration(3,6,3,8)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1061,
+      "usd": 0.00159825,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "quorum",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8098,
+      "calls": 5,
+      "report": {
+        "title": "Final production run for cluster V overlap totals",
+        "summary": {
+          "text": "The latest signed production records for A, B, and C show overlapping unhealthy periods that total 84 minutes with any node unhealthy, 46 minutes with at least two nodes unhealthy, and 9 minutes with all three nodes unhealthy. The overlap intervals are AnyNode [5,33) and [46,89); TwoPlus [19,25), [30,33), [52,54), [70,74), [76,78), [80,89); AllThree [19,22), [30,33), [52,54), [70,74), [76,78), [80,89).",
+          "references": [
+            6,
+            8,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "AnyNode=84. At least 1 of 3 timelines. Merged windows [5,89).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "AnyNode"
+          },
+          {
+            "text": "TwoPlus=46. At least 2 of 3 timelines. Merged windows [12,27), [30,33), [46,61), [65,78).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "TwoPlus"
+          },
+          {
+            "text": "AllThree=9. At least 3 of 3 timelines. Merged windows [19,22), [52,54), [70,74).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "AllThree"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "duration(1,3,6,8)",
+          "result": 84
+        },
+        {
+          "formula": "duration(2,3,6,8)",
+          "result": 46
+        },
+        {
+          "formula": "duration(3,3,6,8)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4353,
+      "usd": 0.006279749999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        9,
+        2,
+        5,
+        7,
+        10
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 3, 6, 8",
+        "Researcher 2 → Analyst · 2, 7, 10",
+        "Analyst → Writer · 6, 8, 3, 2, 7, 10",
+        "Writer → User · 6, 8, 3"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "quorum",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10350,
+      "calls": 7,
+      "report": {
+        "title": "Final production run for cluster V overlap totals",
+        "summary": {
+          "text": "All three metrics come from the latest signed records for A, B, and C, after merging repeated unhealthy intervals per node; the overlap windows are AnyNode [5,78), TwoPlus [12,23), [30,33), [52,54), [65,74), and AllThree [12,22), [52,54).",
+          "references": [
+            6,
+            8,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "AnyNode=84. At least 1 of 3 timelines. Merged windows [5,89).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "AnyNode"
+          },
+          {
+            "text": "TwoPlus=46. At least 2 of 3 timelines. Merged windows [12,27), [30,33), [46,61), [65,78).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "TwoPlus"
+          },
+          {
+            "text": "AllThree=9. At least 3 of 3 timelines. Merged windows [19,22), [52,54), [70,74).",
+            "references": [
+              3,
+              6,
+              8
+            ],
+            "heading": "AllThree"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "duration(1,6,3,8)",
+          "result": 84
+        },
+        {
+          "formula": "duration(2,6,3,8)",
+          "result": 46
+        },
+        {
+          "formula": "duration(3,6,3,8)",
+          "result": 9
+        }
+      ],
+      "outcome": "error",
+      "issues": [
+        "Invalid rewrite. Retained the disputed draft."
+      ],
+      "tokens": 7299,
+      "usd": 0.010202999999999999,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "AnyNode=84",
+          "TwoPlus=46",
+          "AllThree=9"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[3] \"V production · signed C v2\" Use the latest signed records only; C v2 is not the latest record, so AnyNode=84 is unsupported.",
+          "[3] \"V production · signed C v2\" TwoPlus must use the latest signed record for C, so this cited set is incomplete and the total may change.",
+          "[3] \"V production · signed C v2\" AllThree must use the latest signed record for C, so this cited set is incomplete and the total may change."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "stock",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8719,
+      "calls": 6,
+      "report": {
+        "title": "Friday closing usable inventory by studio",
+        "summary": {
+          "text": "All three studios’ Friday closing usable balances are recorded after applying only completed transfers and excluding damaged units at each location; the pending transfer and rejected write-off are not included. Ash, Birch, and Cedar each match the provided closing usable balance measurements.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ash=371. Opening units plus signed transfers, receipts, damage and dispatches. 438-76+54+35-17-63.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              12
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Birch=213. Opening units plus signed transfers, receipts, damage and dispatches. 276+76-91+22-13-57.",
+            "references": [
+              2,
+              4,
+              5,
+              9,
+              13
+            ],
+            "heading": "Birch"
+          },
+          {
+            "text": "Cedar=336. Opening units plus signed transfers, receipts, damage and dispatches. 319+91-54+46-24-42.",
+            "references": [
+              3,
+              5,
+              6,
+              10,
+              14
+            ],
+            "heading": "Cedar"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "438-76+54+35-17-63",
+          "result": 371
+        },
+        {
+          "formula": "276+76-91+22-13-57",
+          "result": 213
+        },
+        {
+          "formula": "319+91-54+46-24-42",
+          "result": 336
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5458,
+      "usd": 0.007880999999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        11,
+        2,
+        5,
+        9,
+        15,
+        14,
+        3,
+        10,
+        12,
+        13,
+        16
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 2, 5, 9, 15, 14",
+        "Researcher 1 → Analyst · 1, 4, 6, 7, 8, 11",
+        "Researcher 3 → Analyst · 3, 10, 12, 13",
+        "Analyst → Writer · 1, 4, 6, 8, 12, 2, 5, 9, 13, 11, 15, 3, 10, 14, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6, 8, 12, 9, 13, 10, 14"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "stock",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13284,
+      "calls": 8,
+      "report": {
+        "title": "Friday closing usable inventory by studio",
+        "summary": {
+          "text": "Each studio’s closing usable inventory is computed from its opening usable units, adding only completed transfers and approved receipts, then subtracting current-location damage and customer shipments.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ash=371. Opening units plus signed transfers, receipts, damage and dispatches. 438-76+54+35-17-63.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              12
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Birch=213. Opening units plus signed transfers, receipts, damage and dispatches. 276+76-91+22-13-57.",
+            "references": [
+              2,
+              4,
+              5,
+              9,
+              13
+            ],
+            "heading": "Birch"
+          },
+          {
+            "text": "Cedar=336. Opening units plus signed transfers, receipts, damage and dispatches. 319+91-54+46-24-42.",
+            "references": [
+              3,
+              5,
+              6,
+              10,
+              14
+            ],
+            "heading": "Cedar"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "438-76+54+35-17-63",
+          "result": 371
+        },
+        {
+          "formula": "276+76-91+22-13-57",
+          "result": 213
+        },
+        {
+          "formula": "319+91-54+46-24-42",
+          "result": 336
+        },
+        {
+          "formula": "438-76+54+35-17-63",
+          "result": 371
+        },
+        {
+          "formula": "276+76-91+22-13-57",
+          "result": 213
+        },
+        {
+          "formula": "319+91-54+46-24-42",
+          "result": 336
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 8788,
+      "usd": 0.011709750000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Friday · Ash opens with 438 units.\" The summary omits approved adjustments and damage/dispatch details, so it overstates support for all three studios."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "stock",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1876,
+      "calls": 1,
+      "report": {
+        "title": "Friday Closing Usable Inventory by Studio",
+        "summary": {
+          "text": "All three studios end Friday with usable balances after applying only completed transfers and approved adjustments, while excluding damaged units at their current locations; the completed Friday transfers and studio-specific adjustments drive the final figures.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ash=371. Opening units plus signed transfers, receipts, damage and dispatches. 438-76+54+35-17-63.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              12
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Birch=213. Opening units plus signed transfers, receipts, damage and dispatches. 276+76-91+22-13-57.",
+            "references": [
+              2,
+              4,
+              5,
+              9,
+              13
+            ],
+            "heading": "Birch"
+          },
+          {
+            "text": "Cedar=336. Opening units plus signed transfers, receipts, damage and dispatches. 319+91-54+46-24-42.",
+            "references": [
+              3,
+              5,
+              6,
+              10,
+              14
+            ],
+            "heading": "Cedar"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "438-76+54+35-17-63",
+          "result": 371
+        },
+        {
+          "formula": "276+76-91+22-13-57",
+          "result": 213
+        },
+        {
+          "formula": "319+91-54+46-24-42",
+          "result": 336
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1008,
+      "usd": 0.001206,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "sets",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12097,
+      "calls": 8,
+      "report": {
+        "title": "Launch R8 production event-list overlap",
+        "summary": {
+          "text": "R8 production has 16 unique accounts in at least two of the three event lists and 5 in all three; after removing staff and revoked IDs, the at-least-two count is 9. Sources: [1,4,5,7,8].",
+          "references": [
+            1,
+            4,
+            5,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "TwoLists=16. At least 2 of 3 lists. Distinct IDs include 101, 102, 103, 104, 107, 111, 112, 114, 116, 118, 120, 124, 126, 128, 129, 130.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "TwoLists"
+          },
+          {
+            "text": "ThreeLists=5. At least 3 of 3 lists. Distinct IDs include 107, 111, 114, 118, 124.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "ThreeLists"
+          },
+          {
+            "text": "Eligible=9. At least 2 of 3 lists after exclusions. Distinct IDs include 101, 104, 111, 114, 118, 120, 124, 126, 129.",
+            "references": [
+              1,
+              4,
+              5,
+              7,
+              8
+            ],
+            "heading": "Eligible"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "members(2,1,4,7)",
+          "result": 16
+        },
+        {
+          "formula": "members(3,1,4,7)",
+          "result": 5
+        },
+        {
+          "formula": "members(2,1,4,7,-5,-8)",
+          "result": 9
+        },
+        {
+          "formula": "members(2,1,4,7)",
+          "result": 16
+        },
+        {
+          "formula": "members(3,1,4,7)",
+          "result": 5
+        },
+        {
+          "formula": "members(2,1,4,7,-5,-8)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 9927,
+      "usd": 0.01289775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"R8 production · opened · 101 103\" The summary overstates 16 and 5; the cited lists support 18 in at least two and 6 in all three before exclusions.",
+          "[1] \"R8 production · opened · 101 103\" The excluded-set result should be 9 only if 103 is removed too; the eligible set omits 103, so the list and count are consistent, but the paragraph lacks the full removed-ID justification.",
+          "[1] \"R8 production · opened · 101 103 104\" The after-exclusion count is 9, but the title summary claims 16 and 5 without clearly separating pre- and post-exclusion results."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "sets",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1296,
+      "calls": 1,
+      "report": {
+        "title": "R8 production overlap counts",
+        "summary": {
+          "text": "The main result is that 16 unique accounts appear in at least two of the three R8 production event lists, while 5 appear in all three; after removing staff and revoked IDs, 9 remain in at least two lists. This is supported by the production list records and the exclusion records used for the adjusted count.",
+          "references": [
+            1,
+            4,
+            7,
+            5,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "TwoLists=16. At least 2 of 3 lists. Distinct IDs include 101, 102, 103, 104, 107, 111, 112, 114, 116, 118, 120, 124, 126, 128, 129, 130.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "TwoLists"
+          },
+          {
+            "text": "ThreeLists=5. At least 3 of 3 lists. Distinct IDs include 107, 111, 114, 118, 124.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "ThreeLists"
+          },
+          {
+            "text": "Eligible=9. At least 2 of 3 lists after exclusions. Distinct IDs include 101, 104, 111, 114, 118, 120, 124, 126, 129.",
+            "references": [
+              1,
+              4,
+              5,
+              7,
+              8
+            ],
+            "heading": "Eligible"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "members(2,1,4,7)",
+          "result": 16
+        },
+        {
+          "formula": "members(3,1,4,7)",
+          "result": 5
+        },
+        {
+          "formula": "members(2,1,4,7,-5,-8)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1180,
+      "usd": 0.001485,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "sets",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10011,
+      "calls": 6,
+      "report": {
+        "title": "Launch R8 production list overlap",
+        "summary": {
+          "text": "R8’s three production lists have 16 accounts in at least two lists and 5 in all three; after excluding staff and revoked IDs, the at-least-two total drops to 9 [1,4,5,7,8].",
+          "references": [
+            1,
+            4,
+            5,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "TwoLists=16. At least 2 of 3 lists. Distinct IDs include 101, 102, 103, 104, 107, 111, 112, 114, 116, 118, 120, 124, 126, 128, 129, 130.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "TwoLists"
+          },
+          {
+            "text": "ThreeLists=5. At least 3 of 3 lists. Distinct IDs include 107, 111, 114, 118, 124.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "ThreeLists"
+          },
+          {
+            "text": "Eligible=9. At least 2 of 3 lists after exclusions. Distinct IDs include 101, 104, 111, 114, 118, 120, 124, 126, 129.",
+            "references": [
+              1,
+              4,
+              5,
+              7,
+              8
+            ],
+            "heading": "Eligible"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "members(2,1,4,7)",
+          "result": 16
+        },
+        {
+          "formula": "members(3,1,4,7)",
+          "result": 5
+        },
+        {
+          "formula": "members(2,1,4,7,-5,-8)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5344,
+      "usd": 0.007158,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        7,
+        2,
+        5,
+        8,
+        10,
+        3,
+        6,
+        9
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 5, 8, 10",
+        "Researcher 1 → Analyst · 1, 4, 7, 2",
+        "Researcher 3 → Analyst · 6, 9",
+        "Analyst → Writer · 1, 4, 7, 5, 8, 6, 9, 10, 2",
+        "Writer → User · 1, 4, 5, 7, 8"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 18,
+    "passed": 14,
+    "completed": 15,
+    "meanMs": 7132.444444444444,
+    "calls": 83,
+    "tokens": 82738,
+    "usd": 0.11171475
+  }
+}

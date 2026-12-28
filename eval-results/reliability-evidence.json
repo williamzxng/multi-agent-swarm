@@ -1,0 +1,694 @@
+{
+  "results": [
+    {
+      "id": "ownership",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1338,
+      "calls": 1,
+      "report": {
+        "title": "Tuesday Night Production Alert Assignments",
+        "summary": {
+          "text": "Amber final assigned person · UMA. Indigo final assigned person · ELI.",
+          "references": [
+            1,
+            3,
+            7,
+            10,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=UMA. Follow Amber → Relay → Quill → UMA.",
+            "references": [
+              1,
+              3,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Indigo=ELI. Follow Indigo → Prism → Moss → ELI.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "Indigo"
+          },
+          {
+            "text": "Jade=ZOE. Follow Jade → Canvas → Flint → ZOE.",
+            "references": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "heading": "Jade"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 880,
+      "usd": 0.00083625,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "ownership",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 6729,
+      "calls": 6,
+      "report": {
+        "title": "Tuesday night production alerts",
+        "summary": {
+          "text": "Amber final assigned person · UMA. Indigo final assigned person · ELI.",
+          "references": [
+            1,
+            3,
+            7,
+            10,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=UMA. Follow Amber → Relay → Quill → UMA.",
+            "references": [
+              1,
+              3,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Indigo=ELI. Follow Indigo → Prism → Moss → ELI.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "Indigo"
+          },
+          {
+            "text": "Jade=ZOE. Follow Jade → Canvas → Flint → ZOE.",
+            "references": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "heading": "Jade"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4660,
+      "usd": 0.0059362500000000006,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        10,
+        11,
+        8,
+        12,
+        2,
+        6,
+        9,
+        13
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7, 10, 11",
+        "Researcher 1 → Analyst · 1, 3, 4, 5",
+        "Researcher 3 → Analyst · 2, 6, 9, 13",
+        "Analyst → Writer · 1, 3, 7, 10, 4, 5, 11, 2, 6, 9, 13",
+        "Writer → User · 1, 3, 7, 10, 4, 5, 11"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "ownership",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11959,
+      "calls": 8,
+      "report": {
+        "title": "Tuesday night production alerts",
+        "summary": {
+          "text": "Amber final assigned person · UMA. Indigo final assigned person · ELI.",
+          "references": [
+            1,
+            3,
+            7,
+            10,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=UMA. Follow Amber → Relay → Quill → UMA.",
+            "references": [
+              1,
+              3,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Indigo=ELI. Follow Indigo → Prism → Moss → ELI.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "Indigo"
+          },
+          {
+            "text": "Jade=ZOE. Follow Jade → Canvas → Flint → ZOE.",
+            "references": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "heading": "Jade"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 7628,
+      "usd": 0.0096585,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Amber from Relay, Indigo from Prism\" omits Jade’s required final assignment and misstates Amber, since Relay→Quill→UMA only supports Amber=UMA, not Indigo=ELI.",
+          "[1] \"Amber from Relay, Indigo from Prism\" omits Jade entirely, and UMA/ELI are unsupported because the cited records do not show the final assignment for both alerts."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "gates",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8373,
+      "calls": 6,
+      "report": {
+        "title": "Production build release decisions",
+        "summary": {
+          "text": "Quartz decision · SHIP. Linen decision · HOLD.",
+          "references": [
+            1,
+            2,
+            8,
+            5,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "Quartz=SHIP. load v1 PASS, accessibility v2 FAIL with a signed exception.",
+            "references": [
+              1,
+              2,
+              8
+            ],
+            "heading": "Quartz"
+          },
+          {
+            "text": "Linen=HOLD. load v2 FAIL without a valid exception, accessibility v1 PASS.",
+            "references": [
+              5,
+              9
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Cobalt=HOLD. load v2 PASS, accessibility v3 FAIL without a valid exception.",
+            "references": [
+              6,
+              7,
+              12
+            ],
+            "heading": "Cobalt"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4814,
+      "usd": 0.006393,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        8,
+        15,
+        4,
+        5,
+        9,
+        10,
+        13,
+        6,
+        7,
+        11,
+        12,
+        14
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 5, 9, 10, 13",
+        "Researcher 3 → Analyst · 6, 7, 11, 12, 14",
+        "Researcher 1 → Analyst · 1, 2, 8, 15",
+        "Analyst → Writer · 1, 2, 8, 5, 9, 10, 13, 6, 7, 11, 12, 14, 4, 15",
+        "Writer → User · 1, 2, 8, 5, 9, 6, 7, 12"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "gates",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8240,
+      "calls": 6,
+      "report": {
+        "title": "Production build decisions",
+        "summary": {
+          "text": "Quartz decision · SHIP. Linen decision · HOLD.",
+          "references": [
+            1,
+            2,
+            8,
+            5,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "Quartz=SHIP. load v1 PASS, accessibility v2 FAIL with a signed exception.",
+            "references": [
+              1,
+              2,
+              8
+            ],
+            "heading": "Quartz"
+          },
+          {
+            "text": "Linen=HOLD. load v2 FAIL without a valid exception, accessibility v1 PASS.",
+            "references": [
+              5,
+              9
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Cobalt=HOLD. load v2 PASS, accessibility v3 FAIL without a valid exception.",
+            "references": [
+              6,
+              7,
+              12
+            ],
+            "heading": "Cobalt"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5686,
+      "usd": 0.007962,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1,2,8] \"approved accessibility v2 FAIL\" doesn't support SHIP; the waiver can replace only a failed accessibility test, but a passed load is not enough.",
+          "[2,8] \"accessibility v2 FAIL\" is not SHIP unless the waiver is signed and build-specific; say that it passes only with the signed waiver.",
+          "[9,5] \"approved load v2 FAIL\" blocks shipping, so HOLD is supported, but the explanation should not imply the passed accessibility test can offset it."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "gates",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1133,
+      "calls": 1,
+      "report": {
+        "title": "Production build shipping decisions",
+        "summary": {
+          "text": "Quartz decision · SHIP. Linen decision · HOLD.",
+          "references": [
+            1,
+            2,
+            8,
+            5,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "Quartz=SHIP. load v1 PASS, accessibility v2 FAIL with a signed exception.",
+            "references": [
+              1,
+              2,
+              8
+            ],
+            "heading": "Quartz"
+          },
+          {
+            "text": "Linen=HOLD. load v2 FAIL without a valid exception, accessibility v1 PASS.",
+            "references": [
+              5,
+              9
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Cobalt=HOLD. load v2 PASS, accessibility v3 FAIL without a valid exception.",
+            "references": [
+              6,
+              7,
+              12
+            ],
+            "heading": "Cobalt"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 833,
+      "usd": 0.0007935,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "lineage",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7351,
+      "calls": 6,
+      "report": {
+        "title": "Final Film Shot Texture Artists",
+        "summary": {
+          "text": "Dawn final assigned person · RIO.",
+          "references": [
+            1,
+            3,
+            8,
+            13
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dawn=RIO. Follow Dawn → K2 → Iris v3 → Oak v2 → RIO.",
+            "references": [
+              1,
+              3,
+              8,
+              13
+            ],
+            "heading": "Dawn"
+          },
+          {
+            "text": "Dusk=SOL. Follow Dusk → K4 → Lotus v2 → Pine v4 → SOL.",
+            "references": [
+              1,
+              4,
+              9,
+              11
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Night=ADA. Follow Night → K7 → Iris v2 → Pine v5 → ADA.",
+            "references": [
+              1,
+              5,
+              7,
+              12
+            ],
+            "heading": "Night"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5337,
+      "usd": 0.0068265,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "lineage",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1231,
+      "calls": 1,
+      "report": {
+        "title": "Final film shot texture artists",
+        "summary": {
+          "text": "Dawn final assigned person · RIO.",
+          "references": [
+            1,
+            3,
+            8,
+            13
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dawn=RIO. Follow Dawn → K2 → Iris v3 → Oak v2 → RIO.",
+            "references": [
+              1,
+              3,
+              8,
+              13
+            ],
+            "heading": "Dawn"
+          },
+          {
+            "text": "Dusk=SOL. Follow Dusk → K4 → Lotus v2 → Pine v4 → SOL.",
+            "references": [
+              1,
+              4,
+              9,
+              11
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Night=ADA. Follow Night → K7 → Iris v2 → Pine v5 → ADA.",
+            "references": [
+              1,
+              5,
+              7,
+              12
+            ],
+            "heading": "Night"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 878,
+      "usd": 0.000831,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "lineage",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8460,
+      "calls": 6,
+      "report": {
+        "title": "Final film shot texture artists",
+        "summary": {
+          "text": "Dawn final assigned person · RIO.",
+          "references": [
+            1,
+            3,
+            8,
+            13
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dawn=RIO. Follow Dawn → K2 → Iris v3 → Oak v2 → RIO.",
+            "references": [
+              1,
+              3,
+              8,
+              13
+            ],
+            "heading": "Dawn"
+          },
+          {
+            "text": "Dusk=SOL. Follow Dusk → K4 → Lotus v2 → Pine v4 → SOL.",
+            "references": [
+              1,
+              4,
+              9,
+              11
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Night=ADA. Follow Night → K7 → Iris v2 → Pine v5 → ADA.",
+            "references": [
+              1,
+              5,
+              7,
+              12
+            ],
+            "heading": "Night"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4570,
+      "usd": 0.00573,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        8,
+        7,
+        12,
+        16,
+        4,
+        9,
+        11,
+        2,
+        14,
+        5,
+        6,
+        10,
+        13,
+        15
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 3, 8, 7, 12",
+        "Researcher 2 → Analyst · 4, 9, 11",
+        "Researcher 3 → Analyst · 5, 13, 15",
+        "Analyst → Writer · 1, 3, 8, 13, 4, 9, 11, 5, 7, 12, 15",
+        "Writer → User · 1, 3, 8, 13, 4, 9, 11, 5, 7, 12"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 9,
+    "passed": 9,
+    "completed": 9,
+    "meanMs": 6090.444444444444,
+    "calls": 41,
+    "tokens": 35286,
+    "usd": 0.044967
+  }
+}

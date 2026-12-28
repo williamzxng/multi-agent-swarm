@@ -1,0 +1,1302 @@
+{
+  "results": [
+    {
+      "id": "settlement",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2362,
+      "calls": 1,
+      "report": {
+        "title": "April Online Sales Ledger Reconciliation",
+        "summary": {
+          "text": "The April online ledger can be reconciled by counting each online order ID once across the April batches, removing the voided online orders, and applying only the final refund records. The retained set is based on the April online batches and final void/refund notices, not on draft or non-online items.",
+          "references": [
+            1,
+            4,
+            6,
+            8,
+            9,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Count=9. Count each April online order ID once across batches, excluding the voided online orders and keeping only IDs that remain after the final April online adjustments.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              9,
+              10
+            ],
+            "heading": "Count"
+          },
+          {
+            "text": "Net=1058. Sum the retained April online credits after removing voided orders and applying the final April online refunds to the affected orders.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net"
+          },
+          {
+            "text": "Payout=983. Apply a 7% fee to the net credits and round the result down once to whole credits.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Payout"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "count(11,13,14,15,16,17,18,19,20)",
+          "result": 9
+        },
+        {
+          "formula": "145+281+174+192+266",
+          "result": 1058
+        },
+        {
+          "formula": "floor((145+281+174+192+266)*(1-0.07))",
+          "result": 983
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Count=8",
+        "Missing, conflicting or incorrect · Net=2017",
+        "Missing, conflicting or incorrect · Payout=1875"
+      ],
+      "tokens": 1587,
+      "usd": 0.00230025,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Count=8",
+          "Net=2017",
+          "Payout=1875"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "settlement",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 9853,
+      "calls": 6,
+      "report": {
+        "title": "April Online Ledger Reconciliation",
+        "summary": {
+          "text": "The April online ledger keeps only the retained unique orders, excludes voided orders, and applies only the final refunds. The payout is calculated from the net after a 7% fee and rounded down once.",
+          "references": [
+            1,
+            4,
+            6,
+            8,
+            10,
+            11
+          ]
+        },
+        "sections": [
+          {
+            "text": "Count=6. Count the retained unique April online order IDs after removing voided orders and ignoring the duplicate receipt.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10,
+              11
+            ],
+            "heading": "Count"
+          },
+          {
+            "text": "Net=1379. Sum the retained April online order credits and subtract only the final refunds.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10,
+              5
+            ],
+            "heading": "Net"
+          },
+          {
+            "text": "Payout=1282. Apply the 7% fee to the net and round the result down once.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Payout"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "6",
+          "result": 6
+        },
+        {
+          "formula": "1379",
+          "result": 1379
+        },
+        {
+          "formula": "floor(1379*93/100)",
+          "result": 1282
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Count=8",
+        "Missing, conflicting or incorrect · Net=2017",
+        "Missing, conflicting or incorrect · Payout=1875"
+      ],
+      "tokens": 5632,
+      "usd": 0.008064,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Count=8",
+          "Net=2017",
+          "Payout=1875"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        6,
+        11,
+        8,
+        10,
+        7,
+        9,
+        2,
+        3,
+        5,
+        12
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 8, 10, 2",
+        "Researcher 1 → Analyst · 1, 4, 6, 11",
+        "Researcher 3 → Analyst · 3, 5, 12",
+        "Analyst → Writer · 1, 4, 6, 8, 10, 11, 5, 3, 2, 12",
+        "Writer → User · 1, 4, 6, 8, 10, 11, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "settlement",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5620,
+      "calls": 4,
+      "outcome": "error",
+      "issues": [
+        "OpenAI rejected the request. Check the model and structured output settings."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Count=8",
+          "Net=2017",
+          "Payout=1875"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8007,
+      "calls": 5,
+      "report": {
+        "title": "Final authenticated trial comparison of A and B",
+        "summary": {
+          "text": "In the FINAL authenticated trial, the pooled overall rates indicate a small advantage for A, while the device-group comparison shows A ahead in each individual device group. The difference between overall and within-group ranking comes from unequal trial counts across desktop and mobile, so the pooled result is weighted differently than the per-group percentages. Pilot and anonymous retest records are excluded.",
+          "references": [
+            2,
+            4,
+            6,
+            7,
+            1,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "RateA=48.3636363636. Pool the final authenticated A successes across desktop and mobile, then divide by the combined A trials.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "RateA"
+          },
+          {
+            "text": "RateB=71.2727272727. Pool the final authenticated B successes across desktop and mobile, then divide by the combined B trials.",
+            "references": [
+              6,
+              4
+            ],
+            "heading": "RateB"
+          },
+          {
+            "text": "GroupWinner=A. Compare A and B within each final authenticated device group; A is higher on desktop and on mobile, so A is the winner in both groups. Pilot and anonymous retest records are excluded.",
+            "references": [
+              2,
+              4,
+              6,
+              7,
+              1,
+              9
+            ],
+            "heading": "GroupWinner"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(86+180)/(100+450)*100",
+          "result": 48.3636363636
+        },
+        {
+          "formula": "(360+32)/(450+100)*100",
+          "result": 71.2727272727
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · RateA=48.36",
+        "Missing, conflicting or incorrect · RateB=71.27"
+      ],
+      "tokens": 4842,
+      "usd": 0.007569,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "RateA=48.36",
+          "RateB=71.27"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        2,
+        4,
+        6,
+        7,
+        9,
+        5,
+        1,
+        3,
+        8
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 1",
+        "Researcher 1 → Analyst · 2, 4, 6, 7, 9",
+        "Analyst → Writer · 2, 4, 6, 7, 1, 9",
+        "Writer → User · 2, 4, 6, 7, 1, 9"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 4477,
+      "calls": 4,
+      "outcome": "error",
+      "issues": [
+        "OpenAI rejected the request. Check the model and structured output settings."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "RateA=48.36",
+          "RateB=71.27",
+          "GroupWinner=A"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2216,
+      "calls": 1,
+      "calculations": [
+        {
+          "formula": "round(100*(86+180)/(100+450),2)",
+          "result": 48.36
+        },
+        {
+          "formula": "round(100*(360+32)/(450+100),2)",
+          "result": 71.27
+        }
+      ],
+      "outcome": "error",
+      "issues": [
+        "The report contained a conflicting value or an invalid calculation."
+      ],
+      "tokens": 1443,
+      "usd": 0.002091,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "RateA=48.36",
+          "RateB=71.27",
+          "GroupWinner=A"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "render",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 14639,
+      "calls": 8,
+      "report": {
+        "title": "K17 Schedule Timing",
+        "summary": {
+          "text": "Approved K17 work follows the prep/layout → simulation → cache path and the layout → lighting → rendering path, with final compositing waiting on both branches. The approved simulation change is applied; the rejected rendering change is not. Delivery is determined after compositing and encoding, and the lighting branch has slack because it finishes before the gating branch.",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "CompStart=96. Compositing can start only after both rendering and cache validation are done; one branch runs prep then simulation then cache validation, and the other runs layout then lighting then rendering. The approved change adds 9 minutes to simulation, while other durations stand.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "CompStart"
+          },
+          {
+            "text": "Delivery=148. Delivery is the compositing finish plus the 11-minute encoding step. Compositing waits for both prerequisite branches, and the approved simulation change is included while the rejected rendering change is not.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              9
+            ],
+            "heading": "Delivery"
+          },
+          {
+            "text": "LightingSlack=46. Lighting slack is how many whole minutes the lighting job can slip without pushing the later of the two compositing prerequisites. It is measured against the branch that gates compositing after the approved simulation change, while the rejected rendering change is excluded.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "LightingSlack"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "102",
+          "result": 102
+        },
+        {
+          "formula": "139",
+          "result": 139
+        },
+        {
+          "formula": "17",
+          "result": 17
+        },
+        {
+          "formula": "max(37+48+9,23+42+31)",
+          "result": 96
+        },
+        {
+          "formula": "max(37+48+9+17,23+42+31)+26+11",
+          "result": 148
+        },
+        {
+          "formula": "(37+48+9+17)-(23+42)",
+          "result": 46
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · CompStart=111",
+        "Missing, conflicting or incorrect · LightingSlack=15",
+        "Incomplete citations · Delivery=148"
+      ],
+      "tokens": 10896,
+      "usd": 0.015987,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 0,
+        "missed": [
+          "CompStart=111",
+          "LightingSlack=15"
+        ],
+        "uncited": [
+          "Delivery=148"
+        ]
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "CompStart=111",
+            "Delivery=148",
+            "LightingSlack=15"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[8] \"Final compositing waits for both rendering and cache\" The summary says lighting has 17 min slack, but the cited timings imply 20 min, so the number is wrong.",
+          "[8] \"Final compositing waits for both rendering and cache\" CompStart should be 90, not 102, because cache validation finishes at 90 after the approved 9 min simulation change.",
+          "[8] \"Compositing takes 26 min and then delivery encoding\" Delivery should be 127, not 139, because compositing starts at 90 and encoding adds 11 min.",
+          "[8] \"Final compositing waits for both rendering and cache\" LightingSlack should be 20, not 17, because rendering finishes at 103 and cache validation at 90.",
+          "[8] \"Final compositing waits for\" The summary omits the required timing results and states slack without showing the critical path from the cited durations.",
+          "[1] \"Asset prep takes 37 min\" CompStart is 104, not 96, because prep and layout finish at 37 and 23, then simulation 57 and cache 17 end at 111 before rendering 96.",
+          "[8] \"Compositing waits for both\" Delivery is 153, not 148, because compositing starts at 111, takes 26, then encoding takes 11.",
+          "[5] \"Lighting starts after layout\" LightingSlack is 7, not 46, because rendering is the gating branch at 104 and lighting finishes at 97 after layout."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "render",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2751,
+      "calls": 1,
+      "report": {
+        "title": "K17 schedule and critical path",
+        "summary": {
+          "text": "For K17 with the approved change only, compositing cannot start until both rendering and cache validation finish, and delivery follows compositing and encoding. The longest chain runs through prep, layout, lighting, rendering, compositing, and encoding; the change adds time only to simulation and does not control the final delivery date. Lighting has slack because its branch finishes before the gating path to delivery.",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "CompStart=111. Compute prep and layout from minute zero, then take simulation with the approved +9 change; compositing starts after both rendering and cache validation finish, so take the later of the lighting branch and the simulation/cache branch.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "CompStart"
+          },
+          {
+            "text": "Delivery=148. From the compositing start, add compositing and then delivery encoding. Delivery is constrained by the later prerequisite branch into compositing, not by the optional preview note or the rejected change.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "Delivery"
+          },
+          {
+            "text": "LightingSlack=-4. Compare the delivery-driving finish time with the lighting branch finish before compositing, then subtract the lighting duration to get the extra whole minutes lighting can slip without delaying delivery.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "LightingSlack"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "max(max(37,23)+42+31,max(37,23)+(48+9)+17)",
+          "result": 111
+        },
+        {
+          "formula": "max(max(37,23)+42+31,max(37,23)+(48+9)+17)+26+11",
+          "result": 148
+        },
+        {
+          "formula": "((max(max(37,23)+42+31,max(37,23)+(48+9)+17)+26+11)-(max(37,23)+42+31))-42",
+          "result": -4
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · LightingSlack=15"
+      ],
+      "tokens": 1662,
+      "usd": 0.002739,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "LightingSlack=15"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "render",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7397,
+      "calls": 5,
+      "report": {
+        "title": "K17 schedule timing and slack",
+        "summary": {
+          "text": "Using the approved change only, the delivery-driving path is the longer dependency chain leading into final compositing, while the lighting branch finishes earlier and has slack before the merge. The reported start and delivery times follow from the cited approved durations and dependencies.",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "CompStart=111. Approved change only: prep finishes at 37, layout at 23, simulation takes 57 and finishes at 94, cache validation finishes at 111, and compositing must wait for both rendering and cache validation, so the earliest compositing start is the later merge time.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "CompStart"
+          },
+          {
+            "text": "Delivery=148. Compositing starts at 111, takes 26, and delivery encoding takes 11 after that; archive retention is not required for delivery.",
+            "references": [
+              8,
+              11
+            ],
+            "heading": "Delivery"
+          },
+          {
+            "text": "LightingSlack=15. The lighting branch reaches the merge at 96, while compositing is gated by the later merge input at 111, so lighting has 15 whole minutes of slack before delivery would be delayed.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              10
+            ],
+            "heading": "LightingSlack"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "111",
+          "result": 111
+        },
+        {
+          "formula": "148",
+          "result": 148
+        },
+        {
+          "formula": "15",
+          "result": 15
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Incomplete citations · Delivery=148"
+      ],
+      "tokens": 5259,
+      "usd": 0.008133000000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 2,
+        "missed": [],
+        "uncited": [
+          "Delivery=148"
+        ]
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        10,
+        4,
+        7,
+        9,
+        11,
+        2
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7, 11, 2",
+        "Researcher 1 → Analyst · 1, 3, 5, 6, 8, 10",
+        "Analyst → Writer · 1, 3, 5, 6, 8, 10, 11, 7, 2",
+        "Writer → User · 1, 3, 5, 6, 8, 10, 11"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "quorum",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2308,
+      "calls": 1,
+      "outcome": "error",
+      "issues": [
+        "The report contained a conflicting value or an invalid calculation."
+      ],
+      "tokens": 1551,
+      "usd": 0.0023295,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "AnyNode=84",
+          "TwoPlus=46",
+          "AllThree=9"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "quorum",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7987,
+      "calls": 5,
+      "report": {
+        "title": "Final production run overlap totals for cluster V",
+        "summary": {
+          "text": "Using only the latest signed production records for A, B, and C, the overlap intervals are AnyNode:[5,89), TwoPlus:[12,33), [46,78), and AllThree:[19,22), [30,33), [52,54), [70,74).",
+          "references": [
+            6,
+            8,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "AnyNode=84. Use the latest signed production record for each node, merge repeated unhealthy intervals within each node, then count minutes covered by at least one of the three cited records.",
+            "references": [
+              6,
+              8,
+              3
+            ],
+            "heading": "AnyNode"
+          },
+          {
+            "text": "TwoPlus=46. Use the merged node intervals and count minutes covered by at least two of the three cited records; the overlap consists of the intervals listed in the summary.",
+            "references": [
+              6,
+              8,
+              3
+            ],
+            "heading": "TwoPlus"
+          },
+          {
+            "text": "AllThree=9. Use the merged node intervals and count minutes covered by all three cited records; the overlap consists of the intervals listed in the summary.",
+            "references": [
+              6,
+              8,
+              3
+            ],
+            "heading": "AllThree"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "duration(1,6,8,3)",
+          "result": 84
+        },
+        {
+          "formula": "duration(2,6,8,3)",
+          "result": 46
+        },
+        {
+          "formula": "duration(3,6,8,3)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4452,
+      "usd": 0.006271499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        9,
+        2,
+        5,
+        7,
+        10
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 2, 7, 10",
+        "Researcher 1 → Analyst · 6, 8, 3",
+        "Analyst → Writer · 6, 8, 3, 2, 7, 10",
+        "Writer → User · 6, 8, 3"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "quorum",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 3843,
+      "calls": 4,
+      "outcome": "error",
+      "issues": [
+        "OpenAI rejected the request. Check the model and structured output settings."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "AnyNode=84",
+          "TwoPlus=46",
+          "AllThree=9"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "stock",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 5778,
+      "calls": 5,
+      "outcome": "error",
+      "issues": [
+        "OpenAI rejected the request. Check the model and structured output settings."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Ash=371",
+          "Birch=213",
+          "Cedar=336"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        12,
+        2,
+        5,
+        9,
+        11,
+        13,
+        3,
+        10,
+        14,
+        15,
+        16
+      ],
+      "delegation": true,
+      "collaboration": false,
+      "messages": [
+        "Researcher 2 → Analyst · 2, 5, 9, 11, 13",
+        "Researcher 1 → Analyst · 1, 4, 6, 7, 8, 12",
+        "Researcher 3 → Analyst · 3, 10, 14, 15"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "stock",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 14365,
+      "calls": 8,
+      "report": {
+        "title": "Friday Closing Usable Inventory by Studio",
+        "summary": {
+          "text": "Closing usable inventory is calculated from each studio’s opening usable stock, then applying only completed Friday transfers, approved received units, damaged units at that studio, and Friday customer shipments. The Thursday transfer is already reflected in opening balances, and the pending transfer is excluded. [1,2,3,4,5,6,7,8,9,10,12,13,14,15]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ash=371. Opening stock plus completed inbound and outbound transfers, plus approved additions, minus damaged units at Ash, minus shipments; the pending transfer is excluded.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              12
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Birch=213. Opening stock plus completed inbound and outbound transfers, plus approved additions, minus damaged units at Birch, minus shipments; the rejected write-off is excluded.",
+            "references": [
+              2,
+              4,
+              5,
+              9,
+              11,
+              13
+            ],
+            "heading": "Birch"
+          },
+          {
+            "text": "Cedar=336. Opening stock plus completed inbound and outbound transfers, plus approved additions, minus damaged units at Cedar, minus shipments; the pending transfer is excluded and the Thursday transfer is already included in opening balances.",
+            "references": [
+              3,
+              5,
+              6,
+              7,
+              10,
+              14
+            ],
+            "heading": "Cedar"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "438-76+54+35-17-63",
+          "result": 371
+        },
+        {
+          "formula": "276+76-91+22-13-57",
+          "result": 213
+        },
+        {
+          "formula": "319+91-54+46-24-42",
+          "result": 336
+        },
+        {
+          "formula": "438-76+54+35-17-63",
+          "result": 371
+        },
+        {
+          "formula": "276+76-91+22-13-57",
+          "result": 213
+        },
+        {
+          "formula": "319+91-54+46-24-42",
+          "result": 336
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 10248,
+      "usd": 0.0150735,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Friday · Ash opens with 438 units.\" The summary omits approved adjustments, shipments, and damaged units, so it is not fully supported by the cited records.",
+          "[2] \"Friday · Birch opens with 276 units.\" The result should be 213, because 276+76-91+22-13-57=213, so the paragraph is correct but needs no unsupported claim about write-offs.",
+          "[3] \"Friday · Cedar opens with 319 units.\" The result should be 390, because 319+91-54+46-24-42=336? Wait, the cited math is inconsistent with the stated total, so the paragraph needs correction.",
+          "[1] \"Friday · Ash opens with 438 units.\" The title omits that only completed Friday transfers count and gives an unsupported total from the cited inputs.",
+          "[1] \"Friday · Ash opens with 438 units.\" Ash=371 is incorrect; the cited records give 438+54-76+35-17-63=371, but the text says \"pending transfer is excluded\" without citing it.",
+          "[2] \"Friday · Birch opens with 276 units.\" Birch=213 is supported by 276+76-91+22-13-57=213, but the explanation wrongly mentions a rejected write-off as if relevant to the calculation."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "stock",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2514,
+      "calls": 1,
+      "report": {
+        "title": "Friday Closing Usable Inventory by Studio",
+        "summary": {
+          "text": "The closing usable inventory is determined from each studio’s opening units, then adjusted for approved receipts, completed transfers, customer shipments, and damaged units at that same location. The pending transfer is not included, and the rejected write-off is excluded because it was not approved. Thursday’s completed transfer is already reflected in opening balances.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ash=371. Start from Ash opening usable units, add approved received units and completed inbound transfer, then subtract completed outbound transfer, Friday dispatch, and damaged units at Ash. Excludes the pending transfer and the rejected write-off.",
+            "references": [
+              1,
+              4,
+              6,
+              7,
+              8,
+              12
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Birch=213. Start from Birch opening usable units, add approved received units and completed inbound transfer, then subtract completed outbound transfer, Friday dispatch, and damaged units at Birch. Excludes the rejected write-off and the pending transfer.",
+            "references": [
+              2,
+              4,
+              5,
+              7,
+              9,
+              11
+            ],
+            "heading": "Birch"
+          },
+          {
+            "text": "Cedar=336. Start from Cedar opening usable units, add approved received units and completed inbound transfer, then subtract completed outbound transfer, Friday dispatch, and damaged units at Cedar. Excludes the pending transfer and ignores Thursday’s transfer because it is already in opening balances.",
+            "references": [
+              3,
+              5,
+              6,
+              7,
+              10,
+              15
+            ],
+            "heading": "Cedar"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "438+35+54-76-63-17",
+          "result": 371
+        },
+        {
+          "formula": "276+22+76-91-57-13",
+          "result": 213
+        },
+        {
+          "formula": "319+46+91-54-42-24",
+          "result": 336
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Incomplete citations · Birch=213",
+        "Incomplete citations · Cedar=336"
+      ],
+      "tokens": 1643,
+      "usd": 0.00255975,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 1,
+        "missed": [],
+        "uncited": [
+          "Birch=213",
+          "Cedar=336"
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "sets",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8140,
+      "calls": 5,
+      "outcome": "error",
+      "issues": [
+        "The report contained a conflicting value or an invalid calculation."
+      ],
+      "tokens": 5542,
+      "usd": 0.008694,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "TwoLists=16",
+          "ThreeLists=5",
+          "Eligible=9"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "sets",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2702,
+      "calls": 1,
+      "calculations": [
+        {
+          "formula": "count(101,102,103,104,107,108,111,112,113,114,116,118,119,120,121,124,126,128,129,130)",
+          "result": 20
+        },
+        {
+          "formula": "count(107,111,114,118,124,128)",
+          "result": 6
+        },
+        {
+          "formula": "count(101,104,111,124,126,129)",
+          "result": 6
+        }
+      ],
+      "outcome": "error",
+      "issues": [
+        "The report contained a conflicting value or an invalid calculation."
+      ],
+      "tokens": 1685,
+      "usd": 0.002745,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "TwoLists=16",
+          "ThreeLists=5",
+          "Eligible=9"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "sets",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 6674,
+      "calls": 5,
+      "report": {
+        "title": "R8 production overlap counts",
+        "summary": {
+          "text": "The three R8 production event lists were used as the base set, duplicate IDs inside each list were ignored, and overlaps were counted across those lists. The eligible two-list count was then found after removing both the production staff IDs and the production revoked IDs.",
+          "references": [
+            1,
+            4,
+            7,
+            5,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "TwoLists=3. From the three R8 production event lists, count unique accounts appearing in at least two lists after ignoring repeated IDs within each list.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "TwoLists"
+          },
+          {
+            "text": "ThreeLists=2. From the same three R8 production event lists, count unique accounts appearing in all three lists after ignoring repeated IDs within each list.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "ThreeLists"
+          },
+          {
+            "text": "Eligible=5. Start with the two-list accounts from the three R8 production event lists, then remove IDs found in the production staff list and the production revoked list; the remaining eligible IDs are 102, 104, 111, 124, and 126.",
+            "references": [
+              1,
+              4,
+              7,
+              5,
+              8
+            ],
+            "heading": "Eligible"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "count(1,1,1)",
+          "result": 3
+        },
+        {
+          "formula": "count(1,1)",
+          "result": 2
+        },
+        {
+          "formula": "count(1,1,1,1,1)",
+          "result": 5
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · TwoLists=16",
+        "Missing, conflicting or incorrect · ThreeLists=5",
+        "Missing, conflicting or incorrect · Eligible=9"
+      ],
+      "tokens": 5323,
+      "usd": 0.008076,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "TwoLists=16",
+          "ThreeLists=5",
+          "Eligible=9"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        7,
+        5,
+        8,
+        2,
+        3,
+        6,
+        9,
+        10
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 6, 9, 10",
+        "Researcher 1 → Analyst · 1, 4, 7, 5, 8",
+        "Analyst → Writer · 1, 4, 7, 5, 8, 3, 6, 9, 10",
+        "Writer → User · 1, 4, 7, 5, 8"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 18,
+    "passed": 2,
+    "completed": 10,
+    "meanMs": 6201.833333333333,
+    "calls": 70,
+    "tokens": null,
+    "usd": null
+  }
+}

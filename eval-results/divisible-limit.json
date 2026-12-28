@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "id": "div-tickets",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 621,
+      "calls": 2,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 621
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 597
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 2 \u00b7 OpenAI rate limit reached. Retry later.",
+        "Writer 1 \u00b7 OpenAI rate limit reached. Retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 2,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Atrium=1954",
+          "Garden=1887"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    }
+  ]
+}

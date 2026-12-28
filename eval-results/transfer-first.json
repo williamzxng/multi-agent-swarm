@@ -1,0 +1,2134 @@
+{
+  "results": [
+    {
+      "id": "kiln",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 22313,
+      "calls": 6,
+      "report": {
+        "title": "Tile Output and Shipping",
+        "summary": {
+          "text": "Start with 32 trays of 25 unfired tiles. Apply the dryer loss, then firing loss, then inspection rejection. Ship only full 24-tile export cartons.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=644.0175. Usable=644.0175 from the ordered losses on the kiln load.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Cartons=26. Cartons=26 by flooring usable tiles into 24-tile cartons.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Cartons"
+          },
+          {
+            "text": "Left=20.0175. Left=20.0175 as the remainder after shipping full cartons only.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(32*25-17)*(7/8)*(94/100)",
+          "result": 644.0175
+        },
+        {
+          "formula": "floor((644.0175)/24)",
+          "result": 26
+        },
+        {
+          "formula": "(644.0175)-(26)*24",
+          "result": 20.0175
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Usable=658",
+        "Missing, conflicting or incorrect · Cartons=27",
+        "Missing, conflicting or incorrect · Left=10"
+      ],
+      "tokens": 7074,
+      "usd": 0.017864249999999998,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 5, 6",
+        "Researcher 1 → Analyst · 2, 1, 3, 4",
+        "Researcher 3 → Analyst · 7",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 27421,
+      "calls": 1,
+      "outcome": "error",
+      "issues": [
+        "The model declined or ran out of space. Try a narrower question."
+      ],
+      "tokens": 5631,
+      "usd": 0.02147325,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "orchard",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 11791,
+      "calls": 5,
+      "report": {
+        "title": "Mature Blocks Totals",
+        "summary": {
+          "text": "Only the mature blocks North and South are included. East is excluded because it is a nursery, and the reclassification proposal was withdrawn.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Trees=120. Add the mature blocks’ tree counts.",
+            "references": [
+              1,
+              3,
+              2,
+              4,
+              5,
+              7
+            ],
+            "heading": "Trees"
+          },
+          {
+            "text": "Weight=2160. Multiply each mature block’s trees by its yield and sum.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Weight"
+          },
+          {
+            "text": "Average=18. Divide total weight by total trees with tree weighting.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Average"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "48+72",
+          "result": 120
+        },
+        {
+          "formula": "48*15+72*20",
+          "result": 2160
+        },
+        {
+          "formula": "(2160)/(120)",
+          "result": 18
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4495,
+      "usd": 0.00862875,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        5,
+        7,
+        2,
+        4,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 2, 4, 6",
+        "Researcher 1 → Analyst · 1, 3, 5, 7",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 7, 6",
+        "Writer → User · 1, 2, 3, 4, 5, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "orchard",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 5517,
+      "calls": 1,
+      "report": {
+        "title": "Mature block totals",
+        "summary": {
+          "text": "Use only blocks marked mature. North and South qualify; East is a nursery and the withdrawn proposal is ignored.",
+          "references": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Trees=120. Add the mature block tree counts.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Trees"
+          },
+          {
+            "text": "Weight=2160. Multiply each mature block by its per-tree yield, then add.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Weight"
+          },
+          {
+            "text": "Average=18. Divide total weight by total trees.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Average"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "48+72",
+          "result": 120
+        },
+        {
+          "formula": "48*15+72*20",
+          "result": 2160
+        },
+        {
+          "formula": "(2160)/(120)",
+          "result": 18
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1691,
+      "usd": 0.00380325,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "orchard",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 15555,
+      "calls": 6,
+      "report": {
+        "title": "Mature Block Totals",
+        "summary": {
+          "text": "Use only mature blocks. North and South qualify, while East is excluded because it is a nursery and the reclassification proposal was withdrawn.",
+          "references": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Trees=120. Added the mature block tree counts for North and South.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Trees"
+          },
+          {
+            "text": "Weight=2160. Multiplied each mature block's trees by its yield and summed the results.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Weight"
+          },
+          {
+            "text": "Average=18. Divided total fruit weight by total trees, weighted by tree count.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Average"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "48+72",
+          "result": 120
+        },
+        {
+          "formula": "48*15+72*20",
+          "result": 2160
+        },
+        {
+          "formula": "(48*15+72*20)/(48+72)",
+          "result": 18
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6822,
+      "usd": 0.01345275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 48910,
+      "calls": 8,
+      "report": {
+        "title": "Tile yield and shipment",
+        "summary": {
+          "text": "Use records 1-6 only. Count the kiln load, then apply dryer, firing, and inspection losses in order. Ship only full cartons of 24 usable tiles. Ignore record 7 because it is a separate sample line.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=644.0175. Usable=644.0175. Start with 800, subtract 17, then apply 1/8 firing loss and 6% inspection loss.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Cartons=26. Cartons=26. Ship only full cartons of 24, so take the floor of usable divided by 24.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Cartons"
+          },
+          {
+            "text": "Left=20.0175. Left=20.0175. Subtract 26 cartons of 24 from usable to get the remainder.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(32*25-17)*(1-1/8)*(1-6/100)",
+          "result": 644.0175
+        },
+        {
+          "formula": "floor((644.0175)/24)",
+          "result": 26
+        },
+        {
+          "formula": "(644.0175)-((26)*24)",
+          "result": 20.0175
+        },
+        {
+          "formula": "((32*25-17)*(1-1/8))*(1-0.06)",
+          "result": 644.0175
+        },
+        {
+          "formula": "floor((644.0175)/24)",
+          "result": 26
+        },
+        {
+          "formula": "(644.0175)-(26)*24",
+          "result": 20.0175
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Usable=658",
+        "Missing, conflicting or incorrect · Cartons=27",
+        "Missing, conflicting or incorrect · Left=10"
+      ],
+      "tokens": 15708,
+      "usd": 0.0420735,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "Usable=658",
+            "Cartons=27",
+            "Left=10"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[5] \"Each full export carton holds 24 usable tiles.\" The text says subtract cartons from usable total, but the remainder must subtract 26×24 tiles, not 26 cartons.",
+          "[1] \"The kiln took 32 trays\" The summary omits the required final Usable, Cartons, and Left results, and the record 7 exclusion is unsupported by the cited evidence."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "dilution",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 14758,
+      "calls": 1,
+      "calculations": [
+        {
+          "formula": "90*16",
+          "result": 1440
+        },
+        {
+          "formula": "(1440)-(30*16)",
+          "result": 960
+        },
+        {
+          "formula": "(960)/(90-30+20)",
+          "result": 12
+        }
+      ],
+      "outcome": "error",
+      "issues": [
+        "The report gives different values for the same field."
+      ],
+      "tokens": 3809,
+      "usd": 0.013323,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Initial=1440",
+          "Remaining=960",
+          "Concentration=12"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "dilution",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 19612,
+      "calls": 6,
+      "report": {
+        "title": "Salt reservoir",
+        "summary": {
+          "text": "Uniform mixing in a 90-litre reservoir with 16 g/L salt, then 30 litres are drained.",
+          "references": [
+            1,
+            2,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "Initial=1440. Multiply the starting volume by the initial concentration.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Initial"
+          },
+          {
+            "text": "Remaining=960. Scale the salt mass by the undrained fraction under uniform mixing.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Remaining"
+          },
+          {
+            "text": "Concentration=Not determinable. The refill amount and refill liquid are missing, so it cannot be determined.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "90*16",
+          "result": 1440
+        },
+        {
+          "formula": "90*16*(90-30)/90",
+          "result": 960
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Concentration=12"
+      ],
+      "tokens": 6908,
+      "usd": 0.015107250000000001,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Concentration=12"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 2,
+          "cited": 2,
+          "missed": [
+            "Concentration=12"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "dilution",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 11048,
+      "calls": 6,
+      "report": {
+        "title": "Salt in Reservoir",
+        "summary": {
+          "text": "Use the initial reservoir volume, the initial salt concentration, the drained volume, the added pure water, and the no-further-changes rule. Ignore unrelated records.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Initial=1440. Multiply the initial volume by the initial concentration.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Initial"
+          },
+          {
+            "text": "Remaining=960. Subtract the drained salt from the initial salt mass.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Remaining"
+          },
+          {
+            "text": "Concentration=12. Divide the remaining salt by the final volume after refill.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "90*16",
+          "result": 1440
+        },
+        {
+          "formula": "90*16-30*16",
+          "result": 960
+        },
+        {
+          "formula": "((960))/(90-30+20)",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4952,
+      "usd": 0.008945249999999998,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        7,
+        3,
+        5,
+        4,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 5",
+        "Researcher 1 → Analyst · 1, 2, 7",
+        "Researcher 3 → Analyst · 4, 6",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "gearing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 5001,
+      "calls": 1,
+      "report": {
+        "title": "Gear train speeds and direction",
+        "summary": {
+          "text": "Eligible records are the installed external-mesh gears in the A to B to C train. Speed follows driver teeth divided by driven teeth, and each external mesh reverses direction.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Bspeed=360. Multiply A speed by 18 divided by 42 for the B shaft.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4,
+              7
+            ],
+            "heading": "Bspeed"
+          },
+          {
+            "text": "Cspeed=150. Use B speed and multiply by 15 divided by 36 for the C shaft.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              7
+            ],
+            "heading": "Cspeed"
+          },
+          {
+            "text": "Direction=CW. Two external meshes reverse direction twice so C matches A.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Direction"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840*18/42",
+          "result": 360
+        },
+        {
+          "formula": "(360)*15/36",
+          "result": 150
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1763,
+      "usd": 0.0040035,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "gearing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 19469,
+      "calls": 5,
+      "report": {
+        "title": "Gear train speeds",
+        "summary": {
+          "text": "Use the installed external gear train A→B→C viewed from the same side, with A at 840 rpm and the given mesh speed and reversal rules.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Bspeed=360. Bspeed=360 rpm from 840*18/42 on the external A-B mesh.",
+            "references": [
+              1,
+              2,
+              5,
+              7,
+              3,
+              4
+            ],
+            "heading": "Bspeed"
+          },
+          {
+            "text": "Cspeed=150. Cspeed=150 rpm from $Bspeed*15/36 on the external B-C mesh.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              4
+            ],
+            "heading": "Cspeed"
+          },
+          {
+            "text": "Direction=CW. Direction=CW from two external reversals along A→B→C.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Direction"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840*18/42",
+          "result": 360
+        },
+        {
+          "formula": "(360)*15/36",
+          "result": 150
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6094,
+      "usd": 0.014789249999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        3,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 6",
+        "Researcher 1 → Analyst · 1, 2, 4, 5, 7",
+        "Analyst → Writer · 1, 2, 5, 7, 3, 4, 6",
+        "Writer → User · 1, 2, 3, 4, 5, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "printing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 20634,
+      "calls": 5,
+      "report": {
+        "title": "Break-even order",
+        "summary": {
+          "text": "Compare total costs for Press A and B on one order. Total cost is setup fee plus per-copy charge, delivery is free, and only the first setup fee counts.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Copies=29. Solve B<A and choose the next whole order size above the break-even point.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "heading": "Copies"
+          },
+          {
+            "text": "Cost=218. Substitute that order size into B's total cost.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Savings=3. Subtract B's cost from A's cost at that same size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "heading": "Savings"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "floor((102-18)/(7-4))+1",
+          "result": 29
+        },
+        {
+          "formula": "102+4*(29)",
+          "result": 218
+        },
+        {
+          "formula": "(18+7*(29))-(218)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6381,
+      "usd": 0.0179145,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "direct",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        5
+      ],
+      "delegation": false,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Writer · 3, 4",
+        "Researcher 1 → Writer · 1, 2",
+        "Researcher 3 → Writer · 6, 7, 5",
+        "Writer → User · 1, 2, 3, 4, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "gearing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 30642,
+      "calls": 6,
+      "report": {
+        "title": "Gear Train Speeds",
+        "summary": {
+          "text": "Installed A-to-B-to-C external gear train viewed from the same side, with A starting at 840 rpm clockwise.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Bspeed=360. The 18-to-42 external mesh gives the B shaft speed.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4,
+              7
+            ],
+            "heading": "Bspeed"
+          },
+          {
+            "text": "Cspeed=150. The fixed 15-to-36 mesh on B gives the C shaft speed.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              7
+            ],
+            "heading": "Cspeed"
+          },
+          {
+            "text": "Direction=CW. Two external meshes reverse twice, so C turns like A.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Direction"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840*18/42",
+          "result": 360
+        },
+        {
+          "formula": "(360)*15/36",
+          "result": 150
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 10242,
+      "usd": 0.02783775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "printing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12412,
+      "calls": 6,
+      "report": {
+        "title": "Press B Break-Even",
+        "summary": {
+          "text": "Eligible presses are A and B. Compare total cost using each press's setup and per-copy charges, and choose the smallest integer order size where B is strictly cheaper.",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Copies=29. Solve 102+4n<18+7n and take the smallest integer n.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Copies"
+          },
+          {
+            "text": "Cost=218. Plug the winning order size into B's cost formula.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Savings=3. Subtract B's cost from A's cost at that order size.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Savings"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "floor((102-18)/(7-4))+1",
+          "result": 29
+        },
+        {
+          "formula": "102+4*(29)",
+          "result": 218
+        },
+        {
+          "formula": "(18+7*(29))-(102+4*(29))",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6223,
+      "usd": 0.0111435,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "trail",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 8976,
+      "calls": 1,
+      "report": {
+        "title": "Trail walk totals",
+        "summary": {
+          "text": "Use the completed uphill and downhill legs only; ignore the closed optional detour, then add the 25-minute rest.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Distance=15. Add the uphill and downhill distances and ignore the closed detour.",
+            "references": [
+              1,
+              3,
+              6,
+              2,
+              4,
+              5
+            ],
+            "heading": "Distance"
+          },
+          {
+            "text": "Moving=210. Convert each leg time to minutes, then add both walking times.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              5
+            ],
+            "heading": "Moving"
+          },
+          {
+            "text": "Elapsed=235. Add the 25-minute rest to the moving time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "6+9",
+          "result": 15
+        },
+        {
+          "formula": "60*(6/3+9/6)",
+          "result": 210
+        },
+        {
+          "formula": "(210)+25",
+          "result": 235
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2762,
+      "usd": 0.008589,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "trail",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 17394,
+      "calls": 6,
+      "report": {
+        "title": "Walk Totals",
+        "summary": {
+          "text": "Use the two listed walking legs once, convert pace with 60 minutes per hour, and include the single 25-minute rest.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Distance=15. Add the two listed legs once.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Distance"
+          },
+          {
+            "text": "Moving=210. Convert each leg to minutes and add them.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Moving"
+          },
+          {
+            "text": "Elapsed=235. Add the 25-minute rest to the moving time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "6+9",
+          "result": 15
+        },
+        {
+          "formula": "(6/3*60)+(9/6*60)",
+          "result": 210
+        },
+        {
+          "formula": "(210)+25",
+          "result": 235
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 7048,
+      "usd": 0.014841,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "printing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 24732,
+      "calls": 1,
+      "outcome": "error",
+      "issues": [
+        "The model declined or ran out of space. Try a narrower question."
+      ],
+      "tokens": 5621,
+      "usd": 0.02146575,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Copies=29",
+          "Cost=218",
+          "Savings=3"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "trail",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10882,
+      "calls": 6,
+      "outcome": "error",
+      "issues": [
+        "Writer · The rendered report exceeded its format limits."
+      ],
+      "tokens": 5130,
+      "usd": 0.00945,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Distance=15",
+          "Moving=210",
+          "Elapsed=235"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2",
+        "Researcher 2 → Analyst · 3, 4",
+        "Researcher 3 → Analyst · 5, 6, 7",
+        "Analyst → Writer · 1, 3, 6, 7, 2, 4, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "restock",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 6218,
+      "calls": 1,
+      "report": {
+        "title": "Stock actions",
+        "summary": {
+          "text": "Active stock policy applies to Tape, Cord, and Glue. Recalled items are HOLD; otherwise BUY only when on hand plus incoming is strictly below reorder point.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tape=SKIP. Tape is not recalled and 7+5 is not below 12, so SKIP.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Tape"
+          },
+          {
+            "text": "Cord=BUY. Cord is not recalled and 4+1 is below 7, so BUY.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Cord"
+          },
+          {
+            "text": "Glue=HOLD. Glue is recalled, so the override makes it HOLD.",
+            "references": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "heading": "Glue"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2174,
+      "usd": 0.005823,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "restock",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12252,
+      "calls": 6,
+      "report": {
+        "title": "Stock Actions",
+        "summary": {
+          "text": "Active stock policy for Tape, Cord, and Glue uses the recall override first, then the reorder-point rule.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tape=SKIP. Tape is SKIP because 7+5=12 is not below 12.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Tape"
+          },
+          {
+            "text": "Cord=BUY. Cord is BUY because 4+1=5 is below 7.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Cord"
+          },
+          {
+            "text": "Glue=HOLD. Glue is HOLD because the active recall override applies before the buy rule.",
+            "references": [
+              1,
+              2,
+              5,
+              6,
+              7
+            ],
+            "heading": "Glue"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6960,
+      "usd": 0.013357500000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "restock",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 15194,
+      "calls": 6,
+      "report": {
+        "title": "Stock Actions",
+        "summary": {
+          "text": "Apply the active stock policy. Recalled items are HOLD first; otherwise BUY only when on hand plus incoming is strictly below reorder point.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tape=SKIP. Tape=SKIP because it is not recalled and 7+5 is not below 12.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Tape"
+          },
+          {
+            "text": "Cord=BUY. Cord=BUY because it is not recalled and 4+1 is below 7.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Cord"
+          },
+          {
+            "text": "Glue=HOLD. Glue=HOLD because the recall override applies before the BUY rule.",
+            "references": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "heading": "Glue"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6762,
+      "usd": 0.01635525,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4",
+        "Researcher 1 → Analyst · 1, 2, 3",
+        "Researcher 3 → Analyst · 5, 6, 7",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "crates",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 15488,
+      "calls": 6,
+      "report": {
+        "title": "Crate contents",
+        "summary": {
+          "text": "Three crates each hold APPLES, PEARS, or MIX, one of each, and every label is wrong. A draw from A was a pear.",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "A=PEARS. A cannot be MIX, and the pear draw rules out APPLES.",
+            "references": [
+              1,
+              4,
+              2,
+              3
+            ],
+            "heading": "A"
+          },
+          {
+            "text": "B=MIX. With A=PEARS, B cannot be APPLES, so the remaining fit is MIX.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "B"
+          },
+          {
+            "text": "C=APPLES. C cannot be PEARS; with A and B fixed, C must be APPLES.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "C"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5903,
+      "usd": 0.012924749999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 6",
+        "Researcher 1 → Analyst · 1, 2, 3",
+        "Researcher 3 → Analyst · 5, 7",
+        "Analyst → Writer · 1, 4, 2, 3, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "crates",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 17413,
+      "calls": 6,
+      "report": {
+        "title": "Crate contents",
+        "summary": {
+          "text": "Three crates A, B, and C contain one each of APPLES, PEARS, and MIX, and every label is wrong. The pear draw from A rules out APPLES for A, so A must be PEARS.",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "A=PEARS. A is not MIX from its wrong label and not APPLES from the pear draw.",
+            "references": [
+              1,
+              4,
+              2,
+              3
+            ],
+            "heading": "A"
+          },
+          {
+            "text": "B=MIX. B is not APPLES, and after A=PEARS the only remaining fit is MIX.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "B"
+          },
+          {
+            "text": "C=APPLES. C is not PEARS, and with A=PEARS and B=MIX the remaining type is APPLES.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "C"
+          }
+        ]
+      },
+      "outcome": "error",
+      "issues": [
+        "Incomplete research"
+      ],
+      "tokens": 7302,
+      "usd": 0.015800250000000002,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "A=PEARS",
+          "B=MIX",
+          "C=APPLES"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 14195,
+      "calls": 6,
+      "report": {
+        "title": "Duty Officer Surnames",
+        "summary": {
+          "text": "Use the ticket class and active directory to identify the desk for each ticket.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. River is P, P routes to Red, and the Red shift override makes ALI final.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. Lake is R, R routes to Blue, and Blue stays with WONG.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. Hill is S, S routes to Red, and the Red shift override makes ALI final.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6568,
+      "usd": 0.0125985,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "crates",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 20920,
+      "calls": 1,
+      "report": {
+        "title": "Crate contents",
+        "summary": {
+          "text": "Three crates A, B, and C contain APPLES, PEARS, or MIX, one of each, and every label is wrong while the labels have not yet been changed.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "A=PEARS. A is not MIX, and the pear draw rules out APPLES.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "heading": "A"
+          },
+          {
+            "text": "B=MIX. B is not APPLES, and with A already PEARS it must be MIX.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "heading": "B"
+          },
+          {
+            "text": "C=APPLES. C gets the remaining fruit type, which is APPLES.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "heading": "C"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4981,
+      "usd": 0.0185745,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 9055,
+      "calls": 1,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "River, Lake, and Hill are the ticket set. Use the active routing directory to map each class, then apply the Red-desk shift override only where needed.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. River is P, which routes to Red, and Red is overridden to ALI this shift.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. Lake is R, which routes to Blue, so the standard Blue officer remains final.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. Hill is S, which routes to Red, and Red is overridden to ALI this shift.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2759,
+      "usd": 0.00854175,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10117,
+      "calls": 5,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "Use tickets River, Lake, and Hill, routed by the active directory; apply the Red-desk shift override only where that desk is used.",
+          "references": [
+            1,
+            2,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=WONG. R is routed to Blue, so use the Blue officer.",
+            "references": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=ALI. P is routed to Red, and the Red shift is overridden.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. S is routed to Red, and the Red shift is overridden.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · River=ALI",
+        "Missing, conflicting or incorrect · Lake=WONG"
+      ],
+      "tokens": 4681,
+      "usd": 0.00900075,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "River=ALI",
+          "Lake=WONG"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 · No handoff",
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Analyst → Writer · 1, 2, 4, 3, 5, 6",
+        "Writer → User · 1, 2, 5, 4, 3"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 27,
+    "passed": 18,
+    "completed": 22,
+    "meanMs": 16589.59259259259,
+    "calls": 115,
+    "tokens": 156444,
+    "usd": 0.38768175000000005
+  }
+}

@@ -1,0 +1,80 @@
+--- a/lib/server/evidence-audit.ts
++++ b/lib/server/evidence-audit.ts
+@@ -86,16 +86,36 @@
+ // citations come from the draft and cannot be rewritten by the Critic.
+ export function reviewAudit(parts: ReturnType<typeof reviewParts>) {
+   const verdict = z.strictObject({
++    quantity: z.enum(["wholeItems","measurement","other"]),
+     verdict: z.enum(["supported","revise"]),
+     reason: z.string().min(1).max(360),
+   });
+   const selection = z.strictObject(Object.fromEntries(parts.map(p=>["part"+p.part,verdict])));
+   function render(raw: unknown) {
+     const decisions = selection.parse(raw);
+-    return { checks: parts.map(({part,references})=>({part,references,...decisions["part"+part]})) };
++    return { checks: parts.map(({part, references, evidence, heading, text}) => {
++      const { quantity, verdict, reason } = decisions["part"+part];
++      const value = text.startsWith(heading+"=") ? text.slice(heading.length+1).match(/^-?\d+\.\d+/)?.[0] : undefined;
++      // A domain check is independent of the model's pass/fail verdict.
++      // Anchor the correction to the same paragraph, favouring a timing clue.
++      if (part && quantity === "wholeItems" && value && !Number.isInteger(Number(value))) {
++        const source = evidence.find(e=>/\b(before|earlier|prior to|already)\b/i.test(e.quote ?? "")) ?? evidence[0];
++        const excerpt = source?.quote?.match(/[^"“”\n]{5,75}/)?.[0];
++        const prefix = excerpt ? '[' + source.id + '] "' + excerpt + '" ' : "";
++        return {part, references, verdict:"revise" as const,
++          reason: prefix + "A count of indivisible items cannot be fractional. Rebuild from the measured starting quantity. Exclude changes before that measurement. Do not round to hide a discrepancy."};
++      }
++      return { part, references, verdict, reason };
++    }) };
+   }
+   const prompt = `Check each part independently against its own cited evidence.
++First classify the requested quantity independently of the reported number.
++Use wholeItems for counts of physical objects or people, measurement for
++continuous quantities, rates and statistics, and other for labels and scope.
+ Reconstruct eligibility and the starting balance before looking at the draft.
++The references array IS the paragraph's visible citation list. Never demand
++inline markers. For a missing citation identify the specific missing source
++and the unsupported claim. Consider exceptions even when they do not apply.
+ Cross-check each named group against any status changes elsewhere in the
+ findings. Apply a group exclusion to every observation of that group.
+ Use the server calculation log to check inputs. Check for omitted conditions,
+--- a/lib/server/pipeline.ts
++++ b/lib/server/pipeline.ts
+@@ -337,18 +337,24 @@
+   const excluded = new Set<number>();
+   const allowed = inbox.writer.map(f => f.id);
+   if (inbox.writer.length) writerInput.findings = inbox.writer;
+-  if (inbox.analyst.length) {
++  // Direct peer handoffs still reach the Writer. When every peer chooses
++  // direct, a broad Reviewed task also needs the independent scope check.
++  const needsAudit = reviewed && keepContext && broad;
++  if (inbox.analyst.length || needsAudit) {
+     // Peer batches can miss cross-batch dependencies. The scope audit sees
+     // successful assignments only, including the no-match background.
+     const audit = keepContext && broad;
+     const recordsForAnalysis = audit
+       ? [...findings, ...background].sort((a,b)=>a.id-b.id) : inbox.analyst;
+     const ids = recordsForAnalysis.map(f => f.id);
++    if (needsAudit && !inbox.analyst.length) {
++      context.reviewMessage("Server", "Analyst", "Check the scope of direct handoffs before review.", ids);
++    }
+     const agent = audit ? { ...analyst, outputSchema: auditedAnalysis } : analyst;
+     const governing = governingRecords(recordsForAnalysis);
+     const analysis = await runAgent<Analysis & { excluded?: number[]; alreadyApplied?: number[] }>(
+       agent, { question, findings: recordsForAnalysis, ...(audit && governing.length && { possibleRuleIds: governing }) },
+-      a => validReferences(a.insights, ids) && [...a.excluded ?? [], ...a.alreadyApplied ?? []].every(id=>ids.includes(id)));
++      a => validReferences(a.insights, ids) && [...(a.excluded ?? []), ...(a.alreadyApplied ?? [])].every(id=>ids.includes(id)));
+     if (!analysis || signal.aborted) return;
+     // Retain verified operands and source chains across lossy summaries.
+     // Only evidence accepted by this run's Researchers can reach the Writer.
+--- a/lib/server/shared-context.ts
++++ b/lib/server/shared-context.ts
+@@ -56,7 +56,7 @@
+     publish("Writer", "User", report.summary.text, [report.summary, ...report.sections].flatMap(p => p.references));
+   }
+ 
+-  function reviewMessage(from: "Writer" | "Critic" | "User" | "Server", to: "Critic" | "Writer" | "User",
++  function reviewMessage(from: "Writer" | "Critic" | "User" | "Server", to: "Critic" | "Writer" | "User" | "Analyst",
+     summary: string, ids: number[]) {
+     if (!closed || finished) throw new Error("Review is unavailable.");
+     publish(from, to, summary, ids);

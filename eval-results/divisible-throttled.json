@@ -1,0 +1,517 @@
+{
+  "results": [
+    {
+      "id": "div-tickets",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 1080,
+      "calls": 2,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1078
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1080
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 2,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Atrium=1954",
+          "Garden=1887"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-freight",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 775,
+      "calls": 3,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 775
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 773
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 366
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 3 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "East=8",
+          "West=10",
+          "South=9"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-bakery",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 753,
+      "calls": 4,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 193
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 741
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 182
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 753
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 3 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 4 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 4,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Rye=14",
+          "Wheat=28",
+          "Oat=37",
+          "Corn=15"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-mix",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 787,
+      "calls": 2,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 743
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 787
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 2,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Dusk=50",
+          "Dawn=65"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-quilt",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 863,
+      "calls": 3,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 862
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 754
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 199
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 3 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Linen=11",
+          "Wool=11",
+          "Silk=32"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-circuit",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 810,
+      "calls": 4,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 810
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 196
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 234
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 727
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 3 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 4 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 4,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Fern=2757",
+          "Rose=2615",
+          "Elm=4272",
+          "Yew=2742"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-rental",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 751,
+      "calls": 2,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 722
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 751
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 2,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Juniper=394",
+          "Thyme=163"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-cafe",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 811,
+      "calls": 3,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 169
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 811
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 793
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 3 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Ivy=265",
+          "Bean=217",
+          "Fig=139"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-band",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 810,
+      "calls": 4,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 810
+        },
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 544
+        },
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 226
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 795
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 3 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 4 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 4,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Moss=212",
+          "Brass=125",
+          "Neon=160",
+          "Mint=180"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    },
+    {
+      "id": "div-weave",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 827,
+      "calls": 2,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 826
+        },
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 752
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 2 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later.",
+        "Writer 1 \u00b7 OpenAI reached a rate or quota limit. Check your usage or retry later."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer \u00b7 No group returned a valid answer."
+      ],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 2,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Kite=10",
+          "Lark=15"
+        ],
+        "uncited": []
+      },
+      "retries": 2
+    }
+  ]
+}

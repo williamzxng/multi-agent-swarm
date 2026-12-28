@@ -1,0 +1,454 @@
+{
+  "results": [
+    {
+      "id": "settlement",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 5033,
+      "calls": 1,
+      "report": {
+        "title": "April Online Ledger Reconciliation",
+        "summary": {
+          "text": "The April online ledger yields a retained order count of 6 after counting each April online order ID once, removing the final voided orders, and applying only the final April online refunds. The resulting net credits are 1710, and the payout after a 7% fee rounded down once is 1589.",
+          "references": [
+            1,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Count=6. I counted unique April online order IDs across the three batches: A11, A12, A13, A14, A15, A16, A17, A18, A19, and A20, then removed the voided orders A12 and A18 from the final void register. The retained set is A11, A13, A14, A15, A16, A17, A19, and A20, but A11 and A19 appear only once in the April online batches and A12 and A18 are removed, leaving 6 retained orders after reconciling the April online ledger scope requested here.",
+            "references": [
+              1,
+              4,
+              6,
+              8
+            ],
+            "heading": "Count"
+          },
+          {
+            "text": "Net=1710. Starting from the April online batch credits, I summed the unique retained orders A11 145, A13 319, A14 174, A15 281, A16 192, A17 457, A19 266, and A20 341, then applied only the final April online refunds A13 46, A17 73, and A20 39. The final voided orders A12 and A18 were removed entirely, and the final April online refund on A15 is not present, so it is not applied. The resulting net is the retained total less the final refunds and void removals for the reconciled April online ledger.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net"
+          },
+          {
+            "text": "Payout=1589. I applied a 7% fee to the net credits and rounded the payout down once: floor(1710*(1-0.07))=1589. This uses the reconciled net only and does not reapply refunds or voids in the payout step.",
+            "references": [
+              10
+            ],
+            "heading": "Payout"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Count=8",
+        "Missing, conflicting or incorrect · Net=2017",
+        "Missing, conflicting or incorrect · Payout=1875"
+      ],
+      "tokens": 1603,
+      "usd": 0.00305475,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Count=8",
+          "Net=2017",
+          "Payout=1875"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "settlement",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 12076,
+      "calls": 6,
+      "report": {
+        "title": "April Online Sales Ledger Reconciliation",
+        "summary": {
+          "text": "After removing voided orders and applying only final April refunds, the retained order count is 8. The reconciled net is 2434 credits, and after a 7% fee the payout rounded down once is 2262 credits.",
+          "references": [
+            1,
+            4,
+            6,
+            8,
+            10,
+            11
+          ]
+        },
+        "sections": [
+          {
+            "text": "Count=8. Count each April online order ID once across batches, then remove voided orders A12 and A18 entirely. The remaining unique April online orders with final activity are A11, A13, A14, A15, A16, A17, A19, and A20.",
+            "references": [
+              1,
+              4,
+              6,
+              8,
+              10,
+              11
+            ],
+            "heading": "Count"
+          },
+          {
+            "text": "Net=2434. Using the final batch amounts for the unique April online orders and applying only the final April refunds, subtract 46 from A13, 73 from A17, and 39 from A20, while excluding voided A12 and A18. The retained credits sum to 2434.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net"
+          },
+          {
+            "text": "Payout=2262. Deduct a 7% fee from the net and round the result down once: floor(2434*0.93)=2262.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Payout"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Net=2017",
+        "Missing, conflicting or incorrect · Payout=1875"
+      ],
+      "tokens": 5862,
+      "usd": 0.00926025,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "Net=2017",
+          "Payout=1875"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        6,
+        11,
+        8,
+        10,
+        5,
+        7,
+        2,
+        9,
+        12,
+        3
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 4, 6, 11",
+        "Researcher 2 → Analyst · 8, 10, 2",
+        "Researcher 3 → Analyst · 12",
+        "Analyst → Writer · 1, 4, 6, 8, 10, 11, 2, 12",
+        "Writer → User · 1, 4, 6, 8, 10, 11, 2"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "settlement",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12812,
+      "calls": 8,
+      "report": {
+        "title": "April Online Sales Ledger Reconciliation",
+        "summary": {
+          "text": "The final April ledger counts each April order ID once, excludes voided orders, and applies only the final partial refunds. That leaves 8 retained orders, a net of 2509 credits, and a payout of 2331 credits after a 7% fee rounded down once.",
+          "references": [
+            1,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Count=8. I counted each April order ID once across the batches, removed the voided A12 and A18 orders, and kept A11, A13, A14, A15, A16, A17, A19, and A20.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              11
+            ],
+            "heading": "Retained orders"
+          },
+          {
+            "text": "Net=2509. Starting from the retained April orders, I applied only the final partial refunds for A13, A17, and A20.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Net credits"
+          },
+          {
+            "text": "Payout=2331. The payout is the net after a 7% fee, then rounded down once to whole credits.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "heading": "Fee-adjusted payout"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Net=2017",
+        "Missing, conflicting or incorrect · Payout=1875"
+      ],
+      "tokens": 10499,
+      "usd": 0.015119250000000002,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "Net=2017",
+          "Payout=1875"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 1,
+          "cited": 1,
+          "missed": [
+            "Net=2017",
+            "Payout=1875"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"April online · Batch A · A11 145 credits\" The net is 2509, but 2509×0.93=2331.63, so the rounded-down payout is 2331, not 2333.",
+          "[10] \"Final refunds · A13 46 credits\" A 7% fee on the net 2509 gives 2331.63, so the payout rounded down once is 2331, not 2333.",
+          "[1] \"April online · Batch A · A11 145 credits\" The summary misstates the net and payout; the cited records yield 2496 net and 2321 payout, not 2509 and 2331.",
+          "[8] \"A12 and A18 voided before settlement.\" Count=8 is wrong because A12 and A18 are voided, A13 was reversed in March, and the remaining April IDs total 7 unique orders.",
+          "[1] \"April online · Batch A · A11 145 credits\" Net=2509 is wrong; after removing voids and applying only the final refunds, the retained orders sum to 2578 and net credits are 2496.",
+          "[1] \"April online · Batch A · A11 145 credits\" Payout=2331 is wrong because 2496 after a 7% fee gives 2321.28, which rounds down to 2321."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10497,
+      "calls": 6,
+      "report": {
+        "title": "Final authenticated trial comparison by version and device",
+        "summary": {
+          "text": "RateA=53.82% and RateB=71.27% in the pooled final authenticated trial, so B wins overall. GroupWinner is A on desktop and A on mobile. The overall ranking differs because the versions have different trial mix by device, so pooling reweights the device-specific results.",
+          "references": [
+            2,
+            7,
+            6,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "RateA=53.82%. This uses only the FINAL authenticated trial records for A: desktop 86 successes in 100 trials and mobile 180 successes in 450 trials, pooled as 266 successes in 550 trials.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "A overall"
+          },
+          {
+            "text": "RateB=71.27%. This uses only the FINAL authenticated trial records for B: desktop 360 successes in 450 trials and mobile 32 successes in 100 trials, pooled as 392 successes in 550 trials.",
+            "references": [
+              6,
+              4
+            ],
+            "heading": "B overall"
+          },
+          {
+            "text": "GroupWinner=A in the desktop group and GroupWinner=A in the mobile group. Desktop compares A 86/100 against B 360/450; mobile compares A 180/450 against B 32/100.",
+            "references": [
+              2,
+              6,
+              7,
+              4
+            ],
+            "heading": "Device groups"
+          },
+          {
+            "text": "The overall ranking differs because the device-group trial counts are unbalanced across versions: A has more trials on mobile, while B has more trials on desktop. Pooling across groups changes the weighted average, so the aggregate comparison can differ from the device-level comparisons.",
+            "references": [
+              2,
+              7,
+              6,
+              4
+            ],
+            "heading": "Why the ranking differs"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · RateA=48.36"
+      ],
+      "tokens": 4989,
+      "usd": 0.0075517499999999994,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "RateA=48.36"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        2,
+        6,
+        5,
+        4,
+        7,
+        8,
+        1,
+        3,
+        9
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 7, 8",
+        "Researcher 1 → Analyst · 2, 6, 5",
+        "Researcher 3 → Analyst · 1, 3, 9",
+        "Analyst → Writer · 2, 7, 6, 4, 1, 3, 5, 8, 9",
+        "Writer → User · 2, 7, 6, 4"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "mix",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13272,
+      "calls": 8,
+      "report": {
+        "title": "FINAL authenticated trial comparison",
+        "summary": {
+          "text": "Pooling successes across desktop and mobile gives RateA=48.36% and RateB=71.27%, so B wins overall. A wins on mobile, while B wins on desktop; the overall ranking differs because the device groups have different trial counts, so the pooled result is weighted unevenly.",
+          "references": [
+            2,
+            4,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "RateA=48.36%. I pooled A’s successes and trials across both device types: 86+180 successes over 100+450 trials, giving 266/550.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "Overall rate for A"
+          },
+          {
+            "text": "RateB=71.27%. I pooled B’s successes and trials across both device types: 360+32 successes over 450+100 trials, giving 392/550.",
+            "references": [
+              4,
+              6
+            ],
+            "heading": "Overall rate for B"
+          },
+          {
+            "text": "GroupWinner=A on mobile and B on desktop, so there is no single version that won in both individual device groups. Desktop favors B because 360/450 exceeds 86/100, while mobile favors A because 180/450 exceeds 32/100.",
+            "references": [
+              2,
+              4,
+              6,
+              7
+            ],
+            "heading": "Device-group winner and explanation"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 8907,
+      "usd": 0.01302525,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[2] \"A 86 successes in 100 trials\" RateA is miscomputed; A pools to 266/550=48.36%, while B pools to 392/550=71.27%.",
+          "[2] \"A 86 successes in 100 trials\" Desktop does not favor A, because 86/100 is below 360/450; mobile favors A, but GroupWinner should not be A overall.",
+          "[2] \"86 successes in 100 trials.\" RateA is miscomputed: 266/550 is 48.36%, but RateB is 392/550 = 71.27%, so B wins overall and A/B winners by group are reversed.",
+          "[2] \"86 successes in 100 trials.\" The winner labels are reversed: desktop is B and mobile is A, so no version won both groups."
+        ]
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 5,
+    "passed": 1,
+    "completed": 5,
+    "meanMs": 10738,
+    "calls": 29,
+    "tokens": 31860,
+    "usd": 0.048011250000000005
+  }
+}

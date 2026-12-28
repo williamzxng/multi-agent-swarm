@@ -1,0 +1,313 @@
+{
+  "results": [
+    {
+      "id": "turbine",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 6430,
+      "calls": 1,
+      "report": {
+        "title": "Generation, delivery, and credits",
+        "summary": {
+          "text": "A and B generated power; C is offline, excluding its prior run; 1 MW for 1 hour equals 1 MWh; 90% reaches grid; 50 credits per delivered MWh.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Generated=108. Add A output and B output; exclude C because it is offline, so its earlier run is obsolete.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              5,
+              6
+            ],
+            "heading": "Generated"
+          },
+          {
+            "text": "Delivered=97.2. Apply the 90% grid-delivery factor to total generated energy.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              6
+            ],
+            "heading": "Delivered"
+          },
+          {
+            "text": "Credits=4860. Multiply delivered energy by the credit rate per delivered MWh.",
+            "references": [
+              4,
+              5,
+              6,
+              1,
+              2,
+              3,
+              7,
+              8
+            ],
+            "heading": "Credits"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(8*9)+(6*0.5*12)",
+          "result": 108
+        },
+        {
+          "formula": "(108)*0.9",
+          "result": 97.2
+        },
+        {
+          "formula": "(97.2)*50",
+          "result": 4860
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2147,
+      "usd": 0.00571275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "turbine",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9759,
+      "calls": 3,
+      "report": {
+        "title": "Energy totals and credits",
+        "summary": {
+          "text": "Farm C [7][8] excluded; Farm A and B generated power [1][2][3][4]; grid loss and credits use [5][6].",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Generated=108. Sum Farm A output and Farm B half-rated output; exclude offline obsolete Farm C.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              8
+            ],
+            "heading": "Generated"
+          },
+          {
+            "text": "Delivered=97.2. Apply the 90% transmission factor to generated energy.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8
+            ],
+            "heading": "Delivered"
+          },
+          {
+            "text": "Credits=4860. Multiply delivered energy by the 50-credit rate.",
+            "references": [
+              5,
+              6,
+              1,
+              2,
+              3,
+              4,
+              7,
+              8
+            ],
+            "heading": "Credits"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "sum(8*9,(6/2)*12)",
+          "result": 108
+        },
+        {
+          "formula": "(108)*0.9",
+          "result": 97.2
+        },
+        {
+          "formula": "(97.2)*50",
+          "result": 4860
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4312,
+      "usd": 0.00902025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "turbine",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10768,
+      "calls": 3,
+      "report": {
+        "title": "Energy and Credit Totals",
+        "summary": {
+          "text": "Active farms A and B generated energy; 1 MW for 1 hour equals 1 MWh; 90% reaches grid; credits are 50 per delivered MWh.[1][2][3][4][5][6]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Generated=108. Convert each active farm’s power and runtime to MWh, then add the outputs.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Generated"
+          },
+          {
+            "text": "Delivered=97.2. Apply the 90% transmission rule to Generated.",
+            "references": [
+              4,
+              5,
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "Delivered"
+          },
+          {
+            "text": "Credits=4860. Multiply Delivered by the credit rate.",
+            "references": [
+              5,
+              6,
+              4,
+              1,
+              2,
+              3
+            ],
+            "heading": "Credits"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "8*9+(6*0.5*12)",
+          "result": 108
+        },
+        {
+          "formula": "(108)*0.9",
+          "result": 97.2
+        },
+        {
+          "formula": "(97.2)*50",
+          "result": 4860
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3722,
+      "usd": 0.007801499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6,
+        8
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 3, 4",
+        "Researcher 2 → Analyst · 5, 7",
+        "Researcher 3 → Analyst · 6, 8",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7, 8",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 3,
+    "passed": 3,
+    "completed": 3,
+    "meanMs": 8985.666666666666,
+    "calls": 7,
+    "tokens": 10181,
+    "usd": 0.0225345
+  }
+}

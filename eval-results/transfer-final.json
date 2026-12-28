@@ -1,0 +1,2329 @@
+{
+  "results": [
+    {
+      "id": "kiln",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2593,
+      "calls": 1,
+      "outcome": "empty",
+      "issues": [
+        "No answer despite relevant evidence"
+      ],
+      "tokens": 1438,
+      "usd": 0.0022635,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "orchard",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7701,
+      "calls": 5,
+      "report": {
+        "title": "Mature block totals",
+        "summary": {
+          "text": "Starting state is the mature blocks only. The population is North and South because North is mature with 48 trees and South is mature with 72 trees. East is excluded because it is a nursery, and the later proposal to classify East as mature was withdrawn.",
+          "references": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Trees=120. Add the tree counts for the mature blocks only.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Trees"
+          },
+          {
+            "text": "Weight=2160. Multiply each mature block by its per-tree yield and add the results.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Weight"
+          },
+          {
+            "text": "Average=18. Divide total weight by total trees for the tree-weighted mean.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Average"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "48+72",
+          "result": 120
+        },
+        {
+          "formula": "48*15+72*20",
+          "result": 2160
+        },
+        {
+          "formula": "(48*15+72*20)/(48+72)",
+          "result": 18
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4176,
+      "usd": 0.006672,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        5,
+        7,
+        2,
+        4,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 2, 4, 6",
+        "Researcher 1 → Analyst · 1, 3, 5, 7",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 7, 6",
+        "Writer → User · 1, 3, 5, 7, 2, 4"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 15306,
+      "calls": 6,
+      "report": {
+        "title": "Tiles, cartons, and leftovers",
+        "summary": {
+          "text": "Start from the kiln batch of 32 trays of 25 tiles each, then apply only the in-scope losses in order. The dryer loss of 17 happens before firing. Firing destroys one eighth of the tiles loaded after the dryer loss. Inspection rejects 6 percent of the firing survivors. Export cartons hold 24 usable,",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=644.0175. Multiply the trays by tiles, subtract the dryer loss, then apply firing and inspection losses in order.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Cartons=26. Divide usable tiles by carton size and keep only full cartons.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Cartons"
+          },
+          {
+            "text": "Left=20.0175. Subtract the shipped full cartons from the usable total.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(32*25-17)*(1-1/8)*(1-6/100)",
+          "result": 644.0175
+        },
+        {
+          "formula": "floor((644.0175)/24)",
+          "result": 26
+        },
+        {
+          "formula": "(644.0175)-24*(26)",
+          "result": 20.0175
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Usable=658",
+        "Missing, conflicting or incorrect · Cartons=27",
+        "Missing, conflicting or incorrect · Left=10"
+      ],
+      "tokens": 7152,
+      "usd": 0.012849,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "Usable=658",
+            "Cartons=27",
+            "Left=10"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 16605,
+      "calls": 5,
+      "report": {
+        "title": "Tile shipment counts",
+        "summary": {
+          "text": "Start with the kiln load from 32 trays of 25 unfired tiles each, then apply the dryer loss of 17 tiles, then firing loss of one eighth of the loaded tiles, then inspection rejection of 6 percent of the survivors. The warehouse ships full cartons only, with 24 usable tiles per carton. Decorative sam​",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=644.0175. Start from 32x25, then apply the losses in order.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Cartons=26. Divide usable tiles by 24 and keep only full cartons.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Cartons"
+          },
+          {
+            "text": "Left=20.0175. Subtract shipped tiles from the usable total.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(32*25-17)*(7/8)*0.94",
+          "result": 644.0175
+        },
+        {
+          "formula": "floor((644.0175)/24)",
+          "result": 26
+        },
+        {
+          "formula": "(644.0175)-((26)*24)",
+          "result": 20.0175
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Usable=658",
+        "Missing, conflicting or incorrect · Cartons=27",
+        "Missing, conflicting or incorrect · Left=10"
+      ],
+      "tokens": 5654,
+      "usd": 0.0130155,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        2,
+        3,
+        4,
+        7,
+        5,
+        6,
+        1
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 5, 6, 1",
+        "Researcher 1 → Analyst · 2, 3, 4, 7",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "orchard",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4070,
+      "calls": 1,
+      "report": {
+        "title": "Mature Blocks Totals",
+        "summary": {
+          "text": "Starting state is the mature blocks only. North and South are mature with 48 and 72 trees and yields of 15 and 20 kg per tree. East is excluded because it is a nursery and the withdrawn proposal does not change that starting state.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Trees=120. Add the mature tree counts for North and South.",
+            "references": [
+              1,
+              3,
+              2,
+              4,
+              5,
+              7
+            ],
+            "heading": "Trees"
+          },
+          {
+            "text": "Weight=2160. Multiply each mature block's trees by its yield and add the results.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Weight"
+          },
+          {
+            "text": "Average=18. Divide total fruit weight by total mature tree count.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Average"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "48+72",
+          "result": 120
+        },
+        {
+          "formula": "48*15+72*20",
+          "result": 2160
+        },
+        {
+          "formula": "(48*15+72*20)/(48+72)",
+          "result": 18
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1820,
+      "usd": 0.0040425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "orchard",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11342,
+      "calls": 6,
+      "report": {
+        "title": "Mature block totals",
+        "summary": {
+          "text": "Start with the three named blocks North, South, and East from the findings. Count only mature blocks. North is mature, South is mature, and East is excluded because it is a nursery and the proposal to reclassify it was withdrawn. Use the records only once and do not include any preliminary or out-of",
+          "references": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Trees=120. Add the tree counts for the mature blocks.",
+            "references": [
+              1,
+              3,
+              7,
+              5
+            ],
+            "heading": "Trees"
+          },
+          {
+            "text": "Weight=2160. Multiply each mature block's trees by its per-tree yield and add.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Weight"
+          },
+          {
+            "text": "Average=18. Divide total fruit weight by total mature-block trees.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Average"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "48+72",
+          "result": 120
+        },
+        {
+          "formula": "48*15+72*20",
+          "result": 2160
+        },
+        {
+          "formula": "(48*15+72*20)/(48+72)",
+          "result": 18
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6290,
+      "usd": 0.010245,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "dilution",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2765,
+      "calls": 1,
+      "report": {
+        "title": "Salt in Reservoir",
+        "summary": {
+          "text": "Start with the reservoir’s 90 litres of mixed solution at 16 grams of salt per litre. The pump drains 30 litres of that uniform mixture, then 20 litres of pure water are added. Exclude the 200-litre reserve reservoir and the rejected brine proposal because they do not affect this reservoir’s salt, a",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Initial=1440. Multiply starting volume by starting concentration.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Initial"
+          },
+          {
+            "text": "Remaining=960. Subtract the drained salt from the initial salt.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Remaining"
+          },
+          {
+            "text": "Concentration=12. Divide remaining salt by the final volume after the water refill.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "90*16",
+          "result": 1440
+        },
+        {
+          "formula": "90*16-30*16",
+          "result": 960
+        },
+        {
+          "formula": "(90*16-30*16)/(90-30+20)",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1446,
+      "usd": 0.00234825,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "gearing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2374,
+      "calls": 1,
+      "report": {
+        "title": "Gear train speeds and direction",
+        "summary": {
+          "text": "Starting state. Shaft A is the input at 840 rpm clockwise. The installed train has an 18 tooth gear on A meshing with a 42 tooth gear on B, then a 15 tooth gear fixed to B meshing with a 36 tooth gear on C. All installed meshes are external, so each mesh reverses direction. The spare 30 tooth gear,",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Bspeed=360. Use the first external mesh speed ratio from A to B.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4,
+              7
+            ],
+            "heading": "Bspeed"
+          },
+          {
+            "text": "Cspeed=150. Apply the second mesh ratio from B to C.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              7
+            ],
+            "heading": "Cspeed"
+          },
+          {
+            "text": "Direction=CW. Two external meshes reverse direction twice, so C matches A.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Direction"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840*18/42",
+          "result": 360
+        },
+        {
+          "formula": "840*18/42*15/36",
+          "result": 150
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1521,
+      "usd": 0.00257325,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "dilution",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 14265,
+      "calls": 6,
+      "report": {
+        "title": "Salt in reservoir",
+        "summary": {
+          "text": "Start with the reservoir in finding 1 containing 90 litres at 16 grams per litre from finding 2. Drain 30 litres of the well mixed solution from finding 3, then add 20 litres of pure water from finding 4, with no further changes from finding 5. Findings 6 and 7 are irrelevant because the reserve容量/c",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Initial=1440. Multiply the starting volume by the starting concentration.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Initial"
+          },
+          {
+            "text": "Remaining=960. Subtract the salt removed with the drained mixture.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Remaining"
+          },
+          {
+            "text": "Concentration=12. Divide the remaining salt by the final volume after refill.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "90*16",
+          "result": 1440
+        },
+        {
+          "formula": "90*16-30*16",
+          "result": 960
+        },
+        {
+          "formula": "(960)/(90-30+20)",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6881,
+      "usd": 0.013204500000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "dilution",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 11356,
+      "calls": 6,
+      "report": {
+        "title": "Salt in Reservoir",
+        "summary": {
+          "text": "Start with a 90-litre reservoir at 16 grams of salt per litre. Then 30 litres of uniformly mixed solution are drained, 20 litres of pure water are added, and no further changes occur. Records 6 and 7 are irrelevant because the reserve reservoir size and the rejected brine proposal do not affect the",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Initial=1440. Multiply starting volume by starting concentration.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Initial"
+          },
+          {
+            "text": "Remaining=960. Drain removes the same fraction of salt as liquid.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Remaining"
+          },
+          {
+            "text": "Concentration=12. Divide remaining salt by the final 80-litre volume.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "90*16",
+          "result": 1440
+        },
+        {
+          "formula": "90*16*(90-30)/90",
+          "result": 960
+        },
+        {
+          "formula": "(960)/(90-30+20)",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5158,
+      "usd": 0.009077249999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        7,
+        3,
+        5,
+        4,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 7",
+        "Researcher 3 → Analyst · 4, 6",
+        "Researcher 2 → Analyst · 3, 5",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "gearing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 11191,
+      "calls": 6,
+      "report": {
+        "title": "Gear Train Speeds",
+        "summary": {
+          "text": "Starting state is the installed gear train viewed from the same side. Shaft A turns clockwise at 840 rpm. The installed 18 tooth gear on A meshes with the 42 tooth gear on B, and B also carries a fixed 15 tooth gear that meshes with the 36 tooth gear on C. All installed meshes are external, so each,",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Bspeed=360. Multiply A speed by driving teeth over driven teeth.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              3
+            ],
+            "heading": "Bspeed"
+          },
+          {
+            "text": "Cspeed=150. Apply both gear ratios from A through B to C.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Cspeed"
+          },
+          {
+            "text": "Direction=CW. Two external meshes reverse direction twice.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Direction"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840*18/42",
+          "result": 360
+        },
+        {
+          "formula": "840*18/42*15/36",
+          "result": 150
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5090,
+      "usd": 0.0083775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        3,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3",
+        "Researcher 1 → Analyst · 1, 2, 4, 5, 7",
+        "Researcher 3 → Analyst · 6",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 7, 6",
+        "Writer → User · 1, 2, 3, 4, 5, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "printing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8155,
+      "calls": 6,
+      "report": {
+        "title": "Press B Break-even Order Size",
+        "summary": {
+          "text": "Starting state is a single order using either Press A or Press B, with only the first setup fee for the chosen press charged and delivery free. The exact population is the order size in whole copies, and the relevant records are A setup 18, A per copy 7, B setup 102, B per copy 4, and the single-usa",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Copies=29. Solve the inequality for when B is strictly cheaper than A.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Copies"
+          },
+          {
+            "text": "Cost=218. Use B's setup fee plus per-copy charge at that order size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Savings=3. Subtract B's cost from A's cost at the same order size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Savings"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "29",
+          "result": 29
+        },
+        {
+          "formula": "102+4*29",
+          "result": 218
+        },
+        {
+          "formula": "(18+7*29)-(102+4*29)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4605,
+      "usd": 0.00682125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        7,
+        3,
+        4,
+        5,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 4",
+        "Researcher 1 → Analyst · 1, 2, 7",
+        "Researcher 3 → Analyst · 5, 6",
+        "Analyst → Writer · 1, 2, 3, 4, 7, 5, 6",
+        "Writer → User · 1, 2, 3, 4, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "gearing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12601,
+      "calls": 6,
+      "report": {
+        "title": "Gear train speeds",
+        "summary": {
+          "text": "Starting state is the installed gear train viewed from the same side. Input shaft A turns clockwise at 840 rpm. The installed 18 tooth gear on A meshes with the 42 tooth gear on B. A second gear fixed to B has 15 teeth and meshes with the 36 tooth gear on C. Each external mesh reverses direction and",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Bspeed=360. External mesh from A to B gives the B shaft speed.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3,
+              7
+            ],
+            "heading": "Bspeed"
+          },
+          {
+            "text": "Cspeed=150. Two external meshes give the C shaft speed.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Cspeed"
+          },
+          {
+            "text": "Direction=CW. Two reversals make shaft C rotate the same way as A.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Direction"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840*18/42",
+          "result": 360
+        },
+        {
+          "formula": "840*18/42*15/36",
+          "result": 150
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6794,
+      "usd": 0.0111255,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "printing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4333,
+      "calls": 1,
+      "report": {
+        "title": "B becomes cheaper at 29 copies",
+        "summary": {
+          "text": "Starting state is a single order using either press A or press B, with exactly one setup fee charged for the chosen press and no delivery charge. The exact population is the set of candidate integer order sizes and the two press cost formulas built from the listed setup and per-copy charges. Press A",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Copies=29. Solve A and B cost formulas and take the least integer with B below A.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Copies"
+          },
+          {
+            "text": "Cost=218. Plug the chosen order size into B's cost formula.",
+            "references": [
+              3,
+              4,
+              7,
+              1,
+              2
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Savings=3. Subtract B's cost from A's cost at the chosen order size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Savings"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "floor((102-18)/(7-4))+1",
+          "result": 29
+        },
+        {
+          "formula": "102+4*29",
+          "result": 218
+        },
+        {
+          "formula": "(18+7*29)-(102+4*29)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1782,
+      "usd": 0.003849,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "trail",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2135,
+      "calls": 1,
+      "report": {
+        "title": "Walk totals",
+        "summary": {
+          "text": "Starting state is one completed outing with three counted legs: the ascent, the descent, and one summit rest. The exact population is records 1, 2, 3, 4, and 5. Records 6 and 7 are irrelevant because the lake detour is closed and the excluded detour distance must not be added.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Distance=15. Add the completed ascent and descent only; exclude the closed detour.",
+            "references": [
+              1,
+              3,
+              6,
+              7
+            ],
+            "heading": "Distance"
+          },
+          {
+            "text": "Moving=210. Convert each leg from hours to minutes and add them.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Moving"
+          },
+          {
+            "text": "Elapsed=235. Add the rest to the moving time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "sum(6,9)",
+          "result": 15
+        },
+        {
+          "formula": "sum(6/3*60,9/6*60)",
+          "result": 210
+        },
+        {
+          "formula": "sum(6/3*60,9/6*60,25)",
+          "result": 235
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1596,
+      "usd": 0.00300075,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "printing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13771,
+      "calls": 6,
+      "report": {
+        "title": "Press B threshold",
+        "summary": {
+          "text": "Starting state is a single order using either Press A or Press B. The exact population is all integer order sizes, and the price rules are one setup fee plus a per-copy charge for the chosen press, with only the first setup fee charged. Delivery is free, so it does not affect the comparison. The old",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Copies=29. Solve B<A and take the first integer size that works.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              6
+            ],
+            "heading": "Copies"
+          },
+          {
+            "text": "Cost=218. Use Press B setup plus per-copy charge at that size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              6
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Savings=3. Subtract B from A at the same size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              6
+            ],
+            "heading": "Savings"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "29",
+          "result": 29
+        },
+        {
+          "formula": "102+4*29",
+          "result": 218
+        },
+        {
+          "formula": "(18+7*29)-(102+4*29)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6756,
+      "usd": 0.011880749999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "restock",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3416,
+      "calls": 1,
+      "report": {
+        "title": "Stock actions",
+        "summary": {
+          "text": "Starting state is the active stock policy and three items Tape, Cord, and Glue. Apply the recall override before the reorder rule. Tape has 7 on hand, 5 incoming, and a reorder point of 12. Cord has 4 on hand, 1 incoming, and a reorder point of 7. Glue has 1 on hand, 0 incoming, and a reorder point",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tape=SKIP. Tape is not recalled and total stock equals the reorder point, so it is skipped.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Tape"
+          },
+          {
+            "text": "Cord=BUY. Cord is not recalled and total stock is below the reorder point, so it is bought.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5,
+              6
+            ],
+            "heading": "Cord"
+          },
+          {
+            "text": "Glue=HOLD. Glue is recalled, so the override requires holding it.",
+            "references": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "heading": "Glue"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1665,
+      "usd": 0.00319125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "trail",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10073,
+      "calls": 6,
+      "report": {
+        "title": "Hike totals",
+        "summary": {
+          "text": "Start with the two completed listed legs, ascent 6 km and descent 9 km, and count each once. The optional lake detour is excluded because it is closed, so its 4 km map distance is not counted. The summit rest is included once for elapsed time only. Pace records are used only to convert the walked km",
+          "references": [
+            1,
+            3,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Distance=15. Add the two completed legs and exclude the closed detour.",
+            "references": [
+              1,
+              3,
+              6,
+              7
+            ],
+            "heading": "Distance"
+          },
+          {
+            "text": "Moving=210. Convert each leg to minutes and add them.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Moving"
+          },
+          {
+            "text": "Elapsed=235. Add the summit rest to the moving time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "6+9",
+          "result": 15
+        },
+        {
+          "formula": "(6/3*60)+(9/6*60)",
+          "result": 210
+        },
+        {
+          "formula": "(210)+25",
+          "result": 235
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5090,
+      "usd": 0.0086775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 4",
+        "Researcher 1 → Analyst · 1, 2",
+        "Researcher 3 → Analyst · 5, 6, 7",
+        "Analyst → Writer · 1, 3, 6, 7, 2, 4, 5",
+        "Writer → User · 1, 3, 5, 6, 7, 2, 4"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "restock",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7912,
+      "calls": 5,
+      "report": {
+        "title": "Stock actions",
+        "summary": {
+          "text": "Starting state is the active stock policy and the three item records for Tape, Cord, and Glue. The population is exactly those three items. Record 7 is irrelevant because the supplier note is overridden by the active recall rule, and no other items are in scope.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tape=SKIP. Tape is not recalled, so the stock rule decides the action.",
+            "references": [
+              2,
+              3,
+              1
+            ],
+            "heading": "Tape"
+          },
+          {
+            "text": "Cord=BUY. Cord is not recalled, and on hand plus incoming is below the reorder point.",
+            "references": [
+              2,
+              4,
+              1
+            ],
+            "heading": "Cord"
+          },
+          {
+            "text": "Glue=HOLD. Glue is recalled, so the override sets the action regardless of other notes.",
+            "references": [
+              1,
+              6,
+              7,
+              2
+            ],
+            "heading": "Glue"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4427,
+      "usd": 0.00695025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2",
+        "Researcher 2 → Analyst · 3, 4, 5, 6, 7",
+        "Analyst → Writer · 2, 3, 4, 1, 6, 7, 5",
+        "Writer → User · 1, 2, 3, 4, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "trail",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 20410,
+      "calls": 8,
+      "report": {
+        "title": "Hike totals",
+        "summary": {
+          "text": "Start from the three listed route items and the summit rest. The completed legs are the 6 km ascent and the 9 km descent. The optional lake detour is excluded because it is closed, so the 4 km map note is irrelevant to the totals. Use 60 minutes per hour for pace conversions. The 25 minute rest is a",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Distance=15. Add the completed route legs and exclude the closed detour.",
+            "references": [
+              1,
+              3,
+              6,
+              7
+            ],
+            "heading": "Distance"
+          },
+          {
+            "text": "Moving=210. Convert each leg time to minutes and add them.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Moving"
+          },
+          {
+            "text": "Elapsed=235. Add the rest minutes to the moving time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "6+9",
+          "result": 15
+        },
+        {
+          "formula": "(6/3*60)+(9/6*60)",
+          "result": 210
+        },
+        {
+          "formula": "(210)+25",
+          "result": 235
+        },
+        {
+          "formula": "6+9",
+          "result": 15
+        },
+        {
+          "formula": "6/3*60+9/6*60",
+          "result": 210
+        },
+        {
+          "formula": "6/3*60+9/6*60+25",
+          "result": 235
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 11065,
+      "usd": 0.0215325,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[5] \"The group rests once for 25 minutes\" The summary is cut off mid-sentence and never states the elapsed total it is summarizing.",
+          "[5] \"The group rests once for 25 minutes at the summit.\" The summary is cut off and omits the required final Name=value totals and brief explanation."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "crates",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 9882,
+      "calls": 5,
+      "report": {
+        "title": "Crate contents",
+        "summary": {
+          "text": "Start with three crates A, B, and C. Each contains exactly one of APPLES, PEARS, or MIX, and every label is wrong. The fruit draws and unrelated notes are only used if they affect this elimination; the clerk-not-changed note and scale note do not change the contents.",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "A=PEARS. A is not MIX from the wrong label, and the pear draw rules out APPLES.",
+            "references": [
+              1,
+              4,
+              2,
+              3
+            ],
+            "heading": "A"
+          },
+          {
+            "text": "B=MIX. B is not APPLES from the wrong label, and the remaining option is MIX.",
+            "references": [
+              2,
+              1,
+              4,
+              3
+            ],
+            "heading": "B"
+          },
+          {
+            "text": "C=APPLES. C is not PEARS from the wrong label, so the last remaining content is APPLES.",
+            "references": [
+              3,
+              1,
+              4,
+              2
+            ],
+            "heading": "C"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4744,
+      "usd": 0.008748,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7",
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Analyst → Writer · 1, 4, 2, 3, 7, 5, 6",
+        "Writer → User · 1, 2, 3, 4"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "crates",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3664,
+      "calls": 1,
+      "report": {
+        "title": "Crate contents",
+        "summary": {
+          "text": "There are three crates A, B, and C. Each crate contains exactly one of APPLES, PEARS, or MIX, one of each overall. Every label is wrong. A pear was drawn from A. The apple from a different shipment, the unchanged labels note, and the scale note are irrelevant because they do not affect the crate-to-",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "A=PEARS. A is not MIX, and the pear draw forces A to be PEARS.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "A"
+          },
+          {
+            "text": "B=MIX. With A fixed as PEARS, B cannot be APPLES, so B is MIX.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "B"
+          },
+          {
+            "text": "C=APPLES. The remaining crate must be APPLES, and C is not PEARS.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "C"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1656,
+      "usd": 0.00327075,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "restock",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 20794,
+      "calls": 8,
+      "report": {
+        "title": "Stock actions",
+        "summary": {
+          "text": "Starting state is the active stock policy for the three in-scope items Tape, Cord, and Glue. The shared rules are the recall override and the reorder rule. The supplier note is excluded because the recall override already decides Glue.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tape=SKIP. Tape is not recalled and 7+5 is not below 12.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Tape"
+          },
+          {
+            "text": "Cord=BUY. Cord is not recalled and 4+1 is below 7.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Cord"
+          },
+          {
+            "text": "Glue=HOLD. Glue is recalled, so the override makes it HOLD.",
+            "references": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "heading": "Glue"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 10422,
+      "usd": 0.0186765,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"any recalled item is HOLD\" The summary adds a supplier-note exception and scope claims not supported by the cited rules.",
+          "[1] \"Active policy: any recalled item is HOLD\" omits the supplier note claim, so cite [7] or remove that sentence."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3222,
+      "calls": 1,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "Starting state is three tickets named River, Lake, and Hill. Their classifications are P, R, and S. The active routing directory sends P and S to Red desk and R to Blue desk. Standard officers are KING for Red and WONG for Blue. This shift only, the Red desk is overridden by ALI. Records 6 and 7 are",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. River is P, routes to Red, and Red is overridden this shift.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. Lake is R and routes to Blue, which keeps the standard officer.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. Hill is S, routes to Red, and Red is overridden this shift.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1607,
+      "usd": 0.0030165,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "crates",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 26137,
+      "calls": 8,
+      "report": {
+        "title": "Crate contents",
+        "summary": {
+          "text": "The starting state is three crates A, B, and C, and each crate contains exactly one of APPLES, PEARS, or MIX. Every label is wrong. The exact population is the three crate contents only. The draw from A is relevant because it comes from the same crate; the test draw from a different shipment, the no",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "A=PEARS. A cannot be MIX or APPLES, so the pear draw leaves PEARS.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "A"
+          },
+          {
+            "text": "B=MIX. B cannot be APPLES, and PEARS is already used, so B is MIX.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "B"
+          },
+          {
+            "text": "C=APPLES. C cannot be PEARS, and the remaining content is APPLES.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "C"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 11049,
+      "usd": 0.0224805,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"A is labelled MIX.\" does not support the full starting-state claim or the note about omitted shipment/scale details; cite the actual premises or trim those assertions.",
+          "[4] \"A single fruit drawn from A was a pear.\" The summary is truncated and omits that this draw alone does not determine A’s crate content.",
+          "[4] \"A single fruit drawn from A was a pear.\" That draw does not rule out MIX, so A is not forced to be PEARS.",
+          "[4] \"A single fruit drawn from A was a pear.\" B is not forced to be MIX, because A could be MIX or PEARS under the wrong labels."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10531,
+      "calls": 5,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "Starting state is three tickets named River, Lake, and Hill. Their classifications are P, R, and S. The active routing directory sends P and S to Red desk and R to Blue desk. The only valid override is this shift only, where Red desk is taken over by ALI. Standard desk officers are KING for Red andW",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. P routes to Red and the Red override applies here.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. R routes to Blue and Blue keeps its standard officer.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. S routes to Red and the Red override applies here.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4799,
+      "usd": 0.0090855,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 · No handoff",
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Analyst → Writer · 1, 2, 5, 4, 3, 6",
+        "Server → Writer · 7",
+        "Writer → User · 1, 2, 3, 4, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 18413,
+      "calls": 8,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "Starting state is the three tickets River, Lake, and Hill. Their classifications are P, R, and S. The active directory maps P and S to Red and R to Blue. Standard Red is KING, standard Blue is WONG, and this shift only Red is overridden by ALI. The draft and issue note are excluded because they are",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. P routes River to Red, and the Red shift override replaces KING with ALI.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. R routes Lake to Blue, which keeps the standard officer WONG.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. S routes Hill to Red, and the Red shift override replaces KING with ALI.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "error",
+      "issues": [
+        "Incomplete research"
+      ],
+      "tokens": 10024,
+      "usd": 0.016889249999999998,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "River=ALI",
+          "Lake=WONG",
+          "Hill=ALI"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Tickets River, Lake and Hill\" omits the requested final officers, so this summary does not give the required results.",
+          "[5] \"This shift only, Red desk has been taken over by ALI.\" The paragraph is cut off at \"they are\" and omits the required final-duty-officer results for River, Lake, and Hill."
+        ]
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 27,
+    "passed": 23,
+    "completed": 26,
+    "meanMs": 10185.814814814816,
+    "calls": 120,
+    "tokens": 134707,
+    "usd": 0.24386399999999997
+  }
+}

@@ -1,0 +1,6569 @@
+{
+  "results": [
+    {
+      "id": "grantpool",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 7492,
+      "calls": 1,
+      "report": {
+        "title": "Closing balance and grant allocation",
+        "summary": {
+          "text": "Signed opening balance 1540 already includes 170; add 330 and 21, subtract 116; ignore unconfirmed 400; each grant is 125.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Closing=1775. Apply approved changes to the signed opening balance, excluding amounts already reflected and unconfirmed items.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              5,
+              6
+            ],
+            "heading": "Closing"
+          },
+          {
+            "text": "Grants=14. Divide the closing pool by the grant size and take whole grants only.",
+            "references": [
+              6,
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Grants"
+          },
+          {
+            "text": "Unallocated=25. Subtract the issued grant total from the closing pool to get leftover credits.",
+            "references": [
+              6,
+              1,
+              2,
+              3,
+              4,
+              7,
+              5
+            ],
+            "heading": "Unallocated"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "1540+330-116+21",
+          "result": 1775
+        },
+        {
+          "formula": "floor((1775)/125)",
+          "result": 14
+        },
+        {
+          "formula": "(1775)-((14)*125)",
+          "result": 25
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1883,
+      "usd": 0.00427725,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "wardrobe",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 9081,
+      "calls": 1,
+      "report": {
+        "title": "Final Destinations by Costume",
+        "summary": {
+          "text": "Crate assignments, manifest, final memo, and sailings set each city; draft and prior itinerary are obsolete.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cape=PERTH. Crate J maps to Iris, and Iris sails to the final city.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5,
+              6,
+              7,
+              8
+            ],
+            "heading": "Cape"
+          },
+          {
+            "text": "Hat=HOBART. Crate K maps to Dawn, and Dawn sails to the final city.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4,
+              6,
+              7,
+              8
+            ],
+            "heading": "Hat"
+          },
+          {
+            "text": "Boot=DARWIN. Crate L is redirected by the final memo from Iris to Fern, and Fern sails to the final city.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              4,
+              5,
+              8
+            ],
+            "heading": "Boot"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2055,
+      "usd": 0.00528375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "legumes",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 11030,
+      "calls": 1,
+      "report": {
+        "title": "Usable contents, bags, and remainder",
+        "summary": {
+          "text": "18.4kg delivery includes container; empty container 1.6kg; 950g removed; retail bags are 375g; tare not yet deducted. [1][2][4][5][7]",
+          "references": [
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=15850. Subtract container weight and removed grams, then convert kilograms to grams.",
+            "references": [
+              1,
+              2,
+              4,
+              7,
+              5
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Bags=42. Divide usable grams by bag size and take only complete bags.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              7
+            ],
+            "heading": "Bags"
+          },
+          {
+            "text": "Remainder=100. Take the grams left after filling the complete bags.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              7
+            ],
+            "heading": "Remainder"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "((18.4-1.6)*1000)-950",
+          "result": 15850
+        },
+        {
+          "formula": "floor((15850)/375)",
+          "result": 42
+        },
+        {
+          "formula": "mod((15850),375)",
+          "result": 100
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2307,
+      "usd": 0.00646275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "residency",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3608,
+      "calls": 1,
+      "report": {
+        "title": "Admission Decisions",
+        "summary": {
+          "text": "Portfolio plus reference or audition is required; returning members waive only portfolio. Unsigned comments and unadopted proposals do not change rules.[1,2,7,8]",
+          "references": [
+            1,
+            2,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Jo=ACCEPT. Returning members still need a reference or audition; Jo has a reference.",
+            "references": [
+              1,
+              2,
+              3,
+              7,
+              8
+            ],
+            "heading": "Jo"
+          },
+          {
+            "text": "Ren=ACCEPT. Ren meets the portfolio rule and satisfies the second requirement with a completed audition.",
+            "references": [
+              1,
+              4,
+              5,
+              2,
+              7,
+              8
+            ],
+            "heading": "Ren"
+          },
+          {
+            "text": "Kim=DECLINE. Kim is exempt from portfolio only, but still needs a reference or audition and has neither.",
+            "references": [
+              1,
+              2,
+              6,
+              7,
+              8
+            ],
+            "heading": "Kim"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1763,
+      "usd": 0.0039885,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "turbine",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5209,
+      "calls": 1,
+      "report": {
+        "title": "Energy totals and credits",
+        "summary": {
+          "text": "1 MW for 1 hour produces 1 MWh.",
+          "references": [
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Generated=108. Add Farm A and Farm B energy using MW×hours.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Generated"
+          },
+          {
+            "text": "Delivered=97.2. Apply the 90% transmission factor to generated energy.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Delivered"
+          },
+          {
+            "text": "Credits=4860. Multiply delivered energy by the credit rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Credits"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "(8*9)+((6/2)*12)",
+          "result": 108
+        },
+        {
+          "formula": "(108)*0.9",
+          "result": 97.2
+        },
+        {
+          "formula": "(97.2)*50",
+          "result": 4860
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1728,
+      "usd": 0.00382725,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "canvasroll",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 8337,
+      "calls": 1,
+      "report": {
+        "title": "Banner Fabric Count",
+        "summary": {
+          "text": "Banner length uses face plus hems [1][2][3]; usable roll excludes the damaged end [4][5]; width and equal-hems note do not affect counts [6][7].",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Length=194. Add face and hems.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Length"
+          },
+          {
+            "text": "Banners=16. Divide usable fabric by Length and keep whole banners only.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Banners"
+          },
+          {
+            "text": "Remaining=10. Subtract the fabric used by full banners from the usable roll.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Remaining"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "176+7+11",
+          "result": 194
+        },
+        {
+          "formula": "floor((3200-86)/(194))",
+          "result": 16
+        },
+        {
+          "formula": "3200-86-(194)*(16)",
+          "result": 10
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2295,
+      "usd": 0.00642375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "courtyard",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 8578,
+      "calls": 1,
+      "outcome": "error",
+      "issues": [
+        "Writer · A calculation selected incompatible sources."
+      ],
+      "tokens": 2326,
+      "usd": 0.0064695,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Total=125",
+          "Peak=85",
+          "Cost=295"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "shelving",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4621,
+      "calls": 1,
+      "report": {
+        "title": "Book positions",
+        "summary": {
+          "text": "SUN is in position 2; HAIL immediately precedes RAIN; the row is linear.",
+          "references": [
+            2,
+            3,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "One=SNOW. The remaining book is the one not assigned to positions 2-4.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "One"
+          },
+          {
+            "text": "Three=HAIL. HAIL must be directly before RAIN, and position 2 is SUN.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "Three"
+          },
+          {
+            "text": "Four=RAIN. The only adjacent placement left for the HAIL-RAIN pair is positions 3 and 4.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "Four"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2052,
+      "usd": 0.00539025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "habitat",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4679,
+      "calls": 1,
+      "report": {
+        "title": "Accepted Transect Totals",
+        "summary": {
+          "text": "Accepted transects are Reed and Moss; Fog is excluded because its clock failed, and Moss uses the final corrected tally after subtracting five duplicates. Sources 1,3,4,5.",
+          "references": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sightings=35. Add Reed sightings to corrected Moss sightings, excluding Fog.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Sightings"
+          },
+          {
+            "text": "Hours=7. Add Reed and Moss observation hours, with Moss hours unchanged by the correction.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Hours"
+          },
+          {
+            "text": "Rate=5. Divide total sightings by total hours.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Rate"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "21+(19-5)",
+          "result": 35
+        },
+        {
+          "formula": "3+4",
+          "result": 7
+        },
+        {
+          "formula": "((35))/((7))",
+          "result": 5
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1737,
+      "usd": 0.003459,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "masters",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2830,
+      "calls": 1,
+      "report": {
+        "title": "Latest Approved Master by Region",
+        "summary": {
+          "text": "Release order is ASH, BIRCH, CEDAR, ELM; approvals are ASH everywhere, BIRCH East/West, CEDAR West only, ELM nowhere. [1,2,3,4,5]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "East=BIRCH. East may screen ASH and BIRCH; BIRCH is later in the release order.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=CEDAR. West may screen ASH, BIRCH, and CEDAR; CEDAR is the latest approved one.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "South=ASH. South may screen only ASH because later masters lack South approval.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1560,
+      "usd": 0.0026775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "tileset",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4979,
+      "calls": 1,
+      "report": {
+        "title": "Transfer time calculation",
+        "summary": {
+          "text": "16 assets at 75 MB each, 4 cached, 15 MB/s, 7-second pauses after each 3 assets except final, and 9-second final verification.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Size=900. Subtract cached assets from total asset size.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Size"
+          },
+          {
+            "text": "Sending=60. Divide transferable megabytes by transfer rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Sending"
+          },
+          {
+            "text": "Elapsed=90. Add transfer time, all required pauses, and final verification.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "16*75-4*75",
+          "result": 900
+        },
+        {
+          "formula": "(900)/15",
+          "result": 60
+        },
+        {
+          "formula": "(60)+3*7+9",
+          "result": 90
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1647,
+      "usd": 0.0035265,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "pressrun",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5369,
+      "calls": 1,
+      "report": {
+        "title": "Usable Posters and Complete Sets",
+        "summary": {
+          "text": "One complete set contains 12 usable posters, and runs may be pooled. [5]",
+          "references": [
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "RunA=421. Subtract unique defective A posters from printed A posters; overlap counted once.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "RunA"
+          },
+          {
+            "text": "RunB=352. Subtract unique defective B posters from printed B posters; no overlap adjustment needed.",
+            "references": [
+              2,
+              4
+            ],
+            "heading": "RunB"
+          },
+          {
+            "text": "Sets=64. Pool usable posters from both runs, then divide by 12 and take complete sets only.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Sets"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "460-(28+17-6)",
+          "result": 421
+        },
+        {
+          "formula": "385-(20+13)",
+          "result": 352
+        },
+        {
+          "formula": "floor(((421)+(352))/12)",
+          "result": 64
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1842,
+      "usd": 0.00407025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "climb",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6666,
+      "calls": 1,
+      "report": {
+        "title": "Route elevation summary",
+        "summary": {
+          "text": "Route starts at 530m; legs 2-5 give +175, -92, +126, -64 metres.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Final=675. Final from the start elevation plus all four legs.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Final"
+          },
+          {
+            "text": "Ascent=301. Ascent totals only the climbs; the closed optional spur is excluded.",
+            "references": [
+              2,
+              4,
+              6,
+              1,
+              3,
+              5
+            ],
+            "heading": "Ascent"
+          },
+          {
+            "text": "Vertical=457. Vertical totals all climbing and descending on the open route; the closed optional spur is excluded.",
+            "references": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              1
+            ],
+            "heading": "Vertical"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "530+175-92+126-64",
+          "result": 675
+        },
+        {
+          "formula": "175+126",
+          "result": 301
+        },
+        {
+          "formula": "175+92+126+64",
+          "result": 457
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2030,
+      "usd": 0.0052725,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "mesh",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3059,
+      "calls": 1,
+      "report": {
+        "title": "Final Mailbox Routing",
+        "summary": {
+          "text": "Clients start at P/Q/R; P→M→AMBER; Q→N→INDIGO; R’s final override to CYAN supersedes the original R→N.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ava=AMBER. Trace P to M, then M to the terminal mailbox.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Ava"
+          },
+          {
+            "text": "Ben=INDIGO. Trace Q to N, then N to the terminal mailbox.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5,
+              6
+            ],
+            "heading": "Ben"
+          },
+          {
+            "text": "Dev=CYAN. Use the final override for R; the earlier R→N note is superseded.",
+            "references": [
+              1,
+              5,
+              6,
+              2,
+              3,
+              4
+            ],
+            "heading": "Dev"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1489,
+      "usd": 0.00277425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "scanners",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5250,
+      "calls": 1,
+      "report": {
+        "title": "Combined Inspection and Rejection Totals",
+        "summary": {
+          "text": "Line A/B inspected 240/360 items, rejected 5%/10%, and each item used exactly one line. [1-5]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Inspected=600. Add both line inspections because every item went through exactly one line.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ],
+            "heading": "Inspected"
+          },
+          {
+            "text": "Rejected=48. Convert each line’s rejection rate to counts, then add the two rejected counts.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Rejected"
+          },
+          {
+            "text": "Percentage=0.08. Divide total rejected by total inspected, then express as a percentage.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Percentage"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "sum(240,360)",
+          "result": 600
+        },
+        {
+          "formula": "240*0.05+360*0.1",
+          "result": 48
+        },
+        {
+          "formula": "(48)/(600)",
+          "result": 0.08
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Percentage=8"
+      ],
+      "tokens": 1812,
+      "usd": 0.00415275,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Percentage=8"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "poster",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4983,
+      "calls": 1,
+      "report": {
+        "title": "Lowest-cost designs by brief",
+        "summary": {
+          "text": "Catalog: PEAR(1), MELON(2), PLUM(3); briefs require Alpha(4), Beta(5), Gamma(6).",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=PEAR. Filter eligible designs, then pick the lowest cost.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=PLUM. Filter eligible designs, then pick the lowest cost.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=MELON. Filter eligible designs, then pick the lowest cost.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1908,
+      "usd": 0.00417225,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kite",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 9722,
+      "calls": 1,
+      "report": {
+        "title": "AX, BY and Winning Margin",
+        "summary": {
+          "text": "Practice score excluded; AX correction applied; one lowest mark dropped; penalties then applied.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "AX=53. Replace the corrected mark, drop the lowest remaining mark, then subtract the penalty.",
+            "references": [
+              1,
+              3,
+              4
+            ],
+            "heading": "AX"
+          },
+          {
+            "text": "BY=51. Drop one lowest mark only, then apply no penalty.",
+            "references": [
+              2,
+              5,
+              6
+            ],
+            "heading": "BY"
+          },
+          {
+            "text": "Margin=2. Subtract BY from AX to get the positive winning margin.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Margin"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "sum(20,17,15,19)-min(20,17,15,19)-3",
+          "result": 53
+        },
+        {
+          "formula": "sum(16,18,17,16)-min(16,18,17,16)",
+          "result": 51
+        },
+        {
+          "formula": "(53)-(51)",
+          "result": 2
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2730,
+      "usd": 0.007485,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "studiohire",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3874,
+      "calls": 1,
+      "outcome": "error",
+      "issues": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "tokens": 1574,
+      "usd": 0.0032055,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Minutes=174",
+          "Blocks=6",
+          "Due=116"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "pallets",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 7953,
+      "calls": 1,
+      "report": {
+        "title": "Dock A/B transfer counts",
+        "summary": {
+          "text": "Signed count 840 at A starts the tally; pre-count 40-unit removal is already reflected; transfer is 19x24, then 5 lost and 7 rejected. [1][2][3][4][6]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "AtA=384. Subtract the shipped pallets from A, keeping the 7 rejected units physically at A.",
+            "references": [
+              1,
+              3,
+              6,
+              4,
+              5
+            ],
+            "heading": "AtA"
+          },
+          {
+            "text": "Received=451. Take the loaded pallets and remove the 5 destroyed in transit; B gets the survivors.",
+            "references": [
+              3,
+              4,
+              5,
+              1,
+              6
+            ],
+            "heading": "Received"
+          },
+          {
+            "text": "Usable=828. Count usable units at A after rejection, then add all usable units received at B.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "840-19*24",
+          "result": 384
+        },
+        {
+          "formula": "19*24-5",
+          "result": 451
+        },
+        {
+          "formula": "(840-19*24-7)+(19*24-5)",
+          "result": 828
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2347,
+      "usd": 0.0066015,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "passes",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3860,
+      "calls": 1,
+      "report": {
+        "title": "Access Levels by Credential Status",
+        "summary": {
+          "text": "Registered participants start at FLOOR; performer grants STAGE, sound grants BOOTH, and expired credentials grant nothing. [1][2][3][4]",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Lou=STAGE. Current performer credential raises Lou above FLOOR; expired sound gives no access.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3
+            ],
+            "heading": "Lou"
+          },
+          {
+            "text": "Pip=BOOTH. Current sound credential gives the highest available level.",
+            "references": [
+              1,
+              3,
+              6,
+              2,
+              4
+            ],
+            "heading": "Pip"
+          },
+          {
+            "text": "Val=FLOOR. Expired performer credential gives nothing, so registration only applies.",
+            "references": [
+              1,
+              4,
+              7,
+              2,
+              3
+            ],
+            "heading": "Val"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1760,
+      "usd": 0.00333375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "samplelots",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3802,
+      "calls": 1,
+      "report": {
+        "title": "Production lot totals",
+        "summary": {
+          "text": "J and K are production lots; L is calibration only, and K's final review converted three failures to passes.",
+          "references": [
+            4,
+            5,
+            6,
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tested=240. Add eligible production lot pieces only.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              5
+            ],
+            "heading": "Tested"
+          },
+          {
+            "text": "Passed=222. Count final passes after K's correction and sum with J's passes.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "heading": "Passed"
+          },
+          {
+            "text": "Percent=92.5. Divide Passed by Tested and convert to percent.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "heading": "Percent"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "160+80",
+          "result": 240
+        },
+        {
+          "formula": "(160-12)+(80-9+3)",
+          "result": 222
+        },
+        {
+          "formula": "(222)/(240)*100",
+          "result": 92.5
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1512,
+      "usd": 0.00286275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "seeds",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4118,
+      "calls": 1,
+      "report": {
+        "title": "Garden Bed Producer Tracing",
+        "summary": {
+          "text": "Beds corrected by swapping West/East; packet-to-donor chains in records 3-6 identify surnames.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "West=PARK. Apply the West/East swap, then follow packet 43 to its donor and producer.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3,
+              6
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "East=ITO. Apply the West/East swap, then follow packet 81 to its donor and producer.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "Hill=GUPTA. Use the unchanged Hill packet and trace it through donor to producer.",
+            "references": [
+              1,
+              3,
+              6,
+              2,
+              4,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1947,
+      "usd": 0.00458025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "strips",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5277,
+      "calls": 1,
+      "report": {
+        "title": "Complete kits from usable strips",
+        "summary": {
+          "text": "29 strips per box and 8 boxes give 232, minus 17 defective leaves 215 usable strips; 62 working controllers and 4 strips, 2 controllers per kit cap output. [1,2,3,4,5,6]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Strips=215. Subtract defective strips from total strips in all boxes.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Strips"
+          },
+          {
+            "text": "Kits=31. Maximum complete kits are limited by usable strips and working controllers.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Kits"
+          },
+          {
+            "text": "Spare=91. Subtract strips used in finished kits from usable strips.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "8*29-17",
+          "result": 215
+        },
+        {
+          "formula": "min(floor((215)/4),floor(62/2))",
+          "result": 31
+        },
+        {
+          "formula": "(215)-4*(31)",
+          "result": 91
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2314,
+      "usd": 0.00653925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "language",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5104,
+      "calls": 1,
+      "report": {
+        "title": "Weekly translation counts",
+        "summary": {
+          "text": "Original job 18500, start 4500 complete, this week 1800x3, approved -1300, rate 1200/day.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Week=5400. Multiply the daily finished words by the three workdays.",
+            "references": [
+              3
+            ],
+            "heading": "Week"
+          },
+          {
+            "text": "Outstanding=7300. Subtract start-complete, this week, and approved scope reduction from the original job.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Outstanding"
+          },
+          {
+            "text": "Days=7. Divide remaining words by the next-week daily rate and round up to whole days.",
+            "references": [
+              5,
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Days"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "1800*3",
+          "result": 5400
+        },
+        {
+          "formula": "18500-4500-((5400))-1300",
+          "result": 7300
+        },
+        {
+          "formula": "ceil((7300)/1200)",
+          "result": 7
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1776,
+      "usd": 0.00405825,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "vapour",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5354,
+      "calls": 1,
+      "report": {
+        "title": "Solution after evaporation and dilution",
+        "summary": {
+          "text": "Start volume 40 L and concentration 21 g/L; one quarter evaporates; then 5 L pure water is added. [1,2,3,4]",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Mass=840. Multiply starting volume by starting concentration; evaporation and dilution do not change dissolved mass.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Volume=35. Subtract the evaporated quarter, then add the 5 L of water.",
+            "references": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "heading": "Volume"
+          },
+          {
+            "text": "Concentration=24. Divide dissolved mass by the final volume.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "40*21",
+          "result": 840
+        },
+        {
+          "formula": "40-(40*1/4)+5",
+          "result": 35
+        },
+        {
+          "formula": "(840)/(35)",
+          "result": 24
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1736,
+      "usd": 0.00392325,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "marbles",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2698,
+      "calls": 1,
+      "report": {
+        "title": "Final marble counts",
+        "summary": {
+          "text": "Start from 54, 26, 20; apply approved moves 14 Red→Blue, half of Blue to Green, then 7 Green→Red; vetoed and pending moves are excluded. [1,2,3,4,5,6]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Red=47. Start at 54, subtract 14 sent to Blue, then add 7 from Green.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "Red"
+          },
+          {
+            "text": "Blue=20. Start at 26, add 14 from Red, then send half of the updated Blue to Green.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "Blue"
+          },
+          {
+            "text": "Green=33. Start at 20, receive half of Blue after the first move, then send 7 to Red.",
+            "references": [
+              1,
+              3,
+              5,
+              2,
+              4,
+              6
+            ],
+            "heading": "Green"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "54-14+7",
+          "result": 47
+        },
+        {
+          "formula": "(26+14)-((26+14)/2)",
+          "result": 20
+        },
+        {
+          "formula": "20+((26+14)/2)-7",
+          "result": 33
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1409,
+      "usd": 0.002403,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "repairqueue",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3721,
+      "calls": 1,
+      "report": {
+        "title": "Ticket Priority Assignment",
+        "summary": {
+          "text": "Starts LATER; service loss TODAY; confirmed alarm NOW outranks loss; test alarms excluded; retired policy 8 obsolete.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Elm=TODAY. Service loss applies; the test alarm is excluded.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3,
+              8
+            ],
+            "heading": "Elm"
+          },
+          {
+            "text": "Bay=NOW. Confirmed safety alarm applies; service status does not lower it.",
+            "references": [
+              1,
+              3,
+              6,
+              2,
+              4,
+              8
+            ],
+            "heading": "Bay"
+          },
+          {
+            "text": "Oak=LATER. Only a test alarm is reported, so no escalation applies.",
+            "references": [
+              1,
+              4,
+              7,
+              2,
+              3,
+              8
+            ],
+            "heading": "Oak"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1849,
+      "usd": 0.003948,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "badges",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3273,
+      "calls": 1,
+      "report": {
+        "title": "Final exhibit names after the swaps",
+        "summary": {
+          "text": "Initial rooms were WAVE, LEAF, FLAME; North-Central swapped at 10:00, then Central-South swapped at 11:00. [1,2,3]",
+          "references": [
+            1,
+            2,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "North=LEAF. Track North through the 10,00 exchange only; the 11,00 Central-South swap leaves North unchanged.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "North"
+          },
+          {
+            "text": "Central=FLAME. Apply the 10,00 North-Central swap, then the 11,00 Central-South swap to get Central's final exhibit.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Central"
+          },
+          {
+            "text": "South=WAVE. Apply the swaps in order; South receives Central's prior exhibit at 11,00.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1788,
+      "usd": 0.0041385,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "magazine",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 8204,
+      "calls": 1,
+      "report": {
+        "title": "Magazine pages and sheet count",
+        "summary": {
+          "text": "62 editorial pages +12 ad pages, cover excluded, 4 pages per sheet, 150 copies, 2% spoilage.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pages=74. Add editorial and ad pages; exclude the cover.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Pages"
+          },
+          {
+            "text": "Sheets=19. Divide pages by 4 and round up for a partial sheet.",
+            "references": [
+              1,
+              3,
+              2
+            ],
+            "heading": "Sheets"
+          },
+          {
+            "text": "Order=2907. Multiply by 150 copies and add 2% spoilage on the sheet count.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2
+            ],
+            "heading": "Order"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "62+12",
+          "result": 74
+        },
+        {
+          "formula": "ceil((74)/4)",
+          "result": 19
+        },
+        {
+          "formula": "150*(19)+ceil(0.02*(150*(19)))",
+          "result": 2907
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2271,
+      "usd": 0.00633825,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "clipedit",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4511,
+      "calls": 1,
+      "report": {
+        "title": "Final Edit Frame Count and Runtime",
+        "summary": {
+          "text": "A, B, and C contribute frames; B is trimmed by 60; two joins overlap 18 each; delivery is 24 fps; obsolete preview and alternate ending are excluded.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Selected=1320. Add the raw contributions before trim and overlap adjustments, excluding obsolete and unused material.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5,
+              6,
+              7,
+              8
+            ],
+            "heading": "Selected"
+          },
+          {
+            "text": "Final=1224. Subtract the approved B trim, then subtract the two transition overlaps once each.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "heading": "Final"
+          },
+          {
+            "text": "Seconds=51. Convert final frames to time using the delivery rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "heading": "Seconds"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "540+420+360",
+          "result": 1320
+        },
+        {
+          "formula": "(1320)-60-2*18",
+          "result": 1224
+        },
+        {
+          "formula": "(1224)/24",
+          "result": 51
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Selected=1260"
+      ],
+      "tokens": 1649,
+      "usd": 0.0034905,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Selected=1260"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "fountain",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4527,
+      "calls": 1,
+      "report": {
+        "title": "Spray session totals",
+        "summary": {
+          "text": "Session 287s begins at a cycle; cycles are 14s spraying plus 9s pause; spray rate is 3 L/s; no water is used while paused.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cycles=12. Divide session time by one 23-second cycle and take the complete count.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Cycles"
+          },
+          {
+            "text": "Active=179. Use the leftover time after complete cycles, then add any spray time from the final partial cycle.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Active"
+          },
+          {
+            "text": "Litres=537. Multiply active spraying time by the per-second spray rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Litres"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "floor(287/23)",
+          "result": 12
+        },
+        {
+          "formula": "(12)*14+min(287-(12)*23,14)",
+          "result": 179
+        },
+        {
+          "formula": "(179)*3",
+          "result": 537
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1669,
+      "usd": 0.00359925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "libraryvan",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4823,
+      "calls": 1,
+      "report": {
+        "title": "Today's lending and closing stock",
+        "summary": {
+          "text": "Opening stock was 520 books; Stop A lent 47 and returned 19, Stop B lent 32 and returned 43, Stop C corrected loans to 18 and kept 8 returns.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Loans=97. Add today's corrected loan counts.",
+            "references": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Loans"
+          },
+          {
+            "text": "Returns=70. Add today's return counts.",
+            "references": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Returns"
+          },
+          {
+            "text": "Closing=493. Start from opening stock, subtract loans, add returns.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Closing"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "47+32+18",
+          "result": 97
+        },
+        {
+          "formula": "19+43+8",
+          "result": 70
+        },
+        {
+          "formula": "520-(97)+(70)",
+          "result": 493
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2187,
+      "usd": 0.005754,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "rankings",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 5307,
+      "calls": 1,
+      "report": {
+        "title": "Final Team Ranking",
+        "summary": {
+          "text": "Rank by adjusted points then goal difference; KITE loses 3 points in the final ruling; no other teams qualify.",
+          "references": [
+            1,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=WING. Highest adjusted points, then higher goal difference.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              5,
+              7
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Second=JET. Tie on adjusted points resolved by higher goal difference.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              7
+            ],
+            "heading": "Second"
+          },
+          {
+            "text": "Third=KITE. Remaining tied team after applying the goal-difference tiebreak.",
+            "references": [
+              1,
+              3,
+              5,
+              2,
+              4,
+              7
+            ],
+            "heading": "Third"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1866,
+      "usd": 0.00406575,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "playhouse",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4118,
+      "calls": 1,
+      "report": {
+        "title": "Seat availability and ticket revenue",
+        "summary": {
+          "text": "24×18 seats total; 2 rows closed and 12 more reserved, leaving available seats for sale; 7/8 of those sold at 16 credits each. [1,2,3,4,5]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Available=384. Total seats minus closed rows and reserved seats.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Available"
+          },
+          {
+            "text": "Sold=336. Apply the sold fraction to available seats only.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Sold"
+          },
+          {
+            "text": "Income=5376. Multiply sold tickets by the ticket price.",
+            "references": [
+              4,
+              5,
+              1,
+              2,
+              3
+            ],
+            "heading": "Income"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "24*18-2*18-12",
+          "result": 384
+        },
+        {
+          "formula": "(384)*7/8",
+          "result": 336
+        },
+        {
+          "formula": "(336)*16",
+          "result": 5376
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1567,
+      "usd": 0.00320025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "soundstage",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3405,
+      "calls": 1,
+      "report": {
+        "title": "Final studio timetable",
+        "summary": {
+          "text": "Available performers are NIA, MAX, TAO; MAX is not morning, TAO is afternoon-only, three slots, no repeats.",
+          "references": [
+            1,
+            2,
+            3,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Morning=NIA. With TAO fixed to afternoon and no repeats across three slots, morning must be the remaining non-MAX performer.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              7
+            ],
+            "heading": "Morning"
+          },
+          {
+            "text": "Afternoon=TAO. TAO is restricted to the afternoon slot, so this slot is TAO.",
+            "references": [
+              1,
+              3,
+              6,
+              7,
+              2
+            ],
+            "heading": "Afternoon"
+          },
+          {
+            "text": "Evening=MAX. After morning is NIA and afternoon is TAO, the only remaining performer is MAX.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              7
+            ],
+            "heading": "Evening"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1732,
+      "usd": 0.00392025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kitchen",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6379,
+      "calls": 1,
+      "report": {
+        "title": "Adjusted Points and Winner",
+        "summary": {
+          "text": "Rubric weights taste twice and presentation once; SAGE has a presentation correction and penalty. [1,4,5]",
+          "references": [
+            1,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "SAGE=95. Weighted score from taste and presentation, then subtract penalty.",
+            "references": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "SAGE"
+          },
+          {
+            "text": "THYME=97. Weighted score from taste and presentation.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "THYME"
+          },
+          {
+            "text": "Winner=THYME. Higher final adjusted points.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Winner"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "37*2+26-5",
+          "result": 95
+        },
+        {
+          "formula": "34*2+29",
+          "result": 97
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1963,
+      "usd": 0.0042135,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "residency",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9610,
+      "calls": 3,
+      "report": {
+        "title": "Admission Decisions",
+        "summary": {
+          "text": "Portfolio plus reference or audition is required; returning members skip portfolio.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Jo=ACCEPT. Returning status removes the portfolio need, and the reference satisfies the remaining choice.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Jo"
+          },
+          {
+            "text": "Ren=ACCEPT. New applicant meets the portfolio rule and completes the audition option.",
+            "references": [
+              1,
+              4,
+              5,
+              2
+            ],
+            "heading": "Ren"
+          },
+          {
+            "text": "Kim=DECLINE. Returning status removes only the portfolio need, but neither reference nor audition is present.",
+            "references": [
+              1,
+              2,
+              6
+            ],
+            "heading": "Kim"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Jo",
+          "Ren",
+          "Kim"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5159,
+      "usd": 0.009704250000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "wardrobe",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10449,
+      "calls": 3,
+      "report": {
+        "title": "Final Costume Destinations",
+        "summary": {
+          "text": "Crate-to-ship mapping is fixed by the manifest, and L is rerouted by the final memo. (References ١-٣)",
+          "references": [
+            1,
+            2,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cape=PERTH. Cape is in J; J ships on Iris, which sails to Perth.",
+            "references": [
+              1,
+              2,
+              4,
+              3
+            ],
+            "heading": "Cape"
+          },
+          {
+            "text": "Hat=HOBART. Hat is in K; K ships on Dawn, which sails to Hobart.",
+            "references": [
+              1,
+              2,
+              5,
+              3
+            ],
+            "heading": "Hat"
+          },
+          {
+            "text": "Boot=DARWIN. Boot is in L; the final memo moves L to Fern, which sails to Darwin.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "Boot"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Cape",
+          "Hat"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5630,
+      "usd": 0.01164375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "legumes",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10614,
+      "calls": 3,
+      "report": {
+        "title": "Delivery usable grams and bag count",
+        "summary": {
+          "text": "Delivery includes container; tare not deducted; subtract tare and removed grams, then divide by ث bag size.",
+          "references": [
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=15850. Subtract tare and removed grams from gross delivery.",
+            "references": [
+              1,
+              2,
+              4,
+              7
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Bags=42. Count full 375-gram bags only.",
+            "references": [
+              5,
+              1,
+              2,
+              4,
+              7
+            ],
+            "heading": "Bags"
+          },
+          {
+            "text": "Remainder=100. Subtract filled bags from usable grams.",
+            "references": [
+              5,
+              1,
+              2,
+              4,
+              7
+            ],
+            "heading": "Remainder"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Usable"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(18.4*1000)-(1.6*1000)-950",
+          "result": 15850
+        },
+        {
+          "formula": "floor((15850)/375)",
+          "result": 42
+        },
+        {
+          "formula": "(15850)-((42)*375)",
+          "result": 100
+        },
+        {
+          "formula": "(18.4*1000)-(1.6*1000)-950",
+          "result": 15850
+        },
+        {
+          "formula": "floor((15850)/375)",
+          "result": 42
+        },
+        {
+          "formula": "(15850)-((42)*375)",
+          "result": 100
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5827,
+      "usd": 0.012308999999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "turbine",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13741,
+      "calls": 3,
+      "report": {
+        "title": "Energy Totals",
+        "summary": {
+          "text": "A and B generated power; C is offline, so its prior run is excluded. citations  see records.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Generated=108. Add Farm A output to Farm B output; exclude Farm C because it is offline.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              8
+            ],
+            "heading": "Generated"
+          },
+          {
+            "text": "Delivered=97.2. Apply the transmission loss rate to total generated energy.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8
+            ],
+            "heading": "Delivered"
+          },
+          {
+            "text": "Credits=4860. Multiply delivered energy by the credit rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "heading": "Credits"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "(8*9)+((6/2)*12)",
+          "result": 108
+        },
+        {
+          "formula": "(108)*0.9",
+          "result": 97.2
+        },
+        {
+          "formula": "(97.2)*50",
+          "result": 4860
+        },
+        {
+          "formula": "sum(8*9,6/2*12)",
+          "result": 108
+        },
+        {
+          "formula": "(108)*0.9",
+          "result": 97.2
+        },
+        {
+          "formula": "(97.2)*50",
+          "result": 4860
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6245,
+      "usd": 0.01408875,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "grantpool",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 15333,
+      "calls": 5,
+      "report": {
+        "title": "Approved credit pool",
+        "summary": {
+          "text": "Signed opening balance excludes the reflected donation; approved changes are Tuesday, Wednesday, and Friday, while Thursday is unconfirmed.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Closing=1775. Add approved changes to the signed opening balance, excluding reflected and unconfirmed items.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Closing"
+          },
+          {
+            "text": "Grants=14. Take the greatest whole grant count that fits the closing pool.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Grants"
+          },
+          {
+            "text": "Unallocated=25. Subtract full grants from the closing pool.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Unallocated"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Closing",
+          "Grants",
+          "Unallocated"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "1540+330-116+21",
+          "result": 1775
+        },
+        {
+          "formula": "floor((1775)/125)",
+          "result": 14
+        },
+        {
+          "formula": "(1775)-(14)*125",
+          "result": 25
+        },
+        {
+          "formula": "1540+330-116+21",
+          "result": 1775
+        },
+        {
+          "formula": "floor((1775)/125)",
+          "result": 14
+        },
+        {
+          "formula": "(1775)-(14)*125",
+          "result": 25
+        },
+        {
+          "formula": "1540+330-116+21",
+          "result": 1775
+        },
+        {
+          "formula": "floor((1775)/125)",
+          "result": 14
+        },
+        {
+          "formula": "(1775)-((14)*125)",
+          "result": 25
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 9167,
+      "usd": 0.01732275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Monday's signed opening balance\" Replace the garbled summary with a brief, clear scope statement that identifies the signed opening balance and the approved-change calculation; do not add unsupported text."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "shelving",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8362,
+      "calls": 3,
+      "report": {
+        "title": "Book positions",
+        "summary": {
+          "text": "SUN is in position  two, and HAIL immediately precedes RAIN; with four books, the only fit is SNOW, SUN, HAIL, RAIN.",
+          "references": [
+            1,
+            2,
+            3,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "One=SNOW. Use SUN at 2 and the HAIL-before-RAIN rule; only position 1 can be SNOW.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "One"
+          },
+          {
+            "text": "Three=HAIL. With SUN fixed at 2, the adjacent pair must start at 3, so position 3 is HAIL.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "Three"
+          },
+          {
+            "text": "Four=RAIN. The adjacent pair ends at 4, so position 4 must be RAIN.",
+            "references": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "heading": "Four"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5312,
+      "usd": 0.01053525,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "canvasroll",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9460,
+      "calls": 3,
+      "report": {
+        "title": "Banner fabric cut plan",
+        "summary": {
+          "text": "Banner length is face plus top and lower hems; usable roll excludes the damaged end. (#  ๑?)",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Length=194. Add face and both hems to get one finished banner length.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Length"
+          },
+          {
+            "text": "Banners=16. Use usable roll only, then take the whole-number count of finished banners.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Banners"
+          },
+          {
+            "text": "Remaining=10. Subtract the cut banner total from the usable roll to leave the leftover centimetres.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Remaining"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "176+7+11",
+          "result": 194
+        },
+        {
+          "formula": "floor((3200-86)/(194))",
+          "result": 16
+        },
+        {
+          "formula": "3200-86-((194)*(16))",
+          "result": 10
+        },
+        {
+          "formula": "176+7+11",
+          "result": 194
+        },
+        {
+          "formula": "floor((3200-86)/(194))",
+          "result": 16
+        },
+        {
+          "formula": "(3200-86)-((16)*(194))",
+          "result": 10
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5554,
+      "usd": 0.011196750000000002,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "habitat",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8969,
+      "calls": 3,
+      "report": {
+        "title": "Accepted transect totals",
+        "summary": {
+          "text": "Accepted transects are Reed and corrected Moss; Fog is disqualified, and training records are outside the requested population.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sightings=35. Add Reed sightings to corrected Moss sightings after the duplicate subtraction.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Sightings"
+          },
+          {
+            "text": "Hours=7. Add Reed hours to corrected Moss hours after the duplicate subtraction.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Hours"
+          },
+          {
+            "text": "Rate=5. Divide total sightings by total hours for the accepted transects.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Rate"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "21+(19-5)",
+          "result": 35
+        },
+        {
+          "formula": "3+4",
+          "result": 7
+        },
+        {
+          "formula": "(35)/(7)",
+          "result": 5
+        },
+        {
+          "formula": "21+(19-5)",
+          "result": 35
+        },
+        {
+          "formula": "3+4",
+          "result": 7
+        },
+        {
+          "formula": "(21+(19-5))/(3+4)",
+          "result": 5
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5948,
+      "usd": 0.011661,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "courtyard",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 16547,
+      "calls": 3,
+      "report": {
+        "title": "Reservation minutes and charge",
+        "summary": {
+          "text": "Peak ১৭? no. Peak １７：００-１９：００?",
+          "references": [
+            1,
+            5,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Total=125. Add valid booked minutes after excluding the cancelled booking.",
+            "references": [
+              2,
+              3,
+              5,
+              8,
+              1,
+              6
+            ],
+            "heading": "Total"
+          },
+          {
+            "text": "Peak=85. Count booked minutes inside the published peak window, excluding the cancelled booking.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              8
+            ],
+            "heading": "Peak"
+          },
+          {
+            "text": "Cost=295. Charge peak minutes at 3 credits and other valid minutes at 1 credit.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              8
+            ],
+            "heading": "Cost"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "Time boundaries or billing rules need an independent check."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · A calculation selected incompatible sources."
+      ],
+      "calculations": [
+        {
+          "formula": "sum(55,70)",
+          "result": 125
+        },
+        {
+          "formula": "sum(35,50)",
+          "result": 85
+        },
+        {
+          "formula": "3*(85)+((125)-(85))",
+          "result": 295
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6828,
+      "usd": 0.018276,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[\"Peak ১৭? no.\"] This is not a usable result statement and does not present the required field name/value format. If this part is meant to state the peak window, use the supported window from the evidence: 17:00 inclusive to 19:00 exclusive."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "tileset",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13632,
+      "calls": 3,
+      "report": {
+        "title": "Transfer totals",
+        "summary": {
+          "text": "Four cached assets are excluded from the transfer calculation.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Size=900. Subtract cached assets from total assets, then multiply by MB per asset.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Size"
+          },
+          {
+            "text": "Sending=60. Divide transfer size by the connection rate to get whole seconds.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Sending"
+          },
+          {
+            "text": "Elapsed=90. Add transfer time, three pause intervals, and final verification.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Elapsed"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "(16-4)*75",
+          "result": 900
+        },
+        {
+          "formula": "ceil((900)/15)",
+          "result": 60
+        },
+        {
+          "formula": "(60)+((((900)/75)/3-1)*7)+9",
+          "result": 90
+        },
+        {
+          "formula": "(16-4)*75",
+          "result": 900
+        },
+        {
+          "formula": "(900)/15",
+          "result": 60
+        },
+        {
+          "formula": "(60)+((((900)/75)/3)-1)*7+9",
+          "result": 90
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6453,
+      "usd": 0.015523499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "pressrun",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9160,
+      "calls": 3,
+      "report": {
+        "title": "Usable posters and complete sets",
+        "summary": {
+          "text": "Final defect logs give unique defects for A and B, and sets use ۱۲ usable posters each. Records ১, ৩, ৪, ৫.",
+          "references": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "RunA=421. Subtract unique A defects from printed posters.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "RunA"
+          },
+          {
+            "text": "RunB=352. Subtract unique B defects from printed posters.",
+            "references": [
+              2,
+              4
+            ],
+            "heading": "RunB"
+          },
+          {
+            "text": "Sets=64. Pool usable posters and divide by posters per set, then take whole sets only.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Sets"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "460-(28+17-6)",
+          "result": 421
+        },
+        {
+          "formula": "385-(20+13)",
+          "result": 352
+        },
+        {
+          "formula": "floor(((421)+(352))/12)",
+          "result": 64
+        },
+        {
+          "formula": "460-(28+17-6)",
+          "result": 421
+        },
+        {
+          "formula": "385-(20+13)",
+          "result": 352
+        },
+        {
+          "formula": "floor(((421)+(352))/12)",
+          "result": 64
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5703,
+      "usd": 0.0109335,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "masters",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10240,
+      "calls": 3,
+      "report": {
+        "title": "Latest approved master by region",
+        "summary": {
+          "text": "ASH is approved everywhere; BIRCH is approved in East and West only; CEDAR is approved in West only; ELM is unapproved, so later nonbinding or promised mentions do not count.",
+          "references": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "East=BIRCH. Take the latest approved master among East-approved codes from the release order.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6,
+              7
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=CEDAR. Take the latest approved master among West-approved codes from the release order.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "South=ASH. Take the latest approved master among South-eligible approvals; ignore nonbinding or unapproved mentions.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              3
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "East",
+          "West",
+          "South"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5572,
+      "usd": 0.0105165,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "mesh",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7314,
+      "calls": 3,
+      "report": {
+        "title": "Final Mailbox Routing",
+        "summary": {
+          "text": "Starts for Ava, Ben, Dev are P, Q, R; P→M→AMBER, Q→N→INDIGO, and R is overridden to CYAN.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ava=AMBER. Trace Ava from P through M to the terminal mailbox.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Ava"
+          },
+          {
+            "text": "Ben=INDIGO. Trace Ben from Q through N to the terminal mailbox.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Ben"
+          },
+          {
+            "text": "Dev=CYAN. Apply the final override to R and use the terminal mailbox.",
+            "references": [
+              1,
+              6
+            ],
+            "heading": "Dev"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Dev"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4965,
+      "usd": 0.00889125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "climb",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11932,
+      "calls": 3,
+      "report": {
+        "title": "Route elevation summary",
+        "summary": {
+          "text": "Start at  ָ?",
+          "references": [
+            1
+          ]
+        },
+        "sections": [
+          {
+            "text": "Final=675. Start elevation plus all four leg changes, with descents subtracted.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Final"
+          },
+          {
+            "text": "Ascent=301. Add only the climbing legs; exclude the closed optional spur.",
+            "references": [
+              2,
+              4,
+              6
+            ],
+            "heading": "Ascent"
+          },
+          {
+            "text": "Vertical=457. Add all uphill and downhill changes by absolute distance.",
+            "references": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Vertical"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Final",
+          "Ascent",
+          "Vertical"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "530+175-92+126-64",
+          "result": 675
+        },
+        {
+          "formula": "175+126",
+          "result": 301
+        },
+        {
+          "formula": "175+92+126+64",
+          "result": 457
+        },
+        {
+          "formula": "530+175-92+126-64",
+          "result": 675
+        },
+        {
+          "formula": "175+126",
+          "result": 301
+        },
+        {
+          "formula": "175+92+126+64",
+          "result": 457
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5726,
+      "usd": 0.012282,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "The summary text is garbled and does not clearly explain the starting point. [The route begins at 530 metres above sea level.] Please replace it with a readable brief summary using the cited start elevation."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "poster",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6960,
+      "calls": 3,
+      "report": {
+        "title": "Lowest-Cost Eligible Design by Brief",
+        "summary": {
+          "text": "PEAR, MELON, and PLUM are the competing designs; each brief selects the cheapest design meeting its requirements.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=PEAR. PEAR meets print and animation and is cheaper than PLUM.",
+            "references": [
+              1,
+              4,
+              2,
+              3
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=PLUM. Only PLUM has both print and audio, so it is the lowest eligible design.",
+            "references": [
+              3,
+              5,
+              1,
+              2
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=MELON. MELON meets animation and audio and costs less than PLUM.",
+            "references": [
+              2,
+              6,
+              1,
+              3
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [
+          "Gamma"
+        ],
+        "citations": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5462,
+      "usd": 0.009924,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "scanners",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8837,
+      "calls": 3,
+      "report": {
+        "title": "Combined line totals",
+        "summary": {
+          "text": "Two lines each handled items once, with counts and rates given for A and B.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Inspected=600. Add the two line inspection counts; no item is counted twice.",
+            "references": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ],
+            "heading": "Inspected"
+          },
+          {
+            "text": "Rejected=48. Compute rejected items on each line from its rate, then add them.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Rejected"
+          },
+          {
+            "text": "Percentage=8. Divide total rejected by total inspected and convert to a per-hundred rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Percentage"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "240+360",
+          "result": 600
+        },
+        {
+          "formula": "240*5/100+360*10/100",
+          "result": 48
+        },
+        {
+          "formula": "(240*5/100+360*10/100)/(240+360)*100",
+          "result": 8
+        },
+        {
+          "formula": "240+360",
+          "result": 600
+        },
+        {
+          "formula": "240*5/100+360*10/100",
+          "result": 48
+        },
+        {
+          "formula": "(48)/(600)*100",
+          "result": 8
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5469,
+      "usd": 0.01055925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "passes",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 7814,
+      "calls": 3,
+      "report": {
+        "title": "Access levels by credential",
+        "summary": {
+          "text": "Registered participants get FLOOR; current performer grants STAGE; current sound grants BOOTH; expired grants nothing. cited ¹²³⁴",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Lou=STAGE. Registered status gives FLOOR; current performer upgrades to STAGE; expired sound adds nothing.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3
+            ],
+            "heading": "Lou"
+          },
+          {
+            "text": "Pip=BOOTH. Registered status gives FLOOR; current sound upgrades to BOOTH.",
+            "references": [
+              1,
+              3,
+              6,
+              2,
+              4
+            ],
+            "heading": "Pip"
+          },
+          {
+            "text": "Val=FLOOR. Registered status gives FLOOR; expired performer adds nothing.",
+            "references": [
+              1,
+              4,
+              7,
+              2,
+              3
+            ],
+            "heading": "Val"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5677,
+      "usd": 0.010494,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "studiohire",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 9540,
+      "calls": 3,
+      "report": {
+        "title": "Chargeable booking invoice",
+        "summary": {
+          "text": "Booking duration after free period and pricing rules determine all outputs.［ ᴿ  ? no citations?］",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Minutes=174. Subtract the free first 25 minutes from the total booking duration.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Minutes"
+          },
+          {
+            "text": "Blocks=6. Convert chargeable minutes to half-hour blocks and round up.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Blocks"
+          },
+          {
+            "text": "Due=116. Multiply chargeable blocks by the block rate and add the fixed equipment fee.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Due"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "Time boundaries or billing rules need an independent check."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Blocks"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "199-25",
+          "result": 174
+        },
+        {
+          "formula": "ceil((174)/30)",
+          "result": 6
+        },
+        {
+          "formula": "((6)*17)+14",
+          "result": 116
+        },
+        {
+          "formula": "((13*60)+7)-((9*60)+48)-25",
+          "result": 174
+        },
+        {
+          "formula": "ceil((174)/30)",
+          "result": 6
+        },
+        {
+          "formula": "(6)*17+14",
+          "result": 116
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Incomplete citations · Blocks=6"
+      ],
+      "tokens": 5480,
+      "usd": 0.011133750000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 2,
+        "missed": [],
+        "uncited": [
+          "Blocks=6"
+        ]
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 2,
+          "missed": [],
+          "uncited": [
+            "Blocks=6"
+          ]
+        },
+        "objections": [
+          "[1] \"［ ᴿ  ? no citations?］\" Remove the stray corrupted text from the summary and keep a concise scope statement that is supported by the cited records."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "kite",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 16180,
+      "calls": 3,
+      "report": {
+        "title": "Final scores and margin",
+        "summary": {
+          "text": "Drop exactly one lowest mark; removing both tied lows was rejected. Cite the practice score only as excluded evidence. ￼",
+          "references": [
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "AX=53. Replace 14 with 20, drop one lowest mark, then apply the penalty.",
+            "references": [
+              1,
+              3,
+              4,
+              6,
+              7
+            ],
+            "heading": "AX"
+          },
+          {
+            "text": "BY=51. Drop one lowest mark, then apply no penalty.",
+            "references": [
+              2,
+              5,
+              6,
+              7
+            ],
+            "heading": "BY"
+          },
+          {
+            "text": "Margin=2. Take the positive difference between the two final scores.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Margin"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "AX",
+          "BY"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "20+17+19-3",
+          "result": 53
+        },
+        {
+          "formula": "18+17+16",
+          "result": 51
+        },
+        {
+          "formula": "(53)-(51)",
+          "result": 2
+        },
+        {
+          "formula": "sum(20,17,15,19)-min(20,17,15,19)-3",
+          "result": 53
+        },
+        {
+          "formula": "sum(16,18,17,16)-min(16,18,17,16)",
+          "result": 51
+        },
+        {
+          "formula": "(53)-(51)",
+          "result": 2
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 7537,
+      "usd": 0.01776525,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "samplelots",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 8307,
+      "calls": 3,
+      "report": {
+        "title": "Production Lot Totals",
+        "summary": {
+          "text": "J and K were production lots; L was calibration only; K’s failures were revised; J’s retest never occurred. cite",
+          "references": [
+            6,
+            4,
+            5,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tested=240. Add eligible production-lot pieces from J and K; exclude calibration lot L.",
+            "references": [
+              1,
+              2,
+              4,
+              6,
+              5,
+              8
+            ],
+            "heading": "Tested"
+          },
+          {
+            "text": "Passed=222. Count original passes from J and adjusted K failures-to-passes; exclude L and ignore J retest.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8
+            ],
+            "heading": "Passed"
+          },
+          {
+            "text": "Percent=92.5. Divide passed by tested and convert to a per-hundred rate.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8
+            ],
+            "heading": "Percent"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Tested",
+          "Passed",
+          "Percent"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "160+80",
+          "result": 240
+        },
+        {
+          "formula": "(160-12)+(80-9+3)",
+          "result": 222
+        },
+        {
+          "formula": "((222)/(240))*100",
+          "result": 92.5
+        },
+        {
+          "formula": "160+80",
+          "result": 240
+        },
+        {
+          "formula": "(160-12)+(80-9+3)",
+          "result": 222
+        },
+        {
+          "formula": "((222)/(240))*100",
+          "result": 92.5
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5241,
+      "usd": 0.00963075,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "language",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8285,
+      "calls": 3,
+      "report": {
+        "title": "Weekly translation work and remaining effort",
+        "summary": {
+          "text": "Original job, starting completion, weekly output, approved removal, and next-week rate set calculations.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Week=5400. Multiply the daily output by the three worked days.",
+            "references": [
+              3,
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "Week"
+          },
+          {
+            "text": "Outstanding=7300. Subtract starting completion, this week, and the approved removal from the original job.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Outstanding"
+          },
+          {
+            "text": "Days=7. Divide remaining words by the next-week rate and round up to whole days.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Days"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "1800*3",
+          "result": 5400
+        },
+        {
+          "formula": "18500-4500-(5400)-1300",
+          "result": 7300
+        },
+        {
+          "formula": "ceil((7300)/1200)",
+          "result": 7
+        },
+        {
+          "formula": "1800*3",
+          "result": 5400
+        },
+        {
+          "formula": "18500-4500-(5400)-1300",
+          "result": 7300
+        },
+        {
+          "formula": "ceil((7300)/1200)",
+          "result": 7
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5765,
+      "usd": 0.012022499999999998,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "seeds",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9991,
+      "calls": 3,
+      "report": {
+        "title": "Garden Bed Producer Surnames",
+        "summary": {
+          "text": "Correct the West/East packet swap, then trace each packet to its donor and producer surname.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "West=PARK. Swap West with East, then trace packet 43 to its donor and producer.",
+            "references": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "East=ITO. Swap East with West, then trace packet 81 to its donor and producer.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "Hill=GUPTA. Use Hill's packet directly, then trace it to its donor and producer.",
+            "references": [
+              1,
+              3,
+              6
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "West",
+          "East",
+          "Hill"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5865,
+      "usd": 0.01207125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "strips",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12777,
+      "calls": 3,
+      "report": {
+        "title": "Usable strips, kits, and spare strips",
+        "summary": {
+          "text": "Usable strips come from counted boxes minus defects; kits need four strips and two controllers, and controllers limit the total.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Strips=215. Subtract defective strips from the box total.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Strips"
+          },
+          {
+            "text": "Kits=31. Use the smaller complete-kit limit from strips and controllers.",
+            "references": [
+              3,
+              4,
+              5,
+              1,
+              2
+            ],
+            "heading": "Kits"
+          },
+          {
+            "text": "Spare=91. Remove strips used in the completed kits from usable strips.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Strips",
+          "Kits",
+          "Spare"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(8*29)-17",
+          "result": 215
+        },
+        {
+          "formula": "min(floor((215)/4),floor(62/2))",
+          "result": 31
+        },
+        {
+          "formula": "(215)-((31)*4)",
+          "result": 91
+        },
+        {
+          "formula": "8*29-17",
+          "result": 215
+        },
+        {
+          "formula": "min(floor((215)/4),floor(62/2))",
+          "result": 31
+        },
+        {
+          "formula": "(215)-((31)*4)",
+          "result": 91
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6090,
+      "usd": 0.01359,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[\"Usable strips come from counted boxes\"] The summary is acceptable in meaning, but it should state the computed results or be a clean scope-only note; as written it is incomplete for the requested answer format."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "vapour",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11900,
+      "calls": 3,
+      "report": {
+        "title": "Evaporation and Dilution Results",
+        "summary": {
+          "text": "Start has forty litres at twenty-one grams per litre; a quarter evaporates, then five litres of water are added. cite ১,၂,၃,၄",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Mass=840. Initial state in grams; multiply starting volume by starting concentration.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Volume=35. Final state in litres; subtract evaporated quarter, then add the water.",
+            "references": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "heading": "Volume"
+          },
+          {
+            "text": "Concentration=24. Final state in grams per litre; divide conserved mass by final volume.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Concentration"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Mass",
+          "Volume"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "40*21",
+          "result": 840
+        },
+        {
+          "formula": "40-(40/4)+5",
+          "result": 35
+        },
+        {
+          "formula": "(840)/(35)",
+          "result": 24
+        },
+        {
+          "formula": "40*21",
+          "result": 840
+        },
+        {
+          "formula": "40-(40/4)+5",
+          "result": 35
+        },
+        {
+          "formula": "(840)/(35)",
+          "result": 24
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6003,
+      "usd": 0.013374750000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "marbles",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10565,
+      "calls": 3,
+      "report": {
+        "title": "Final marble counts",
+        "summary": {
+          "text": "Initial state and approved moves determine final counts. \u001b\u001b?",
+          "references": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Red=47. Start from the initial Red count and apply only the accepted in-and-out transfers.",
+            "references": [
+              1,
+              2,
+              5,
+              3
+            ],
+            "heading": "Red"
+          },
+          {
+            "text": "Blue=20. Start from the initial Blue count, add the incoming transfer, then halve that current amount out.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "Blue"
+          },
+          {
+            "text": "Green=33. Start from the initial Green count, receive the Blue split, then send the last accepted transfer out.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "Green"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Analyst · OpenAI rejected the request. Check the model and structured output settings."
+      ],
+      "calculations": [
+        {
+          "formula": "54-14+7",
+          "result": 47
+        },
+        {
+          "formula": "26+14-(26+14)/2",
+          "result": 20
+        },
+        {
+          "formula": "20+(26+14)/2-7",
+          "result": 33
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": null,
+      "usd": null,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "badges",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 6816,
+      "calls": 3,
+      "report": {
+        "title": "Final exhibit names after swaps",
+        "summary": {
+          "text": "Initial displays and the two executed swaps determine all rooms; the cancelled North-South exchange has no effect.",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "North=LEAF. Start with North, then apply the North-Central swap and the Central-South swap in order.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "North"
+          },
+          {
+            "text": "Central=FLAME. Start with Central, then apply the North-Central swap and the Central-South swap in order.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Central"
+          },
+          {
+            "text": "South=WAVE. Start with South, then apply the North-Central swap and the Central-South swap in order.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4919,
+      "usd": 0.008553,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "repairqueue",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 11752,
+      "calls": 3,
+      "report": {
+        "title": "Ticket Priority Assignment",
+        "summary": {
+          "text": "All tickets start LATER; service loss makes TODAY; confirmed safety alarm makes NOW; test alarms stay nonconfirmed and retired escalation is obsolete.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Elm=TODAY. Loss of service applies TODAY; the test alarm is not counted as confirmed.",
+            "references": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "Elm"
+          },
+          {
+            "text": "Bay=NOW. Confirmed safety alarm applies NOW; working service does not reduce it.",
+            "references": [
+              1,
+              3,
+              6
+            ],
+            "heading": "Bay"
+          },
+          {
+            "text": "Oak=LATER. Only a test alarm is reported, and the retired test-alarm escalation is not used.",
+            "references": [
+              1,
+              4,
+              7,
+              8
+            ],
+            "heading": "Oak"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Elm"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5861,
+      "usd": 0.011970749999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "pallets",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 32232,
+      "calls": 5,
+      "report": {
+        "title": "Dock A transfer totals",
+        "summary": {
+          "text": "840 signed at A; 456 loaded to B; 5 lost in transit; B received survivors; 7 rejected at A remain physical.[1][3][4][5][6]",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "AtA=384. Subtract the loaded transfer from the signed count.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "AtA"
+          },
+          {
+            "text": "Received=451. Subtract transit loss from the loaded shipment; B gets the survivors.",
+            "references": [
+              3,
+              4,
+              5
+            ],
+            "heading": "Received"
+          },
+          {
+            "text": "Usable=828. Remove unusable units at A, then add B's received survivors.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "AtA",
+          "Received"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "840-19*24",
+          "result": 384
+        },
+        {
+          "formula": "19*24-5",
+          "result": 451
+        },
+        {
+          "formula": "(384)-7+(451)",
+          "result": 828
+        },
+        {
+          "formula": "840-(19*24)",
+          "result": 384
+        },
+        {
+          "formula": "(19*24)-5",
+          "result": 451
+        },
+        {
+          "formula": "((384)-7)+(451)",
+          "result": 828
+        },
+        {
+          "formula": "840-456",
+          "result": 384
+        },
+        {
+          "formula": "19*24-5",
+          "result": 451
+        },
+        {
+          "formula": "(384)-7+(451)",
+          "result": 828
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 11707,
+      "usd": 0.030038999999999996,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Dock A's signed count is 840 units.\" Replace the garbled summary with a clear one stating the transfer inputs and the final totals: 840 signed at A, 456 loaded to B, 5 lost in transit, 451 received at B, 7 rejected at A, and 828 usable total."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "rankings",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 9052,
+      "calls": 3,
+      "report": {
+        "title": "Final adjusted top three",
+        "summary": {
+          "text": "Rank by adjusted points descending, then higher goal difference; final ruling deducts ৩ points from KITE, while the WING deduction proposal is discarded.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=WING. Apply the final adjustment, then rank by points and goal difference.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Second=JET. Use the same ranking rule after adjustments; compare remaining tied teams by goal difference.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Second"
+          },
+          {
+            "text": "Third=KITE. Use the same ranking rule after adjustments; the lowest goal difference among tied teams places last.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Third"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5222,
+      "usd": 0.01053525,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "clipedit",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 10105,
+      "calls": 3,
+      "report": {
+        "title": "Frame total and runtime",
+        "summary": {
+          "text": "Selected clips are A, trimmed B, and C; two joins overlap; delivery rate is ২৪ fps. fact refs ১-৬",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Selected=1260. Add A, trimmed B, and C frames.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Selected"
+          },
+          {
+            "text": "Final=1224. Subtract both transition overlaps from the selected total.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Final"
+          },
+          {
+            "text": "Seconds=51. Divide final frames by the delivery rate.",
+            "references": [
+              5,
+              6,
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Seconds"
+          }
+        ]
+      },
+      "decision": {
+        "mode": "reviewed",
+        "reason": "Time boundaries or billing rules need an independent check."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Selected",
+          "Final",
+          "Seconds"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "540+(420-60)+360",
+          "result": 1260
+        },
+        {
+          "formula": "(1260)-18-18",
+          "result": 1224
+        },
+        {
+          "formula": "(1224)/24",
+          "result": 51
+        },
+        {
+          "formula": "540+(420-60)+360",
+          "result": 1260
+        },
+        {
+          "formula": "(1260)-2*18",
+          "result": 1224
+        },
+        {
+          "formula": "(1224)/24",
+          "result": 51
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5836,
+      "usd": 0.0124545,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 0,
+          "missed": [],
+          "uncited": [
+            "Selected=1260",
+            "Final=1224",
+            "Seconds=51"
+          ]
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "libraryvan",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11795,
+      "calls": 3,
+      "report": {
+        "title": "Today’s book totals",
+        "summary": {
+          "text": "Today starts at  ound  books; yesterday’s  ound lending is excluded.",
+          "references": [
+            1,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Loans=97. Sum today’s loan reports, using C’s corrected loans.",
+            "references": [
+              2,
+              3,
+              5,
+              1,
+              6
+            ],
+            "heading": "Loans"
+          },
+          {
+            "text": "Returns=70. Sum today’s return reports; C’s return figure stands.",
+            "references": [
+              2,
+              3,
+              4,
+              5,
+              1,
+              6
+            ],
+            "heading": "Returns"
+          },
+          {
+            "text": "Closing=496. Opening stock plus returns and repairs, less loans.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              4,
+              6
+            ],
+            "heading": "Closing"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [
+          "Closing"
+        ],
+        "citations": [
+          "Loans",
+          "Returns",
+          "Closing"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "47+32+18",
+          "result": 97
+        },
+        {
+          "formula": "19+43+8",
+          "result": 70
+        },
+        {
+          "formula": "520-(97)+(70)",
+          "result": 493
+        },
+        {
+          "formula": "sum(47,32,18)",
+          "result": 97
+        },
+        {
+          "formula": "sum(19,43,8)",
+          "result": 70
+        },
+        {
+          "formula": "520+sum(19,43,8)+3-sum(47,32,18)",
+          "result": 496
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Closing=493"
+      ],
+      "tokens": 6199,
+      "usd": 0.013578,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Closing=493"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Today starts at  ound  books; yesterday’s  ound lending is excluded.\" Replace the garbled summary with a brief usable scope note that states today’s opening stock and that yesterday’s movements are excluded."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "fountain",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 16594,
+      "calls": 4,
+      "report": {
+        "title": "Spray session totals",
+        "summary": {
+          "text": "Session is  ̶? Actually  ̶?",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cycles=12. Divide session length by one full cycle and take the whole number.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Cycles"
+          },
+          {
+            "text": "Active=179. Use full-cycle spray time plus the leftover seconds in the final partial cycle.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Active"
+          },
+          {
+            "text": "Litres=537. Multiply active spraying seconds by the spray rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Litres"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Cycles",
+          "Active",
+          "Litres"
+        ]
+      },
+      "branchErrors": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "calculations": [
+        {
+          "formula": "floor(287/(14+9))",
+          "result": 12
+        },
+        {
+          "formula": "(12)*14+min(287-(12)*(14+9),14)",
+          "result": 179
+        },
+        {
+          "formula": "(179)*3",
+          "result": 537
+        },
+        {
+          "formula": "floor(287/(14+9))",
+          "result": 12
+        },
+        {
+          "formula": "(12)*14 + (287 - (12)*(14+9))",
+          "result": 179
+        },
+        {
+          "formula": "(179)*3",
+          "result": 537
+        }
+      ],
+      "outcome": "error",
+      "issues": [
+        "Invalid rewrite. Retained the disputed draft."
+      ],
+      "tokens": 8162,
+      "usd": 0.017648999999999998,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Cycles=12",
+          "Active=179",
+          "Litres=537"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"The session runs for 287 seconds\" The summary text is broken and does not briefly state the basis; replace it with a concise one-sentence summary of the 287-second session and the spray/pause cycle."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "playhouse",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11063,
+      "calls": 3,
+      "report": {
+        "title": "Seating, sales, and income",
+        "summary": {
+          "text": "Total seats are ২৪×১৮; two rows are closed; ১২ more seats are reserved; seven eighths of available seats sold; each sold ticket costs ১৬ credits. References ১,২,৩,৪,৫,৬,৭.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Available=384. Compute total seats, subtract closed-row seats and reserved seats; ignore the abandoned third-row closure.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Available"
+          },
+          {
+            "text": "Sold=336. Apply the stated occupancy fraction to available seats; complimentary staff tickets are not sold.",
+            "references": [
+              4,
+              6,
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Sold"
+          },
+          {
+            "text": "Income=5376. Multiply sold tickets by the ticket price to get total income in whole credits.",
+            "references": [
+              5,
+              4,
+              6,
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Income"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Sold",
+          "Income"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "24*18-2*18-12",
+          "result": 384
+        },
+        {
+          "formula": "(384)*7/8",
+          "result": 336
+        },
+        {
+          "formula": "(336)*16",
+          "result": 5376
+        },
+        {
+          "formula": "24*18-2*18-12",
+          "result": 384
+        },
+        {
+          "formula": "(384)*7/8",
+          "result": 336
+        },
+        {
+          "formula": "(336)*16",
+          "result": 5376
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5635,
+      "usd": 0.011557500000000002,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "magazine",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 29213,
+      "calls": 5,
+      "report": {
+        "title": "Magazine page and sheet totals",
+        "summary": {
+          "text": "Cover excluded [2]; each magazine has 74 interior pages [1]; folded sheets hold 4 pages [3]; order is 150 [4]; spoilage adds 2% [5].",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pages=74. Add editorial and ad pages, excluding the separately printed cover.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Pages"
+          },
+          {
+            "text": "Sheets=19. Divide interior pages by 4 and round up because partial sheets still count.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Sheets"
+          },
+          {
+            "text": "Order=2907. Multiply sheets per magazine by 150, then add 2% spoilage.",
+            "references": [
+              3,
+              4,
+              5,
+              1,
+              2
+            ],
+            "heading": "Order"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "62+12",
+          "result": 74
+        },
+        {
+          "formula": "ceil((74)/4)",
+          "result": 19
+        },
+        {
+          "formula": "(19)*150*1.02",
+          "result": 2907
+        },
+        {
+          "formula": "62+12",
+          "result": 74
+        },
+        {
+          "formula": "ceil((74)/4)",
+          "result": 19
+        },
+        {
+          "formula": "(19)*150*1.02",
+          "result": 2907
+        },
+        {
+          "formula": "62+12",
+          "result": 74
+        },
+        {
+          "formula": "ceil((74)/4)",
+          "result": 19
+        },
+        {
+          "formula": "ceil((19)*150*1.02)",
+          "result": 2907
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Order=2907"
+      ],
+      "tokens": 10607,
+      "usd": 0.025752750000000005,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Order=2907"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Each magazine has 62 editorial pages\" Replace the placeholder \"$pages\" with a real value, e.g. Pages=74, and keep the summary in plain language."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "soundstage",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11387,
+      "calls": 3,
+      "report": {
+        "title": "Final Studio Timetable",
+        "summary": {
+          "text": "Three slots use NIA, MAX, TAO; repeats are rejected.",
+          "references": [
+            1,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Morning=NIA. Only NIA remains for morning after TAO is afternoon-only and MAX cannot morning, with no repeats.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              7
+            ],
+            "heading": "Morning"
+          },
+          {
+            "text": "Afternoon=TAO. TAO fits the afternoon-only rule and occupies the middle slot.",
+            "references": [
+              1,
+              3,
+              6,
+              7,
+              2
+            ],
+            "heading": "Afternoon"
+          },
+          {
+            "text": "Evening=MAX. The remaining performer after morning and afternoon is MAX.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              7
+            ],
+            "heading": "Evening"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Afternoon"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6038,
+      "usd": 0.013821,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kitchen",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12533,
+      "calls": 3,
+      "report": {
+        "title": "Adjusted points and winner",
+        "summary": {
+          "text": "Official rubric weights taste twice and presentation once.",
+          "references": [
+            1
+          ]
+        },
+        "sections": [
+          {
+            "text": "SAGE=95. Use corrected presentation, apply taste twice, then subtract the penalty.",
+            "references": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "SAGE"
+          },
+          {
+            "text": "THYME=97. Apply taste twice and presentation once.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "THYME"
+          },
+          {
+            "text": "Winner=THYME. Compare the adjusted totals and choose the larger score.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Winner"
+          }
+        ]
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "SAGE",
+          "THYME"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "37*2+26-5",
+          "result": 95
+        },
+        {
+          "formula": "34*2+29",
+          "result": 97
+        },
+        {
+          "formula": "37*2+26-5",
+          "result": 95
+        },
+        {
+          "formula": "34*2+29",
+          "result": 97
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6717,
+      "usd": 0.0149565,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 72,
+    "passed": 64,
+    "completed": 69,
+    "meanMs": 8678.638888888889,
+    "calls": 151,
+    "tokens": null,
+    "usd": null
+  }
+}

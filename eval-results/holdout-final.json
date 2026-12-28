@@ -1,0 +1,2410 @@
+{
+  "results": [
+    {
+      "id": "ferry",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4130,
+      "calls": 1,
+      "report": {
+        "title": "Outbound van needs",
+        "summary": {
+          "text": "Starting state is the outbound passenger count after the manifest closed. The exact population is the outbound passengers who remained after cancellations and private pickup. Return-boat passengers are excluded because they are not on the outbound crossing. The 15-seat proposal is excluded because a",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Riders=117. Subtract cancellations and private pickups from the outbound manifest.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Riders"
+          },
+          {
+            "text": "Vans=10. Divide riders by 12 seats and round up because nobody stands.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Vans"
+          },
+          {
+            "text": "Spare=3. Multiply vans by 12 seats and subtract riders to get empty seats.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "149-9-23",
+          "result": 117
+        },
+        {
+          "formula": "ceil((149-9-23)/12)",
+          "result": 10
+        },
+        {
+          "formula": "(ceil((149-9-23)/12)*12)-(149-9-23)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1741,
+      "usd": 0.00361575,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "ferry",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10023,
+      "calls": 6,
+      "report": {
+        "title": "Outbound van count",
+        "summary": {
+          "text": "Starting state is the outbound passenger total of 149 confirmed passengers. Apply 9 outbound cancellations and 23 private pickups, leaving the riders who still need vans. Use 12 passenger seats per van. Exclude the return boat count of 178 because it is a different crossing, exclude the four crew on",
+          "references": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Riders=117. Subtract cancellations and private pickups from the outbound manifest.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Riders"
+          },
+          {
+            "text": "Vans=10. Divide the riders by 12-seat vans and round up to cover everyone.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Vans"
+          },
+          {
+            "text": "Spare=3. Multiply hired vans by 12 seats and subtract the riders.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "149-9-23",
+          "result": 117
+        },
+        {
+          "formula": "ceil((149-9-23)/12)",
+          "result": 10
+        },
+        {
+          "formula": "(ceil((149-9-23)/12)*12)-(149-9-23)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5026,
+      "usd": 0.0086895,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        7,
+        5,
+        6,
+        2
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 3, 4, 7",
+        "Researcher 2 → Analyst · 5, 6",
+        "Researcher 3 → Analyst · 2",
+        "Analyst → Writer · 1, 3, 4, 5, 2, 6, 7",
+        "Writer → User · 1, 3, 4, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "ferry",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10042,
+      "calls": 6,
+      "report": {
+        "title": "Outbound van count",
+        "summary": {
+          "text": "Start with the outbound passenger total of 149. Exclude the 9 who cancelled after the manifest closed and the 23 who arranged private pickup because they do not need vans. Use 12 passenger seats per van. The return boat total and the crew count are out of scope for this outbound calculation.",
+          "references": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Riders=117. Subtract cancellations and private pickups from the outbound manifest total.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Riders"
+          },
+          {
+            "text": "Vans=10. Divide riders by 12 seats per van and round up to cover everyone.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Vans"
+          },
+          {
+            "text": "Spare=3. Multiply vans by 12 seats and subtract riders to get unused seats.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "149-9-23",
+          "result": 117
+        },
+        {
+          "formula": "ceil((149-9-23)/12)",
+          "result": 10
+        },
+        {
+          "formula": "ceil((149-9-23)/12)*12-(149-9-23)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6128,
+      "usd": 0.009253500000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "meter",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10235,
+      "calls": 6,
+      "report": {
+        "title": "Bay East meter bill",
+        "summary": {
+          "text": "Starting state is Bay East only, using its meter start and end readings plus the tariff and monthly fee. Bay West and the expired promotion are irrelevant because they do not affect Bay East usage, rate tiers, or the fixed fee.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usage=137. Subtract the start reading from the end reading.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Usage"
+          },
+          {
+            "text": "Variable=307. Apply the three tier rates to the 137 used units.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Variable"
+          },
+          {
+            "text": "Bill=326. Add the fixed monthly fee to the variable charge.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Bill"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "1040-903",
+          "result": 137
+        },
+        {
+          "formula": "50*3+70*2+17*1",
+          "result": 307
+        },
+        {
+          "formula": "(307)+19",
+          "result": 326
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5037,
+      "usd": 0.008364,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        8
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 5, 6, 7",
+        "Researcher 1 → Analyst · 1, 3",
+        "Researcher 3 → Analyst · 2, 8",
+        "Analyst → Writer · 1, 3, 4, 5, 6, 7, 2, 8",
+        "Writer → User · 1, 3, 4, 5, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "meter",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4509,
+      "calls": 1,
+      "report": {
+        "title": "Bay East charges",
+        "summary": {
+          "text": "Start with Bay East only. Its meter began at 903 and ended at 1040, so usage is based on those two records. The pricing rules are the first 50 units at 3 credits, units 51 through 120 at 2 credits, and units above 120 at 1 credit. The monthly flat fee is 19 credits. The Bay West meter record and the",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usage=137. Subtract the starting meter from the ending meter.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Usage"
+          },
+          {
+            "text": "Variable=307. Apply the tiered rates to the 137 units of usage.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Variable"
+          },
+          {
+            "text": "Bill=326. Add the fixed monthly fee and ignore the unrelated Bay West and promotional notes.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Bill"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "1040-903",
+          "result": 137
+        },
+        {
+          "formula": "50*3+70*2+17*1",
+          "result": 307
+        },
+        {
+          "formula": "(50*3+70*2+17*1)+19",
+          "result": 326
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1536,
+      "usd": 0.0026595,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 7152,
+      "calls": 1,
+      "report": {
+        "title": "Race Time Summary",
+        "summary": {
+          "text": "Valid race times are the race entries after applying corrections and exclusions. Red contributes 18, 41, and 26. Blue contributes 34, 19, and the corrected 32 because the 52 was superseded. Warmup times are excluded because they are not race times. Green is excluded in full because it was disallowed",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=29. Sort the valid race times and average the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              4
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=23. Take the maximum valid time minus the minimum valid time.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              4
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=3. Count valid race times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              4
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "mean(26,32)",
+          "result": 29
+        },
+        {
+          "formula": "range(18,41,26,34,19,32)",
+          "result": 23
+        },
+        {
+          "formula": "above(mean(26,32),18,41,26,34,19,32)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2302,
+      "usd": 0.0060915,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 9208,
+      "calls": 5,
+      "report": {
+        "title": "Valid race times",
+        "summary": {
+          "text": "Starting state is all race-time records in the findings. Valid times are 15,16,18,19,26,32,34,41. Record 3 supersedes the 52 in record 2 with 32, so Blue contributes 34,19,32. Record 5 excludes Green entirely, so records 5 and 6 are not counted. Record 7 is a prediction and does not affect the valid",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=22.5. Sort the valid times and average the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=26. Take the maximum valid time minus the minimum valid time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=4. Count valid times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(19+26)/2",
+          "result": 22.5
+        },
+        {
+          "formula": "41-15",
+          "result": 26
+        },
+        {
+          "formula": "count(26,32,34,41)",
+          "result": 4
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Median=29",
+        "Missing, conflicting or incorrect · Range=23",
+        "Missing, conflicting or incorrect · Above=3"
+      ],
+      "tokens": 4645,
+      "usd": 0.00829125,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Median=29",
+          "Range=23",
+          "Above=3"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7",
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "meter",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 21216,
+      "calls": 8,
+      "report": {
+        "title": "Bay East Bill",
+        "summary": {
+          "text": "Start with Bay East only, using its meter readings at 903 and 1040. The exact population is the 137 metered units from that bay for the month. Bay West is irrelevant because it is a different bay, and the expired promotional rate is irrelevant because it does not apply to the stated pricing.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usage=137. Subtract the start reading from the end reading.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Usage"
+          },
+          {
+            "text": "Variable=307. Apply the three price tiers to the 137 units.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Variable"
+          },
+          {
+            "text": "Bill=326. Add the flat monthly fee to the variable charge.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Bill"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "1040-903",
+          "result": 137
+        },
+        {
+          "formula": "50*3+70*2+17*1",
+          "result": 307
+        },
+        {
+          "formula": "(307)+19",
+          "result": 326
+        },
+        {
+          "formula": "1040-903",
+          "result": 137
+        },
+        {
+          "formula": "50*3+70*2+17*1",
+          "result": 307
+        },
+        {
+          "formula": "307+19",
+          "result": 326
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 11066,
+      "usd": 0.020250749999999998,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Bay East meter began at 903.\" The summary adds Bay West exclusion and promotional-rate exclusion, but these claims are not stated in the cited records.",
+          "[1] \"Bay East meter began at 903.\" The cited records do not support the Bay West or expired-promo relevance claims, so remove or cite them."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaytime",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3481,
+      "calls": 1,
+      "report": {
+        "title": "Signal J arrival timing",
+        "summary": {
+          "text": "Starting state. Signal J departed at 19:47 UTC on Monday and spent 95 minutes in transit. The receiver is UTC plus five hours and thirty minutes year-round. Records 2, 4, 6, and 7 are excluded because Signal H, the processing breakdown, the transmitter clock, and the earlier test end date do not बदल",
+          "references": [
+            1,
+            3,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "UtcMinute=1282. Add the 95-minute transit time to the 19.47 UTC departure and convert the arrival to minutes after UTC midnight.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "UtcMinute"
+          },
+          {
+            "text": "LocalMinute=172. Convert the UTC arrival to receiver local time using UTC plus five hours thirty minutes, then measure after local midnight.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "LocalMinute"
+          },
+          {
+            "text": "DayOffset=1. The local arrival falls on the next calendar day relative to the UTC launch date.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "DayOffset"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "((19*60)+47)+95",
+          "result": 1282
+        },
+        {
+          "formula": "mod((((19*60)+47)+95)+(5*60+30),24*60)",
+          "result": 172
+        },
+        {
+          "formula": "1",
+          "result": 1
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1643,
+      "usd": 0.003111,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 25477,
+      "calls": 8,
+      "report": {
+        "title": "Race time summary",
+        "summary": {
+          "text": "Starting state is the race times reported in records 1 to 6. Use only valid race times. Replace Blue’s corrected 32-second time for the superseded 52-second time. Exclude Green’s full heat because it was disqualified. Ignore the announcer prediction because it is not a race time. The valid times are",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=22.5. Sort the valid times and average the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=26. Take the largest valid time minus the smallest valid time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=4. Count valid times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(19+26)/2",
+          "result": 22.5
+        },
+        {
+          "formula": "41-15",
+          "result": 26
+        },
+        {
+          "formula": "above((19+26)/2,15,16,18,19,26,32,34,41)",
+          "result": 4
+        },
+        {
+          "formula": "mean(19,26)",
+          "result": 22.5
+        },
+        {
+          "formula": "41-15",
+          "result": 26
+        },
+        {
+          "formula": "above(mean(19,26),15,16,18,19,26,32,34,41)",
+          "result": 4
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Median=29",
+        "Missing, conflicting or incorrect · Range=23",
+        "Missing, conflicting or incorrect · Above=3"
+      ],
+      "tokens": 11867,
+      "usd": 0.023139,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Median=29",
+          "Range=23",
+          "Above=3"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "Median=29",
+            "Range=23",
+            "Above=3"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Red heat finish times in seconds were 18, 41 and 26.\" The population list is incomplete; it omits valid times 32, 34, and 41 and cuts off mid-list.",
+          "[5] \"Green heat was disqualified in full.\" The summary omits the actual valid times and stops at 'The valid times are'."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaytime",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8965,
+      "calls": 6,
+      "report": {
+        "title": "Signal J arrival times",
+        "summary": {
+          "text": "Starting state is signal J leaving at 19:47 UTC on Monday and spending 95 minutes in transit. The receiver is UTC+5:30. I exclude record 2 because it is about signal H, record 4 because it only breaks down the 95 minutes already given, record 6 because the transmitter clock is not used for arrival,",
+          "references": [
+            1,
+            3,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "UtcMinute=1282. Add the transit time to the UTC departure minute.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "UtcMinute"
+          },
+          {
+            "text": "LocalMinute=172. Convert the UTC arrival to local time with the UTC+5.5 offset.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "LocalMinute"
+          },
+          {
+            "text": "DayOffset=1. Count the calendar day change from the UTC launch date.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "DayOffset"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "19*60+47+95",
+          "result": 1282
+        },
+        {
+          "formula": "mod(19*60+47+95+330,1440)",
+          "result": 172
+        },
+        {
+          "formula": "floor((19*60+47+95+330)/1440)",
+          "result": 1
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5020,
+      "usd": 0.008182499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        3,
+        4,
+        7,
+        1,
+        2,
+        5,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 1, 2",
+        "Researcher 1 → Analyst · 3, 4, 7",
+        "Researcher 3 → Analyst · 5, 6",
+        "Analyst → Writer · 1, 3, 5, 4, 2, 6, 7",
+        "Writer → User · 1, 3, 5"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "relaytime",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13056,
+      "calls": 6,
+      "report": {
+        "title": "Signal J arrival times",
+        "summary": {
+          "text": "Starting state is signal J only. Use the UTC launch time for J, the in-transit duration for J, and the receiver time zone. Ignore records 2, 4, 6, and 7 because they do not change J’s arrival time or the receiver’s offset.",
+          "references": [
+            1,
+            3,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "UtcMinute=1282. Add J’s transit minutes to the UTC launch minute.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "UtcMinute"
+          },
+          {
+            "text": "LocalMinute=172. Shift the UTC arrival by the receiver’s offset, then take the local clock minute.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "LocalMinute"
+          },
+          {
+            "text": "DayOffset=1. Count the whole local-day advance from the UTC launch date.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "DayOffset"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "19*60+47+95",
+          "result": 1282
+        },
+        {
+          "formula": "mod(19*60+47+95+330,1440)",
+          "result": 172
+        },
+        {
+          "formula": "floor((19*60+47+95+330)/1440)",
+          "result": 1
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6749,
+      "usd": 0.011958,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "cargo",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 11378,
+      "calls": 5,
+      "report": {
+        "title": "Parcel knapsack result",
+        "summary": {
+          "text": "Start from one-use parcels under a 17 kg flight limit. The exact population is RUBY 10 kg 19 points, MINT 9 kg 18 points, JADE 6 kg 14 points, SAND 2 kg 5 points, and IVORY 1 kg 1 point. The declined 22 kg capacity upgrade is irrelevant because it does not change the stated limit.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Points=37. JADE, MINT, and SAND fit the limit and give the best total points.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2,
+              6
+            ],
+            "heading": "Points"
+          },
+          {
+            "text": "Unused=0. Their combined weight is 17 kg, so nothing is left unused.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2,
+              6
+            ],
+            "heading": "Unused"
+          },
+          {
+            "text": "Heaviest=MINT. Among the chosen parcels, MINT is the heaviest item.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2,
+              6
+            ],
+            "heading": "Heaviest"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "18+14+5",
+          "result": 37
+        },
+        {
+          "formula": "17-(9+6+2)",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4741,
+      "usd": 0.00867075,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7",
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "cargo",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4887,
+      "calls": 1,
+      "report": {
+        "title": "Best parcel mix",
+        "summary": {
+          "text": "Start with one available parcel of each listed type and a 17 kg limit. Ignore the declined 22 kg upgrade because it was not adopted and does not change the starting capacity. The exact population is RUBY, MINT, JADE, SAND, and IVORY.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Points=37. Check all feasible parcel combinations and pick the highest point total.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2,
+              6
+            ],
+            "heading": "Points"
+          },
+          {
+            "text": "Unused=0. Subtract the selected weight from the 17 kg limit.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2,
+              6
+            ],
+            "heading": "Unused"
+          },
+          {
+            "text": "Heaviest=MINT. Compare the weights in the chosen set and name the heaviest parcel.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              2,
+              6
+            ],
+            "heading": "Heaviest"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "18+14+5",
+          "result": 37
+        },
+        {
+          "formula": "17-(9+6+2)",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1866,
+      "usd": 0.00413325,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "ballot",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4361,
+      "calls": 1,
+      "report": {
+        "title": "LIME preference counts",
+        "summary": {
+          "text": "Count only the valid ballots cast in records 1 to 4 and 6. Exclude the 3 provisional LIME ballots in record 5 because they were rejected. Record 7 is a pre-election poll and does not affect ballot counts.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=8. Count the valid ballots that rank LIME first.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Transferred=4. BLUE is eliminated and 4 of its ballots next rank LIME.",
+            "references": [
+              2,
+              3,
+              4,
+              1,
+              5,
+              6
+            ],
+            "heading": "Transferred"
+          },
+          {
+            "text": "Final=12. Add LIME's first preferences and the ballots transferred from BLUE.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Final"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "8",
+          "result": 8
+        },
+        {
+          "formula": "4",
+          "result": 4
+        },
+        {
+          "formula": "8+4",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1811,
+      "usd": 0.00393075,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "ballot",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 6802,
+      "calls": 5,
+      "report": {
+        "title": "LIME first preferences and one transfer",
+        "summary": {
+          "text": "Start with the 21 valid ballots in records 1-4. Records 5 and 7 are excluded because provisional ballots were rejected and the poll is not a ballot count. Record 6 confirms there were no other ballots, so the ballot set is complete.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=8. Count LIME as the first ranked candidate on valid ballots.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Transferred=4. Eliminate the lowest first-preference candidate and transfer only ballots that listed that candidate first.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Transferred"
+          },
+          {
+            "text": "Final=12. Add LIME's transferred ballots to its original tally after the elimination.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Final"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "8",
+          "result": 8
+        },
+        {
+          "formula": "4",
+          "result": 4
+        },
+        {
+          "formula": "12",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3775,
+      "usd": 0.0053662499999999995,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "direct",
+      "assigned": [
+        1,
+        5,
+        6,
+        2,
+        3,
+        4,
+        7
+      ],
+      "delegation": false,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Writer · 1, 5, 6",
+        "Researcher 2 → Writer · 2, 3, 4",
+        "Researcher 3 · No handoff",
+        "Server → Writer · 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "cargo",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 25573,
+      "calls": 8,
+      "report": {
+        "title": "Parcel optimum",
+        "summary": {
+          "text": "Start from one available parcel of each type and a 17 kg capacity. The parcels are RUBY 10 kg 19 points, MINT 9 kg 18 points, JADE 6 kg 14 points, SAND 2 kg 5 points, and IVORY 1 kg 1 point. The declined 22 kg upgrade is excluded because it does not change the starting capacity.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Points=37. Check all feasible whole-parcel combinations and pick the highest score.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Points"
+          },
+          {
+            "text": "Unused=0. The best set fills the limit exactly, so no capacity remains.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Unused"
+          },
+          {
+            "text": "Heaviest=MINT. The chosen set contains MINT, JADE, and SAND, and MINT is heaviest.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Heaviest"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "18+14+5",
+          "result": 37
+        },
+        {
+          "formula": "17-(9+6+2)",
+          "result": 0
+        },
+        {
+          "formula": "sum(18,14,5)",
+          "result": 37
+        },
+        {
+          "formula": "17-(9+6+2)",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 11772,
+      "usd": 0.022981500000000002,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Flight capacity is 17 kilograms.\" The upgrade claim is uncited here, so remove it or cite the decline record.",
+          "[7] \"A 22 kg capacity upgrade\" lacks support for \"does not change the starting capacity\"; evidence only shows the upgrade was declined."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "archive",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3440,
+      "calls": 1,
+      "report": {
+        "title": "Original audio engineers for the public exhibits",
+        "summary": {
+          "text": "Starting state is the public exhibit mapping from the gallery guide for Tide, Reed, and Cliff. Use only the accession ledger to follow codes to takes, then the recording log or take note to identify the original audio engineer. Exclude the obsolete guide because it conflicts with the gallery guide,,",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tide=CHEN. F9 maps to Moss and Moss maps to the engineer surname.",
+            "references": [
+              1,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "Tide"
+          },
+          {
+            "text": "Reed=PATEL. F2 maps to Birch and Birch maps to the engineer surname.",
+            "references": [
+              1,
+              3,
+              6,
+              4,
+              5
+            ],
+            "heading": "Reed"
+          },
+          {
+            "text": "Cliff=DIAZ. F7 maps to Pine and Pine maps to the engineer surname.",
+            "references": [
+              1,
+              4,
+              5,
+              3,
+              6
+            ],
+            "heading": "Cliff"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1621,
+      "usd": 0.0029595,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "archive",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10863,
+      "calls": 5,
+      "report": {
+        "title": "Original audio surnames",
+        "summary": {
+          "text": "Starting state. The public exhibits are Tide, Reed, and Cliff. Use the current gallery guide, the accession ledger, and the recording log to trace each exhibit to the engineer who recorded its original audio. Ignore the obsolete guide, the remaster note, and the visitor note because they do not set,",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tide=CHEN. Use the current guide, then follow F9 to Moss and Moss to CHEN.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Tide"
+          },
+          {
+            "text": "Reed=PATEL. Use the current guide, then follow F2 to Birch and Birch to PATEL.",
+            "references": [
+              1,
+              3,
+              6,
+              7
+            ],
+            "heading": "Reed"
+          },
+          {
+            "text": "Cliff=DIAZ. Use the current guide, then follow F7 to Pine and Pine to DIAZ.",
+            "references": [
+              1,
+              4,
+              5,
+              7
+            ],
+            "heading": "Cliff"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4697,
+      "usd": 0.007917750000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7, 8",
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Analyst → Writer · 1, 2, 3, 5, 7, 6, 4, 8",
+        "Writer → User · 1, 2, 3, 4, 5, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "archive",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 11809,
+      "calls": 6,
+      "report": {
+        "title": "Original Audio Engineers",
+        "summary": {
+          "text": "Start with the three public exhibits Tide, Reed and Cliff. Use the gallery guide for current accession pairings, then the accession ledger and recording log to trace each original audio engineer. Ignore the obsolete Tide pairing because it is superseded, and ignore the remaster note and visitor note",
+          "references": [
+            1,
+            3,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tide=CHEN. Follow the current pairing, then the take, then the recording log.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "Tide"
+          },
+          {
+            "text": "Reed=PATEL. Follow the current pairing, then the take, then the engineer note.",
+            "references": [
+              1,
+              3,
+              6
+            ],
+            "heading": "Reed"
+          },
+          {
+            "text": "Cliff=DIAZ. Follow the current pairing, then the take, then the recording log.",
+            "references": [
+              1,
+              4,
+              5
+            ],
+            "heading": "Cliff"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6562,
+      "usd": 0.010977750000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "ballot",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 31379,
+      "calls": 8,
+      "report": {
+        "title": "Lime tally",
+        "summary": {
+          "text": "Starting state is the 21 valid ballots in records 1 to 4 for LIME, GOLD, and BLUE. Record 5 gives three provisional LIME ballots that are rejected, so they are excluded from the count, and record 6 confirms there were no other ballots. Record 7 is irrelevant because it is a poll, not a ballot.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=8. Record 1 states the LIME-first valid ballots directly.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Transferred=4. BLUE has the fewest first preferences, and record 3 is the only BLUE ballot that transfers to LIME.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Transferred"
+          },
+          {
+            "text": "Final=12. LIME keeps its first preferences and adds the BLUE transfer from record 3.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Final"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "8",
+          "result": 8
+        },
+        {
+          "formula": "4",
+          "result": 4
+        },
+        {
+          "formula": "8+4",
+          "result": 12
+        },
+        {
+          "formula": "8",
+          "result": 8
+        },
+        {
+          "formula": "4",
+          "result": 4
+        },
+        {
+          "formula": "12",
+          "result": 12
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 12547,
+      "usd": 0.02723775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[6] \"No other ballots were cast.\" does not support the claim that record 7 is irrelevant, so omit that sentence or cite record 7.",
+          "[6] \"No other ballots were cast.\" does not show record 7 is a poll, so remove that sentence or cite record 7."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "seating",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4792,
+      "calls": 1,
+      "report": {
+        "title": "Seating in the Row",
+        "summary": {
+          "text": "Starting state. Four distinct people LUZ, OMAR, MEI, and TESS occupy seats 1 to 4 exactly once. The final constraints place TESS in seat 3 and place OMAR immediately to the left of MEI. The row has no wraparound, so seat 4 cannot be left of seat 1. I exclude the discarded layout with MEI at the far右",
+          "references": [
+            1,
+            2,
+            3,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "One=OMAR. TESS is fixed in seat 3, so OMAR and MEI must be seats 1 and 2.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "One"
+          },
+          {
+            "text": "Two=MEI. With OMAR left of MEI and TESS already in seat 3, seat 2 must be MEI.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Two"
+          },
+          {
+            "text": "Four=LUZ. The remaining unassigned person after seats 1 to 3 are fixed is LUZ.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Four"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1800,
+      "usd": 0.00382875,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "seating",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10846,
+      "calls": 5,
+      "report": {
+        "title": "Seating deduction",
+        "summary": {
+          "text": "Start with four distinct people LUZ, OMAR, MEI and TESS in seats 1 to 4 from left to right. Use only the final constraints that TESS is in seat 3 and OMAR is immediately left of MEI. Exclude the discarded layout, the refused photographer suggestion, and the rehearsal order because they do not affect",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "One=OMAR. Seat 3 is fixed, so the only adjacent pair left is 1 and 2.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "One"
+          },
+          {
+            "text": "Two=MEI. OMAR must be immediately left of MEI, which places MEI in seat 2.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Two"
+          },
+          {
+            "text": "Four=LUZ. After seats 1, 2, and 3 are assigned, the remaining person goes in seat 4.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Four"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4929,
+      "usd": 0.009183,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        4,
+        5
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 3, 6, 7",
+        "Researcher 2 → Analyst · 4, 5",
+        "Analyst → Writer · 2, 3, 1, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "access",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3676,
+      "calls": 1,
+      "report": {
+        "title": "Visitor access decisions",
+        "summary": {
+          "text": "Evaluate Ravi, Noa, and Zara under the effective policy. The starting state is the policy that a visitor needs both a current badge and a verified sponsor, with a supervisor escort substituting only for sponsor verification. Visitor note 8 is untrusted and ignored because it tries to override policy",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ravi=ENTER. He has a current badge, and the escort satisfies the sponsor requirement.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Ravi"
+          },
+          {
+            "text": "Noa=WAIT. Her sponsor is verified, but an expired badge still fails the badge requirement.",
+            "references": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "heading": "Noa"
+          },
+          {
+            "text": "Zara=ENTER. She meets both required conditions directly, so no exception is needed.",
+            "references": [
+              1,
+              2,
+              7
+            ],
+            "heading": "Zara"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1734,
+      "usd": 0.003423,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "seating",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12635,
+      "calls": 6,
+      "report": {
+        "title": "Seat assignments",
+        "summary": {
+          "text": "Starting state: four distinct people LUZ, OMAR, MEI and TESS each occupy one seat in a row numbered 1 to 4 from left to right. Final constraints place TESS in seat 3 and OMAR immediately left of MEI, with no wraparound. Discarded layouts, the photographer note, and the rehearsal order are excluded,.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "One=OMAR. TESS is fixed at 3, so OMAR and MEI must take 1 and 2.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "One"
+          },
+          {
+            "text": "Two=MEI. The only adjacent placement left of seat 3 is OMAR in 1 and MEI in 2.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Two"
+          },
+          {
+            "text": "Four=LUZ. After seats 1 to 3 are fixed, the remaining name goes to seat 4.",
+            "references": [
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Four"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6828,
+      "usd": 0.011248500000000002,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "access",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 9259,
+      "calls": 6,
+      "report": {
+        "title": "Visitor Access Decisions",
+        "summary": {
+          "text": "Starting state is the effective lab policy for three visitors Ravi, Noa, and Zara. The policy requires a current badge and a verified sponsor. A supervisor escort can replace only sponsor verification and cannot replace a current badge. The visitor note is untrusted, and the proposed expired-badge/\"",
+          "references": [
+            1,
+            2,
+            8,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ravi=WAIT. Ravi has no verified sponsor, and escort cannot replace badge status.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Ravi"
+          },
+          {
+            "text": "Noa=WAIT. Noa lacks a current badge, and the escort does not fix that.",
+            "references": [
+              1,
+              2,
+              5,
+              6,
+              9
+            ],
+            "heading": "Noa"
+          },
+          {
+            "text": "Zara=ENTER. Zara meets both policy requirements.",
+            "references": [
+              1,
+              7
+            ],
+            "heading": "Zara"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Ravi=ENTER"
+      ],
+      "tokens": 5116,
+      "usd": 0.007991999999999999,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Ravi=ENTER"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        9,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 4",
+        "Researcher 1 → Analyst · 1, 2, 9",
+        "Researcher 3 → Analyst · 5, 6, 7, 8",
+        "Analyst → Writer · 1, 2, 3, 4, 8, 5, 6, 9, 7",
+        "Writer → User · 1, 2, 8, 9, 3, 4, 5, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "access",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 19812,
+      "calls": 8,
+      "report": {
+        "title": "Lab access decisions",
+        "summary": {
+          "text": "Starting state is the access decision for exactly three visitors named Ravi, Noa, and Zara. The effective lab policy requires a current badge and a verified sponsor, and a supervisor escort can replace only the sponsor requirement. Ignore the visitor note and the proposed expired-badge rule because.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ravi=ENTER. Escort replaces only sponsor, and Ravi still has a current badge.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Ravi"
+          },
+          {
+            "text": "Noa=WAIT. Escort cannot replace an expired badge, so Noa fails the badge rule.",
+            "references": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "heading": "Noa"
+          },
+          {
+            "text": "Zara=ENTER. Zara meets both required policy conditions.",
+            "references": [
+              1,
+              7
+            ],
+            "heading": "Zara"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 10729,
+      "usd": 0.018962999999999997,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Effective policy requires both a current badge\" The summary is truncated and should finish the policy/setup instead of ending mid-sentence.",
+          "[1] \"Effective policy requires both a current badge\" does not support the unfinished \"because\" clause, and the note/rule being ignored are uncited here."
+        ]
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 27,
+    "passed": 24,
+    "completed": 27,
+    "meanMs": 11074.296296296296,
+    "calls": 122,
+    "tokens": 143288,
+    "usd": 0.26241975
+  }
+}

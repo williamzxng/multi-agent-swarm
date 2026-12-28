@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-29",
+  "results": [
+    {
+      "id": "div-quilt",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4802,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Linen — 11 · Wool — 11 · Silk — 32",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Linen=11. 14 × 15 − 7 leaves 203 usable items. 6 whole lots use 192 of them.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Wool=11. 19 × 13 − 16 leaves 231 usable items. 10 whole lots use 220 of them.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Wool"
+          },
+          {
+            "text": "Silk=32. 16 × 23 − 21 leaves 347 usable items. 9 whole lots use 315 of them.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Silk"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 3979
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 4800
+        },
+        {
+          "name": "Writer",
+          "startMs": 5,
+          "endMs": 4530
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "recoveries": [
+        "Linen · Recomputed from the units and quantities in the cited records.",
+        "Silk · Recomputed from the units and quantities in the cited records.",
+        "Wool · Recomputed from the units and quantities in the cited records."
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2360,
+      "usd": 0.0047475,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-passes",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 3417,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Oslo — CASH · Lima — PASS",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Oslo=CASH. Compare the total cash fare for all planned trips with the day pass price plus the activation fee; choose the cheaper option.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Oslo"
+          },
+          {
+            "text": "Lima=PASS. Compare the pass price plus the activation fee against the cash fare for all planned trips; choose the cheaper option.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Lima"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3417
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1801
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1583,
+      "usd": 0.0031634999999999996,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    }
+  ]
+}

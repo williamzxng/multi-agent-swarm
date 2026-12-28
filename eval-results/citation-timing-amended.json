@@ -1,0 +1,306 @@
+{
+  "results": [
+    {
+      "id": "timing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4001,
+      "calls": 1,
+      "report": {
+        "title": "Valid race times summary",
+        "summary": {
+          "text": "Use only race times from the red and blue heats; replace Blue’s superseded 52 with 32, exclude the disqualified Green heat, and leave the warmup times out because they are not race results.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=29. Sort the valid race times and average the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=23. Take the largest valid race time minus the smallest valid race time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=3. Count the valid race times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "mean(26,32)",
+          "result": 29
+        },
+        {
+          "formula": "max(18,19,26,32,34,41)-min(18,19,26,32,34,41)",
+          "result": 23
+        },
+        {
+          "formula": "above(29,18,19,26,32,34,41)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1850,
+      "usd": 0.0042675,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 6176,
+      "calls": 3,
+      "report": {
+        "title": "Race Time Summary",
+        "summary": {
+          "text": "Using only the valid, unsuperseded race times, with Blue’s corrected 32 replacing 52 and excluding warmup and disqualified Green, the eligible set is 18,19,26,32,34,41.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=29. Sort the valid times and take the mean of the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=23. Use the same valid set and subtract the minimum from the maximum.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=3. Count valid times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "mean(26,32)",
+          "result": 29
+        },
+        {
+          "formula": "41-18",
+          "result": 23
+        },
+        {
+          "formula": "above(29,18,19,26,32,34,41)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3621,
+      "usd": 0.0068857499999999995,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Researcher 2 → Analyst · 7",
+        "Analyst → Writer · 1, 2, 3, 7, 4, 5, 6",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8975,
+      "calls": 3,
+      "report": {
+        "title": "Race Time Summary",
+        "summary": {
+          "text": "Eligible race times are the unsuperseded valid times from the non-disqualified records; the Blue correction replaces the earlier 52 with 32, and the Green heat is excluded in full.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=22.5. Sort the eligible times and take the mean of the two middle values.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=26. Take the maximum minus the minimum from the eligible times.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=4. Count eligible times strictly greater than the median.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "mean(19,26)",
+          "result": 22.5
+        },
+        {
+          "formula": "range(18,41,26,34,19,32,15,16)",
+          "result": 26
+        },
+        {
+          "formula": "above(22.5,18,41,26,34,19,32,15,16)",
+          "result": 4
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Median=29",
+        "Missing, conflicting or incorrect · Range=23",
+        "Missing, conflicting or incorrect · Above=3"
+      ],
+      "tokens": 4573,
+      "usd": 0.00957975,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Median=29",
+          "Range=23",
+          "Above=3"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "Median=29",
+            "Range=23",
+            "Above=3"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 3,
+    "passed": 2,
+    "completed": 3,
+    "meanMs": 6384,
+    "calls": 7,
+    "tokens": 10044,
+    "usd": 0.020733
+  }
+}

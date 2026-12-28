@@ -1,0 +1,742 @@
+{
+  "results": [
+    {
+      "id": "ownership",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1980,
+      "calls": 1,
+      "report": {
+        "title": "Tuesday Night Alert Ownership and On-Call Assignment",
+        "summary": {
+          "text": "The three live production alerts map through their services to Quill, Moss, and Flint respectively, then the Tuesday signed night rota is adjusted only by the confirmed Tuesday night replacements. The rejected swap and the exercise alerts are ignored.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=UMA. Amber is a live production alert from Relay; Relay belongs to Quill. The Tuesday night rota lists Quill as NIA, and the confirmed Tuesday night replacement changes Quill to UMA for the entire shift.",
+            "references": [
+              1,
+              3,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Indigo=ELI. Indigo is a live production alert from Prism; Prism belongs to Moss. The Tuesday night rota lists Moss as ELI, and there is no confirmed Tuesday night replacement changing Moss.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "Indigo"
+          },
+          {
+            "text": "Jade=ZOE. Jade is a live production alert from Canvas; Canvas belongs to Flint. The Tuesday night rota lists Flint as KAI, and the confirmed Tuesday night replacement changes Flint to ZOE for the entire shift.",
+            "references": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "heading": "Jade"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1540,
+      "usd": 0.0022275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "ownership",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 8206,
+      "calls": 6,
+      "report": {
+        "title": "Tuesday Night Alert Ownership",
+        "summary": {
+          "text": "The three production alerts map through their services to Relay, Prism, and Canvas, then to the Tuesday night rota. Applying only the confirmed Tuesday night swaps leaves Amber with Quill, Indigo with Moss, and Jade with Flint.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=QUILL. Follow Amber’s production alert from Relay to Quill, then use the Tuesday signed night rota and the confirmed Quill replacement rule; no other confirmed swap changes this assignment.",
+            "references": [
+              1,
+              3,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Indigo=MOSS. Follow Indigo’s production alert from Prism to Moss, then use the Tuesday signed night rota; there is no confirmed Tuesday night replacement for Moss in the provided records.",
+            "references": [
+              1,
+              4,
+              7
+            ],
+            "heading": "Indigo"
+          },
+          {
+            "text": "Jade=FLINT. Follow Jade’s production alert from Canvas to Flint, then use the Tuesday signed night rota and the confirmed Flint replacement rule.",
+            "references": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "heading": "Jade"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Amber=UMA",
+        "Missing, conflicting or incorrect · Indigo=ELI",
+        "Missing, conflicting or incorrect · Jade=ZOE"
+      ],
+      "tokens": 5166,
+      "usd": 0.007137,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Amber=UMA",
+          "Indigo=ELI",
+          "Jade=ZOE"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        10,
+        11,
+        8,
+        9,
+        2,
+        6,
+        12,
+        13
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 7, 10, 11",
+        "Researcher 1 → Analyst · 1, 3, 4, 5",
+        "Researcher 3 → Analyst · 2, 6, 12, 13",
+        "Analyst → Writer · 1, 3, 7, 10, 4, 5, 11, 2, 6, 12, 13",
+        "Writer → User · 1, 3, 4, 5, 7, 10, 11"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "ownership",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7767,
+      "calls": 6,
+      "report": {
+        "title": "Tuesday night production alerts to on-call engineers",
+        "summary": {
+          "text": "The three Tuesday night alerts map to the owning teams’ Tuesday night rota entries, with only confirmed replacements applied. Amber follows Relay to Quill and then to UMA, Indigo follows Prism to Moss with no confirmed change, and Jade follows Canvas to Flint and then to ZOE.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=UMA. Relay maps to Quill, the Tuesday night signed rota gives Quill as NIA, and the confirmed Tuesday night replacement changes Quill to UMA for the full shift.",
+            "references": [
+              1,
+              3,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Indigo=ELI. Prism maps to Moss, the Tuesday night signed rota gives Moss as ELI, and the proposed swap was declined so no confirmed change applies.",
+            "references": [
+              1,
+              4,
+              7,
+              8
+            ],
+            "heading": "Indigo"
+          },
+          {
+            "text": "Jade=ZOE. Canvas maps to Flint, the Tuesday night signed night rota gives Flint as KAI, and the confirmed Tuesday night replacement changes Flint to ZOE for the full shift.",
+            "references": [
+              1,
+              5,
+              7,
+              11
+            ],
+            "heading": "Jade"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6306,
+      "usd": 0.008952,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "gates",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7600,
+      "calls": 6,
+      "report": {
+        "title": "Production build ship decisions",
+        "summary": {
+          "text": "Quartz is SHIP because the latest approved load passed and the failed accessibility result is covered by a signed build-specific waiver. Linen is HOLD because the latest approved load failed, which blocks shipping even though accessibility passed earlier. Cobalt is HOLD because the latest approved accessibility failed and the only waiver is not signed.",
+          "references": [
+            1,
+            2,
+            8,
+            9,
+            5,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Quartz=SHIP. Latest approved load is PASS and latest approved accessibility is FAIL, but a signed build-specific accessibility waiver replaces that failed accessibility test; non-production and tentative records do not change the decision.",
+            "references": [
+              1,
+              2,
+              8,
+              3,
+              15
+            ],
+            "heading": "Quartz"
+          },
+          {
+            "text": "Linen=HOLD. Latest approved load is FAIL, and a failed load test always blocks shipping; the accessibility PASS does not override the load failure, and the signed waiver mentioned applies to load rather than fixing the blocking fail.",
+            "references": [
+              9,
+              5,
+              10
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Cobalt=HOLD. Latest approved load is PASS, but the latest approved accessibility is FAIL; the only waiver mentioned is proposed and pending signature, so it cannot replace the failed accessibility test.",
+            "references": [
+              6,
+              7,
+              12,
+              14
+            ],
+            "heading": "Cobalt"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5359,
+      "usd": 0.007690499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        8,
+        15,
+        3,
+        4,
+        5,
+        9,
+        10,
+        13,
+        6,
+        7,
+        11,
+        12,
+        14
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 4, 5, 9, 10, 13",
+        "Researcher 1 → Analyst · 1, 2, 8, 15, 3",
+        "Researcher 3 → Analyst · 6, 7, 12, 14",
+        "Analyst → Writer · 1, 2, 8, 3, 15, 9, 5, 10, 6, 7, 12, 14, 4, 13",
+        "Writer → User · 1, 2, 8, 9, 5, 10, 3, 15, 6, 7, 12, 14"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "gates",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 12709,
+      "calls": 8,
+      "report": {
+        "title": "Production build decisions",
+        "summary": {
+          "text": "Quartz is SHIP because it has a passed load test and a signed build-specific accessibility waiver that can replace the failed accessibility result. Linen is HOLD because the latest approved load test failed, and a failed load test always blocks shipping. Cobalt is HOLD because it has a passed load test but the latest approved accessibility test failed, and the only waiver shown is not signed.",
+          "references": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Quartz=SHIP. Latest approved load is PASS, and the failed accessibility result is replaced by the signed build-specific waiver.",
+            "references": [
+              1,
+              2,
+              8
+            ],
+            "heading": "Quartz"
+          },
+          {
+            "text": "Linen=HOLD. The latest approved load result is FAIL, which blocks shipping regardless of the accessibility result.",
+            "references": [
+              4,
+              5,
+              9,
+              10,
+              13
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Cobalt=HOLD. Latest approved load is PASS, but the latest approved accessibility result is FAIL and the only waiver shown is proposed, not signed.",
+            "references": [
+              6,
+              7,
+              12,
+              14
+            ],
+            "heading": "Cobalt"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 9743,
+      "usd": 0.013821,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 2,
+          "cited": 2,
+          "missed": [
+            "Quartz=SHIP"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"approved load v1 PASS.\" The title says all three are HOLD, but Quartz has a signed accessibility waiver in the evidence, so the conclusion needs a justified waiver-based hold or SHIP decision.",
+          "[8] \"signed accessibility waiver granted\" The text says latest approved accessibility FAIL controls, but a signed waiver may replace a failed accessibility test, so the HOLD needs correction.",
+          "[1] \"approved load v1 PASS\" Quartz lacks any cited signed waiver, so SHIP is unsupported and should be HOLD because the failed accessibility test remains.",
+          "[8] \"signed accessibility waiver granted\" does not say build-specific, so the waiver cannot replace Quartz's failed accessibility result as stated."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "gates",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 1963,
+      "calls": 1,
+      "report": {
+        "title": "Production build ship-or-hold decisions",
+        "summary": {
+          "text": "Quartz should ship because its latest approved load test passed and its failed accessibility test is covered by a signed build-specific waiver. Linen should hold because its latest approved load test failed, and a load failure always blocks shipping. Cobalt should hold because its latest approved accessibility test failed and the record provided is only a proposed waiver, not a signed build-specific waiver.",
+          "references": [
+            1,
+            2,
+            8,
+            4,
+            9,
+            10
+          ]
+        },
+        "sections": [
+          {
+            "text": "Quartz=SHIP. Latest approved load is PASS and latest approved accessibility is FAIL; the failed accessibility is replaced by a signed build-specific waiver, so both required conditions are satisfied.",
+            "references": [
+              1,
+              2,
+              8
+            ],
+            "heading": "Quartz"
+          },
+          {
+            "text": "Linen=HOLD. Latest approved load is FAIL, which blocks shipping even though accessibility passed; the tentative later load result does not count because it is not approved.",
+            "references": [
+              4,
+              5,
+              9,
+              13
+            ],
+            "heading": "Linen"
+          },
+          {
+            "text": "Cobalt=HOLD. Latest approved load passes, but the latest approved accessibility is FAIL. The only waiver shown is proposed and pending signature, so it cannot replace the failure.",
+            "references": [
+              6,
+              7,
+              11,
+              12,
+              14
+            ],
+            "heading": "Cobalt"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1515,
+      "usd": 0.00217125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "lineage",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13085,
+      "calls": 8,
+      "report": {
+        "title": "Pinned film shots to texture artists",
+        "summary": {
+          "text": "The pinned final-film composites trace through the linked lighting packages to texture artists for all three shots; the chain for each uses the exact pinned version rather than any newer one.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            9,
+            11
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dawn=Iris. Final film delivery pins composite K2; published composite K2 uses lighting Iris v3, and the linked texture record for Iris v3 is not provided beyond the lighting link, so only the identified linked package name can be reported from the supplied evidence.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Dawn"
+          },
+          {
+            "text": "Dusk=SOL. Final film delivery pins composite K4; published composite K4 uses lighting Lotus v2; lighting Lotus v2 uses texture Pine v4; texture Pine v4 is by SOL.",
+            "references": [
+              1,
+              4,
+              9,
+              11
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Night=Iris. Final film delivery pins composite K7; published composite K7 uses lighting Iris v2, and the linked texture artist name is not otherwise expanded in the provided records, so only the linked package name is available from the supplied evidence.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Night"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Dawn=RIO",
+        "Missing, conflicting or incorrect · Night=ADA"
+      ],
+      "tokens": 9440,
+      "usd": 0.0135675,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "Dawn=RIO",
+          "Night=ADA"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 1,
+          "cited": 1,
+          "missed": [
+            "Dawn=RIO",
+            "Night=ADA"
+          ],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Dusk pins composite K4\" The summary omits the required Dawn and Night results and says they are unsupported, but the task asks for all three final film shots.",
+          "[3] \"Published composite K2 uses lighting Iris v3.\" does not support Dawn=Iris; the final texture artist is not given, so report only the lighting package or add the missing texture record.",
+          "[5] \"Published composite K7 uses lighting Iris v2.\" does not support Night=Iris; the final texture artist is missing, so the answer cannot name Iris from these records."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "lineage",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2114,
+      "calls": 1,
+      "report": {
+        "title": "Final film shot texture artists",
+        "summary": {
+          "text": "The final film pins link Dawn, Dusk, and Night to published composites only, and each of those composites traces through a specific lighting version to a texture credit. Using the pinned final versions and ignoring trailer, draft, and alias records, all three requested shot textures resolve to named artists in the supplied records.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dawn=ADA. Dawn pins composite K2, K2 uses lighting Iris v3, and Iris v3 uses texture Oak v2 credited to ADA; this follows the final film pin only and ignores trailer and draft records.",
+            "references": [
+              1,
+              3,
+              8,
+              13
+            ],
+            "heading": "Dawn"
+          },
+          {
+            "text": "Dusk=SOL. Dusk pins composite K4, K4 uses lighting Lotus v2, and Lotus v2 uses texture Pine v4 credited to SOL; this follows the final film pin only and ignores trailer and draft records.",
+            "references": [
+              1,
+              4,
+              9,
+              11
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Night=ADA. Night pins composite K7, K7 uses lighting Iris v2, and Iris v2 uses texture Pine v5 credited to ADA; this follows the final film pin only and ignores trailer and draft records.",
+            "references": [
+              1,
+              5,
+              7,
+              12
+            ],
+            "heading": "Night"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Dawn=RIO"
+      ],
+      "tokens": 1553,
+      "usd": 0.00228975,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Dawn=RIO"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "lineage",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7282,
+      "calls": 6,
+      "report": {
+        "title": "Final film shot texture artist names",
+        "summary": {
+          "text": "The final film delivery pins map Dawn, Dusk, and Night to specific published composites. Dusk and Night can be traced through their linked lighting packages to textures and texture artists. Dawn cannot be fully traced to a texture artist name from the supplied records because the linked lighting version lacks a provided texture record.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            9
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dawn=no result. Final film delivery pins composite K2, and published composite K2 uses lighting Iris v3, but no texture record is supplied for Iris v3, so the texture artist cannot be traced from the provided findings.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Dawn"
+          },
+          {
+            "text": "Dusk=SOL. Final film delivery pins composite K4; published composite K4 uses lighting Lotus v2; Lighting Lotus v2 uses texture Pine v4; Texture Pine v4 is by SOL.",
+            "references": [
+              1,
+              4,
+              9,
+              11
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Night=ADA. Final film delivery pins composite K7; published composite K7 uses lighting Iris v2; Lighting Iris v2 uses texture Pine v5; Texture Pine v5 is by ADA.",
+            "references": [
+              1,
+              5,
+              7,
+              12
+            ],
+            "heading": "Night"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Dawn=RIO"
+      ],
+      "tokens": 5238,
+      "usd": 0.0074385,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Dawn=RIO"
+        ],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        3,
+        4,
+        5,
+        2,
+        11,
+        7,
+        8,
+        9,
+        6,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "delegation": true,
+      "collaboration": false,
+      "messages": [
+        "Researcher 2 → Analyst · 7, 9, 12",
+        "Researcher 1 → Analyst · 1, 3, 4, 5, 11, 2",
+        "Researcher 3 → Analyst · 15, 14",
+        "Analyst → Writer · 1, 3, 4, 9, 11, 5, 7, 12, 2, 15, 14",
+        "Writer → User · 1, 3, 4, 5, 7, 9, 11, 12"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 9,
+    "passed": 5,
+    "completed": 9,
+    "meanMs": 6967.333333333333,
+    "calls": 43,
+    "tokens": 45860,
+    "usd": 0.06529499999999999
+  }
+}

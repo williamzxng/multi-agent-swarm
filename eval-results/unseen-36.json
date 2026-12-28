@@ -1,0 +1,7270 @@
+{
+  "results": [
+    {
+      "id": "u36-drama",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4395,
+      "calls": 1,
+      "report": {
+        "title": "Unique Role Assignment",
+        "summary": {
+          "text": "Once each of INA, KAI, SOL are used and Hero excludes INA, KAI; Guide excludes INA.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Hero=SOL. Hero can’t be INA or KAI, so SOL is the only remaining cast member.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4
+            ],
+            "heading": "Hero"
+          },
+          {
+            "text": "Sage=INA. With SOL fixed for Hero, INA cannot be Guide, so INA must be Sage.",
+            "references": [
+              1,
+              4,
+              5,
+              2,
+              3
+            ],
+            "heading": "Sage"
+          },
+          {
+            "text": "Guide=KAI. The remaining unused name is KAI, and all other assignments are allowed.",
+            "references": [
+              1,
+              4,
+              5,
+              2,
+              3
+            ],
+            "heading": "Guide"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 4394
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1720,
+      "usd": 0.00332625,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-canopy",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4638,
+      "calls": 1,
+      "report": {
+        "title": "Ground cover, panels, and carton cost",
+        "summary": {
+          "text": "Courtyard is 23 by 12 metres, 16 square metres are uncovered, each panel covers 6 square metres, and cartons contain 8 panels at 73 credits each. [1,2,3,4,5]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Area=260. Subtract the sculpture area from the courtyard area.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Area"
+          },
+          {
+            "text": "Panels=44. Divide covered area by panel coverage and round up to whole panels.",
+            "references": [
+              3,
+              1,
+              2
+            ],
+            "heading": "Panels"
+          },
+          {
+            "text": "Price=438. Convert panels to whole cartons and multiply by carton price.",
+            "references": [
+              4,
+              5,
+              3,
+              1,
+              2
+            ],
+            "heading": "Price"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 4637
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "23*12-16",
+          "result": 260
+        },
+        {
+          "formula": "ceil((260)/6)",
+          "result": 44
+        },
+        {
+          "formula": "ceil((44)/8)*73",
+          "result": 438
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1525,
+      "usd": 0.00299625,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-zine",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5006,
+      "calls": 1,
+      "report": {
+        "title": "Visitor, Sticker, and Proceeds Totals",
+        "summary": {
+          "text": "Visits exclude 14 repeats from 243; stickers start at 9x24 minus 139; proceeds are 85 tickets at 3 credits.",
+          "references": [
+            1,
+            5,
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Visitors=229. Subtract repeat entries from logged visits.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Visitors"
+          },
+          {
+            "text": "Stickers=77. Multiply sheets by stickers per sheet, then subtract handed out stickers.",
+            "references": [
+              3,
+              4
+            ],
+            "heading": "Stickers"
+          },
+          {
+            "text": "Proceeds=255. Multiply ticket price by tickets sold.",
+            "references": [
+              6,
+              7
+            ],
+            "heading": "Proceeds"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 5005
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "243-14",
+          "result": 229
+        },
+        {
+          "formula": "9*24-139",
+          "result": 77
+        },
+        {
+          "formula": "3*85",
+          "result": 255
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1584,
+      "usd": 0.00329925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-loft",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2280,
+      "calls": 1,
+      "report": {
+        "title": "Paint, blind, and shelf totals",
+        "summary": {
+          "text": "Wall 8x3 m less 2 m² door; blind 1750 minus 85 mm; shelves 4×85 cm plus 65 cm.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Area=22. Compute wall area, then subtract the door area.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Area"
+          },
+          {
+            "text": "Drop=1665. Subtract the trim amount from the original blind length.",
+            "references": [
+              4,
+              6
+            ],
+            "heading": "Drop"
+          },
+          {
+            "text": "Length=405. Add the four shelf lengths and the extra shelf.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Length"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2279
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "(8*3)-2",
+          "result": 22
+        },
+        {
+          "formula": "1750-85",
+          "result": 1665
+        },
+        {
+          "formula": "(4*85)+65",
+          "result": 405
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1546,
+      "usd": 0.0030795,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-zine",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7564,
+      "calls": 3,
+      "report": {
+        "title": "Visitor, Sticker, and Raffle Totals",
+        "summary": {
+          "text": "Visitors — 229 · Stickers — 77 · Proceeds — 237",
+          "references": [
+            1,
+            5,
+            3,
+            4,
+            2,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Visitors=229. Start with the logged visits, then exclude repeat entries to get the final visitor count.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Visitors"
+          },
+          {
+            "text": "Stickers=77. Start with all sticker sheets, convert sheets to individual stickers, then subtract the stickers handed out.",
+            "references": [
+              3,
+              4
+            ],
+            "heading": "Stickers"
+          },
+          {
+            "text": "Proceeds=237. Multiply ticket price by tickets sold, then subtract the prize cost to get net raffle proceeds.",
+            "references": [
+              2,
+              6,
+              7
+            ],
+            "heading": "Proceeds"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 5,
+          "endMs": 3966
+        },
+        {
+          "name": "Writer",
+          "startMs": 6,
+          "endMs": 4011
+        },
+        {
+          "name": "Critic",
+          "startMs": 4014,
+          "endMs": 7559
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "243-14",
+          "result": 229
+        },
+        {
+          "formula": "9*24-139",
+          "result": 77
+        },
+        {
+          "formula": "85*3-18",
+          "result": 237
+        },
+        {
+          "formula": "243-14",
+          "result": 229
+        },
+        {
+          "formula": "9*24-139",
+          "result": 77
+        },
+        {
+          "formula": "85*3-18",
+          "result": 237
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Proceeds=255"
+      ],
+      "tokens": 4632,
+      "usd": 0.008529,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Proceeds=255"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 2,
+          "cited": 2,
+          "missed": [
+            "Proceeds=255"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-loft",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5441,
+      "calls": 3,
+      "report": {
+        "title": "Net wall area, blind drop, and shelf length",
+        "summary": {
+          "text": "Area — 22 · Drop — 1665 · Length — 405",
+          "references": [
+            1,
+            3,
+            4,
+            6,
+            2,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Area=22. Wall area minus the door area that needs no paint.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Area"
+          },
+          {
+            "text": "Drop=1665. Trim the blind by the stated amount from its original length.",
+            "references": [
+              4,
+              6
+            ],
+            "heading": "Drop"
+          },
+          {
+            "text": "Length=405. Add the lengths of the four shelves and the additional short shelf.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Length"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2268
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2465
+        },
+        {
+          "name": "Critic",
+          "startMs": 2467,
+          "endMs": 5440
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "8*3-2",
+          "result": 22
+        },
+        {
+          "formula": "1750-85",
+          "result": 1665
+        },
+        {
+          "formula": "4*85+65",
+          "result": 405
+        },
+        {
+          "formula": "8*3-2",
+          "result": 22
+        },
+        {
+          "formula": "1750-85",
+          "result": 1665
+        },
+        {
+          "formula": "4*85+65",
+          "result": 405
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4365,
+      "usd": 0.00726375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-drama",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6927,
+      "calls": 3,
+      "report": {
+        "title": "Unique cast assignment by elimination",
+        "summary": {
+          "text": "Hero — SOL · Sage — INA · Guide — KAI",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Hero=SOL. INA is excluded from Hero and Guide, and KAI is excluded from Hero; with each name used exactly once, SOL is forced into Hero.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Hero"
+          },
+          {
+            "text": "Sage=INA. INA cannot be Hero or Guide, so by elimination INA must be Sage.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3
+            ],
+            "heading": "Sage"
+          },
+          {
+            "text": "Guide=KAI. With INA forced to Sage, the remaining names are KAI and SOL; KAI cannot be Hero, so KAI must be Guide and SOL must be Hero.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Guide"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 3710
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 4141
+        },
+        {
+          "name": "Critic",
+          "startMs": 4143,
+          "endMs": 6926
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4876,
+      "usd": 0.00979575,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-film",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6296,
+      "calls": 1,
+      "report": {
+        "title": "Exposed Frames, Usable Frames, and Time",
+        "summary": {
+          "text": "4 reels have 312 exposed frames each; damaged removals are unusable; playback is 24 fps.",
+          "references": [
+            1,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Exposed=1248. Multiply reels by exposed frames per reel.",
+            "references": [
+              1
+            ],
+            "heading": "Exposed"
+          },
+          {
+            "text": "Usable=1176. Subtract all damaged removable frames from total exposed frames.",
+            "references": [
+              1,
+              2,
+              5,
+              7
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Seconds=49. Divide usable frames by the playback rate.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              7
+            ],
+            "heading": "Seconds"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 6295
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "4*312",
+          "result": 1248
+        },
+        {
+          "formula": "(1248)-(24+3*16)",
+          "result": 1176
+        },
+        {
+          "formula": "(1176)/24",
+          "result": 49
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2132,
+      "usd": 0.005709,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-noise",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3919,
+      "calls": 1,
+      "report": {
+        "title": "Lowest-Cost Eligible Fan",
+        "summary": {
+          "text": "Only fans at 40 decibels or below qualify; BAY and DUNE qualify, COVE does not, and the catalogue has only these three fans.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Model=lowest-cost eligible fan. Pick the eligible fan with the lowest listed price.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Model"
+          },
+          {
+            "text": "Cost=105. Take the listed price of the selected fan.",
+            "references": [
+              2,
+              4,
+              3,
+              7,
+              1
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Saving=15. Subtract the selected fan's cost from the next cheapest eligible fan's cost.",
+            "references": [
+              2,
+              4,
+              3,
+              7,
+              1
+            ],
+            "heading": "Saving"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 3919
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "105",
+          "result": 105
+        },
+        {
+          "formula": "120-105",
+          "result": 15
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Model=DUNE"
+      ],
+      "tokens": 1815,
+      "usd": 0.00381375,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Model=DUNE"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-film",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7786,
+      "calls": 3,
+      "report": {
+        "title": "Exposed frames, usable frames, and seconds shown",
+        "summary": {
+          "text": "Exposed — 1248 · Usable — 1176 · Seconds — 49",
+          "references": [
+            1,
+            2,
+            5,
+            7,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Exposed=1248. Multiply reels by exposed frames per reel.",
+            "references": [
+              1
+            ],
+            "heading": "Exposed"
+          },
+          {
+            "text": "Usable=1176. Subtract all damaged frames from Exposed; damaged removals are unusable.",
+            "references": [
+              1,
+              2,
+              5,
+              7
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Seconds=49. Convert usable frames to seconds at 24 frames per second.",
+            "references": [
+              4,
+              7,
+              1,
+              2,
+              5
+            ],
+            "heading": "Seconds"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 2,
+          "endMs": 4162
+        },
+        {
+          "name": "Writer",
+          "startMs": 21,
+          "endMs": 3165
+        },
+        {
+          "name": "Critic",
+          "startMs": 4163,
+          "endMs": 7784
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "4*312",
+          "result": 1248
+        },
+        {
+          "formula": "(1248)-(24+(3*16))",
+          "result": 1176
+        },
+        {
+          "formula": "(1176)/24",
+          "result": 49
+        },
+        {
+          "formula": "4*312",
+          "result": 1248
+        },
+        {
+          "formula": "(1248)-(24+(16+16+16))",
+          "result": 1176
+        },
+        {
+          "formula": "(1176)/24",
+          "result": 49
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5136,
+      "usd": 0.0105495,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-noise",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6948,
+      "calls": 3,
+      "report": {
+        "title": "Lowest-Cost Eligible Fan",
+        "summary": {
+          "text": "Model — DUNE · Cost — 105 · Saving — 15",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Model=DUNE. Apply the 40-decibel-or-below eligibility rule to the three catalogue fans, then choose the eligible model with the lowest listed cost.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Model"
+          },
+          {
+            "text": "Cost=105. Read the listed price for the selected eligible model.",
+            "references": [
+              4,
+              1,
+              2,
+              3,
+              7
+            ],
+            "heading": "Cost"
+          },
+          {
+            "text": "Saving=15. Subtract the selected model’s cost from the next cheapest eligible model’s cost.",
+            "references": [
+              2,
+              4,
+              1,
+              3,
+              7
+            ],
+            "heading": "Saving"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 2,
+          "endMs": 4613
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 4035
+        },
+        {
+          "name": "Critic",
+          "startMs": 4614,
+          "endMs": 6947
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Analyst · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "105",
+          "result": 105
+        },
+        {
+          "formula": "120-105",
+          "result": 15
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5085,
+      "usd": 0.01093125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-orch",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4470,
+      "calls": 1,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 4469
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "error",
+      "issues": [
+        "Writer · A calculation selected incompatible sources."
+      ],
+      "tokens": 1792,
+      "usd": 0.00403275,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Players=55",
+          "Stands=46",
+          "Playing=98"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-booth",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3600,
+      "calls": 1,
+      "report": {
+        "title": "Print sales and proceeds reconciliation",
+        "summary": {
+          "text": "64 prints sold before refunds, 4 complete refunds, 35-credit price, 15% commission, 90-credit fee, and no other deductions establish the final amounts. [1][2][3][4][5][7]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sold=60. Subtract refunded sales from the pre-refund sold count.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Sold"
+          },
+          {
+            "text": "Gross=2100. Multiply net sold prints by the per-print price.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Gross"
+          },
+          {
+            "text": "Proceeds=1695. Subtract commission and the fixed fee from gross receipts.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Proceeds"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3599
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "64-4",
+          "result": 60
+        },
+        {
+          "formula": "(60)*35",
+          "result": 2100
+        },
+        {
+          "formula": "(2100)-((2100)*0.15)-90",
+          "result": 1695
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1622,
+      "usd": 0.00344775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-booth",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 6013,
+      "calls": 3,
+      "report": {
+        "title": "Print sales, receipts, and proceeds reconciliation",
+        "summary": {
+          "text": "Sold — 60 · Gross — 2100 · Proceeds — 1695",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sold=60. Start with the register count and subtract fully refunded sales to get the final number of prints sold.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Sold"
+          },
+          {
+            "text": "Gross=2100. Use the final sold count and multiply by the per-print price to get gross receipts after refunds.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Gross"
+          },
+          {
+            "text": "Proceeds=1695. Compute gross receipts, subtract the 15 percent gallery commission, then subtract the 90 credit booth fee; the draft 20 percent commission is excluded because the final commission is explicitly 15 percent and there were no other deductions.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Proceeds"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2543
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2980
+        },
+        {
+          "name": "Critic",
+          "startMs": 2983,
+          "endMs": 6011
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Proceeds"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "64-4",
+          "result": 60
+        },
+        {
+          "formula": "(60)*35",
+          "result": 2100
+        },
+        {
+          "formula": "(2100)-((2100)*15/100)-90",
+          "result": 1695
+        },
+        {
+          "formula": "64-4",
+          "result": 60
+        },
+        {
+          "formula": "(60)*35",
+          "result": 2100
+        },
+        {
+          "formula": "(2100)-((2100)*15/100)-90",
+          "result": 1695
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4897,
+      "usd": 0.00931275,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-studio",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3636,
+      "calls": 1,
+      "report": {
+        "title": "Project Permission Codes",
+        "summary": {
+          "text": "Policy: OPEN for public, otherwise TEAM; legal hold overrides with LOCK. [1][2]",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tulip=OPEN. Public and no hold, so OPEN applies.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Tulip"
+          },
+          {
+            "text": "Rose=TEAM. Private and no hold, so TEAM applies.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Rose"
+          },
+          {
+            "text": "Iris=LOCK. Public but on legal hold, so LOCK applies.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "Iris"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 3636
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1633,
+      "usd": 0.0035085,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-canopy",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 21993,
+      "calls": 5,
+      "report": {
+        "title": "Courtyard coverage, panel count, and carton cost",
+        "summary": {
+          "text": "Area — 260 · Panels — 44 · Price — 438",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Area=260. Find the courtyard footprint and subtract the uncovered sculpture area.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Area"
+          },
+          {
+            "text": "Panels=44. Divide the net area by the coverage per panel and round up to a whole panel.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Panels"
+          },
+          {
+            "text": "Price=438. Convert the panel requirement into whole cartons of 8 panels, round up, then multiply by the carton price.",
+            "references": [
+              4,
+              5,
+              1,
+              2,
+              3
+            ],
+            "heading": "Price"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 6,
+          "endMs": 5113
+        },
+        {
+          "name": "Writer",
+          "startMs": 6,
+          "endMs": 8765
+        },
+        {
+          "name": "Critic",
+          "startMs": 8765,
+          "endMs": 15393
+        },
+        {
+          "name": "Writer",
+          "startMs": 15394,
+          "endMs": 19250
+        },
+        {
+          "name": "Critic",
+          "startMs": 19251,
+          "endMs": 21992
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Price"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "23*12-16",
+          "result": 260
+        },
+        {
+          "formula": "ceil((260)/6)",
+          "result": 44
+        },
+        {
+          "formula": "ceil((44)/8)*73",
+          "result": 438
+        },
+        {
+          "formula": "23*12-16",
+          "result": 260
+        },
+        {
+          "formula": "ceil((260)/6)",
+          "result": 44
+        },
+        {
+          "formula": "ceil((44)/8)*73",
+          "result": 438
+        },
+        {
+          "formula": "23*12-16",
+          "result": 260
+        },
+        {
+          "formula": "ceil((260)/6)",
+          "result": 44
+        },
+        {
+          "formula": "ceil((44)/8)*73",
+          "result": 438
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 9405,
+      "usd": 0.0212925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"The courtyard measures 23 by 12 metres.\" Replace the summary’s em-dash labels with the requested Name=value format for the final output text: Area=260, Panels=44, Price=438."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-orch",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7537,
+      "calls": 3,
+      "report": {
+        "title": "Roster, Stands, and Playing Time",
+        "summary": {
+          "text": "Players — 55 · Stands — 46 · Playing — 98",
+          "references": [
+            1,
+            5,
+            2,
+            6,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Players=55. Start with the roster count and subtract the absent players.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Players"
+          },
+          {
+            "text": "Stands=46. Multiply carts by stands per cart, then subtract the broken stands.",
+            "references": [
+              2,
+              6
+            ],
+            "heading": "Stands"
+          },
+          {
+            "text": "Playing=98. Find the rehearsal length from the start and end times, then subtract the silent break.",
+            "references": [
+              3,
+              4
+            ],
+            "heading": "Playing"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2271
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 4055
+        },
+        {
+          "name": "Critic",
+          "startMs": 4055,
+          "endMs": 7535
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Analyst · A calculation contained an invalid expression."
+      ],
+      "calculations": [
+        {
+          "formula": "62-7",
+          "result": 55
+        },
+        {
+          "formula": "8*6-2",
+          "result": 46
+        },
+        {
+          "formula": "((15*60+10)-(13*60+15)-17)",
+          "result": 98
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4479,
+      "usd": 0.0087705,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-reef",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2863,
+      "calls": 1,
+      "report": {
+        "title": "Dive Depths, Temperatures, and Photos",
+        "summary": {
+          "text": "Depths, temperatures, and photo counts are reported separately in the records.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Range=23. Subtract minimum depth from maximum depth.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Mean=20. Average the four water temperatures.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Mean"
+          },
+          {
+            "text": "Photos=130. Add usable photos from both cameras.",
+            "references": [
+              2,
+              4
+            ],
+            "heading": "Photos"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2863
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "27-4",
+          "result": 23
+        },
+        {
+          "formula": "(18+22+21+19)/4",
+          "result": 20
+        },
+        {
+          "formula": "83+(59-12)",
+          "result": 130
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1545,
+      "usd": 0.003105,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-fold",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4168,
+      "calls": 1,
+      "report": {
+        "title": "Leaflets, bundles, and banding minutes",
+        "summary": {
+          "text": "39 sheets, 16 leaflets each, 24 rejected, 25 per bundle, 2 minutes each, 11 setup minutes. [1,2,3,4,5,6]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Good=600. Multiply sheets by leaflets, then subtract rejected leaflets.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Good"
+          },
+          {
+            "text": "Bundles=24. Divide good leaflets by bundle size and keep only complete bundles.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Bundles"
+          },
+          {
+            "text": "Minutes=59. Multiply complete bundles by banding time, then add setup once.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Minutes"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 4167
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "39*16-24",
+          "result": 600
+        },
+        {
+          "formula": "floor((600)/25)",
+          "result": 24
+        },
+        {
+          "formula": "11+((24)*2)",
+          "result": 59
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1760,
+      "usd": 0.0041025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-studio",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 6107,
+      "calls": 3,
+      "report": {
+        "title": "Project permission classification",
+        "summary": {
+          "text": "Tulip — OPEN · Rose — TEAM · Iris — LOCK",
+          "references": [
+            1,
+            3,
+            4,
+            2,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Tulip=OPEN. Apply the final policy to the stated facts; Tulip is public and has no hold, so the public rule gives OPEN.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Tulip"
+          },
+          {
+            "text": "Rose=TEAM. Apply the final policy to the stated facts; Rose is private and has no hold, so the non-public default gives TEAM.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Rose"
+          },
+          {
+            "text": "Iris=LOCK. Apply the final policy to the stated facts; Iris has a legal hold, and the hold rule overrides everything else, so the code is LOCK.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Iris"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2384
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2680
+        },
+        {
+          "name": "Critic",
+          "startMs": 2681,
+          "endMs": 6106
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Rose",
+          "Iris"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4559,
+      "usd": 0.00833925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-reef",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5518,
+      "calls": 3,
+      "report": {
+        "title": "Diving depth, water temperature mean, and usable photos",
+        "summary": {
+          "text": "Range — 23 · Mean — 20 · Photos — 130",
+          "references": [
+            1,
+            5,
+            3,
+            6,
+            2,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Range=23. Subtract the minimum depth from the maximum depth.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Mean=20. Average the four water temperatures from the morning and evening records.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Mean"
+          },
+          {
+            "text": "Photos=130. Add the usable photos from Camera X and the non-blurred photos from Camera Y.",
+            "references": [
+              2,
+              4
+            ],
+            "heading": "Photos"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 2,
+          "endMs": 3018
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1861
+        },
+        {
+          "name": "Critic",
+          "startMs": 3019,
+          "endMs": 5516
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "27-4",
+          "result": 23
+        },
+        {
+          "formula": "mean(18,22,21,19)",
+          "result": 20
+        },
+        {
+          "formula": "83+(59-12)",
+          "result": 130
+        },
+        {
+          "formula": "range(4,27)",
+          "result": 23
+        },
+        {
+          "formula": "mean(18,22,21,19)",
+          "result": 20
+        },
+        {
+          "formula": "83 + (59 - 12)",
+          "result": 130
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4442,
+      "usd": 0.007674,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-fold",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5644,
+      "calls": 3,
+      "report": {
+        "title": "Leaflets, bundles, and banding minutes",
+        "summary": {
+          "text": "Good — 600 · Bundles — 24 · Minutes — 59",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Good=600. Start with processed sheets, convert to leaflets per sheet, then subtract rejected leaflets to get the usable leaflets.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Good"
+          },
+          {
+            "text": "Bundles=24. Divide the good leaflets by the bundle size and keep only complete bundles.",
+            "references": [
+              4,
+              1,
+              2,
+              3
+            ],
+            "heading": "Bundles"
+          },
+          {
+            "text": "Minutes=59. Multiply the complete bundles by the banding time per bundle, then add the one-time setup minutes.",
+            "references": [
+              5,
+              6,
+              4,
+              1,
+              2,
+              3
+            ],
+            "heading": "Minutes"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 3374
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2928
+        },
+        {
+          "name": "Critic",
+          "startMs": 3376,
+          "endMs": 5643
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "39*16-24",
+          "result": 600
+        },
+        {
+          "formula": "floor((600)/25)",
+          "result": 24
+        },
+        {
+          "formula": "(24)*2+11",
+          "result": 59
+        },
+        {
+          "formula": "39*16-24",
+          "result": 600
+        },
+        {
+          "formula": "(600)/25",
+          "result": 24
+        },
+        {
+          "formula": "11+2*(24)",
+          "result": 59
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4589,
+      "usd": 0.00821175,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-fab",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3042,
+      "calls": 1,
+      "report": {
+        "title": "Filament, Passed, and Bill",
+        "summary": {
+          "text": "Records show spool weights before and after use, testing totals and failures, plus meter use, rate, and fee.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Filament=766. Subtract after-use spool weight from before-use weight.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Filament"
+          },
+          {
+            "text": "Passed=63. Subtract failed parts from total tested parts.",
+            "references": [
+              3,
+              7
+            ],
+            "heading": "Passed"
+          },
+          {
+            "text": "Bill=125. Multiply usage by rate and add the fixed fee.",
+            "references": [
+              2,
+              4,
+              6
+            ],
+            "heading": "Bill"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3041
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "1280-514",
+          "result": 766
+        },
+        {
+          "formula": "68-5",
+          "result": 63
+        },
+        {
+          "formula": "29*4+9",
+          "result": 125
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1512,
+      "usd": 0.0029865,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-harbour",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4899,
+      "calls": 1,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 4899
+        }
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "tokens": 1938,
+      "usd": 0.0042735,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "First=EEL",
+          "Second=RAY",
+          "Third=COD"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-fab",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 4453,
+      "calls": 3,
+      "report": {
+        "title": "Filament used, parts passed, and power bill",
+        "summary": {
+          "text": "Filament — 766 · Passed — 63 · Bill — 125",
+          "references": [
+            1,
+            5,
+            3,
+            7,
+            2,
+            4,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Filament=766. Subtract the after-use spool weight from the before-use spool weight.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Filament"
+          },
+          {
+            "text": "Passed=63. Subtract failed parts from total parts tested.",
+            "references": [
+              3,
+              7
+            ],
+            "heading": "Passed"
+          },
+          {
+            "text": "Bill=125. Multiply usage by the per-kWh rate and add the fixed connection fee.",
+            "references": [
+              2,
+              4,
+              6
+            ],
+            "heading": "Bill"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 1777
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2688
+        },
+        {
+          "name": "Critic",
+          "startMs": 2689,
+          "endMs": 4451
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "1280 - 514",
+          "result": 766
+        },
+        {
+          "formula": "68 - 5",
+          "result": 63
+        },
+        {
+          "formula": "29 * 4 + 9",
+          "result": 125
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3784,
+      "usd": 0.00629925,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-harbour",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6917,
+      "calls": 3,
+      "report": {
+        "title": "Boat ranking by corrected time with tie-break",
+        "summary": {
+          "text": "First — 151 · Second — 157 · Third — 157",
+          "references": [
+            1,
+            3,
+            7,
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=151. Use corrected time, excluding the warmup; EEL has the smallest total.",
+            "references": [
+              1,
+              3,
+              7,
+              2,
+              4,
+              5,
+              6
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Second=157. Apply the penalty to RAY, then use the tie-break rule against COD; RAY wins because its unpenalised time is shorter.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              3
+            ],
+            "heading": "Second"
+          },
+          {
+            "text": "Third=157. After penalties, COD ties RAY on total time, but loses the tie-break because its unpenalised time is not shorter.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              3
+            ],
+            "heading": "Third"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 4678
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 2336
+        },
+        {
+          "name": "Critic",
+          "startMs": 4679,
+          "endMs": 6916
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "calculations": [
+        {
+          "formula": "151",
+          "result": 151
+        },
+        {
+          "formula": "152+5",
+          "result": 157
+        },
+        {
+          "formula": "157",
+          "result": 157
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · First=EEL",
+        "Missing, conflicting or incorrect · Second=RAY",
+        "Missing, conflicting or incorrect · Third=COD"
+      ],
+      "tokens": 5476,
+      "usd": 0.01224075,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "First=EEL",
+          "Second=RAY",
+          "Third=COD"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 0,
+          "cited": 0,
+          "missed": [
+            "First=EEL",
+            "Second=RAY",
+            "Third=COD"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-sensor",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4188,
+      "calls": 1,
+      "report": {
+        "title": "Accepted, raw, and stored byte counts",
+        "summary": {
+          "text": "Three devices logged 55 readings each; 5 repeats from B are removed; 20 bytes per accepted reading; 25% compression plus 48-byte header.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Accepted=160. Total logged readings minus repeats removed from device B.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Accepted"
+          },
+          {
+            "text": "Raw=3200. Accepted readings multiplied by bytes per reading.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Raw"
+          },
+          {
+            "text": "Stored=2448. Apply 25% compression to raw bytes, then add the header.",
+            "references": [
+              3,
+              4,
+              5,
+              1,
+              2
+            ],
+            "heading": "Stored"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 4188
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "3*55-5",
+          "result": 160
+        },
+        {
+          "formula": "(160)*20",
+          "result": 3200
+        },
+        {
+          "formula": "round((3200)*0.75,0)+48",
+          "result": 2448
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1738,
+      "usd": 0.0039885,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-chalk",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3720,
+      "calls": 1,
+      "report": {
+        "title": "Final parcel destinations",
+        "summary": {
+          "text": "Alpha starts FOX then follows noon FOX→OWL and one o’clock OWL→RAM; Beta starts OWL and then redirects to RAM; Gamma starts YAK and no today redirects apply. [1,2,3,4,5,7]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=RAM. Apply the FOX redirect, then the OWL redirect in time order.",
+            "references": [
+              1,
+              4,
+              5,
+              2,
+              3,
+              7
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=RAM. Start at OWL, then apply the later OWL-to-RAM redirect.",
+            "references": [
+              2,
+              5,
+              1,
+              3,
+              4,
+              7
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=YAK. Starts at YAK and is not affected by either listed redirect.",
+            "references": [
+              3,
+              7,
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 3720
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1619,
+      "usd": 0.003468,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-sensor",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 6374,
+      "calls": 3,
+      "report": {
+        "title": "Accepted readings and byte sizes",
+        "summary": {
+          "text": "Accepted — 160 · Raw — 3200 · Stored — 2448",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Accepted=160. Start with 3 devices each logging 55 readings, then remove the 5 repeats recorded by device B.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Accepted"
+          },
+          {
+            "text": "Raw=3200. Multiply the accepted reading count by 20 bytes per reading to get the uncompressed total.",
+            "references": [
+              3,
+              1,
+              2
+            ],
+            "heading": "Raw"
+          },
+          {
+            "text": "Stored=2448. Reduce the uncompressed size by 25 percent, then add the 48 byte header.",
+            "references": [
+              4,
+              5,
+              3,
+              1,
+              2
+            ],
+            "heading": "Stored"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2399
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2177
+        },
+        {
+          "name": "Critic",
+          "startMs": 2399,
+          "endMs": 6373
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · A calculation contained an invalid expression."
+      ],
+      "calculations": [
+        {
+          "formula": "3*55-5",
+          "result": 160
+        },
+        {
+          "formula": "(160)*20",
+          "result": 3200
+        },
+        {
+          "formula": "(3200)*0.75+48",
+          "result": 2448
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4185,
+      "usd": 0.0079725,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-forest",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2801,
+      "calls": 1,
+      "report": {
+        "title": "North Pines, South Mass, East Tags",
+        "summary": {
+          "text": "North total and dead-count records, South sample records, and East tag logs determine the answers.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pines=131. Subtract North dead pines from the North total.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Pines"
+          },
+          {
+            "text": "Mass=267. Add the South sample masses together.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Tags=7. Combine East tag lists and count distinct tags.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Tags"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2800
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "144-13",
+          "result": 131
+        },
+        {
+          "formula": "6*37+45",
+          "result": 267
+        },
+        {
+          "formula": "members(1,2,5)",
+          "result": 7
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1651,
+      "usd": 0.0035145,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-chalk",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5846,
+      "calls": 3,
+      "report": {
+        "title": "Final parcel destinations after two redirects",
+        "summary": {
+          "text": "Alpha — RAM · Beta — RAM · Gamma — YAK",
+          "references": [
+            1,
+            4,
+            5,
+            7,
+            2,
+            3,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=RAM. Alpha starts at FOX. The noon redirect sends every FOX parcel to OWL, then the one-o'clock redirect sends every parcel bound for OWL to RAM. No other redirects apply today, so the final destination is RAM.",
+            "references": [
+              1,
+              4,
+              5,
+              7
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=RAM. Beta starts at OWL. The noon redirect only changes FOX parcels, so Beta remains OWL until the one-o-clock redirect, which sends every parcel bound for OWL to RAM. No other redirects apply today.",
+            "references": [
+              2,
+              4,
+              5,
+              7
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=YAK. Gamma starts at YAK. The only YAK redirect mentioned was yesterday, so it does not affect today. Since no other redirects apply today, Gamma remains YAK.",
+            "references": [
+              3,
+              6,
+              7
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2622
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2848
+        },
+        {
+          "name": "Critic",
+          "startMs": 2848,
+          "endMs": 5846
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [
+          "Alpha",
+          "Beta"
+        ],
+        "citations": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4602,
+      "usd": 0.0081765,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 1,
+          "cited": 1,
+          "missed": [
+            "Alpha=RAM",
+            "Beta=RAM"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-forest",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5724,
+      "calls": 3,
+      "report": {
+        "title": "North Pines, South Mass, and East Tags",
+        "summary": {
+          "text": "Pines — 131 · Mass — 267 · Tags — 7",
+          "references": [
+            1,
+            4,
+            3,
+            6,
+            2,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pines=131. Subtract the dead pines from the North total to get the live count.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Pines"
+          },
+          {
+            "text": "Mass=267. Multiply the six South samples by 37 g each, then add the extra 45 g sample.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Tags=7. Combine the East tag lists and count distinct tags after removing duplicates.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Tags"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2500
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 3643
+        },
+        {
+          "name": "Critic",
+          "startMs": 3643,
+          "endMs": 5723
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Analyst · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "144-13",
+          "result": 131
+        },
+        {
+          "formula": "6*37+45",
+          "result": 267
+        },
+        {
+          "formula": "count(11,12,13,14,15,16,17)",
+          "result": 7
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4195,
+      "usd": 0.00780375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-guild",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2707,
+      "calls": 1,
+      "report": {
+        "title": "Candidate eligibility",
+        "summary": {
+          "text": "Eligibility requires at least two badges and a sponsor; a signed waiver replaces only the sponsor requirement.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pip=YES. Meets both requirements directly.",
+            "references": [
+              1,
+              3,
+              2
+            ],
+            "heading": "Pip"
+          },
+          {
+            "text": "Tess=YES. Waiver substitutes for the missing sponsor.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Tess"
+          },
+          {
+            "text": "Mo=NO. Has too few badges to qualify.",
+            "references": [
+              1,
+              5,
+              2
+            ],
+            "heading": "Mo"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2706
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1473,
+      "usd": 0.002601,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-parcel",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 7484,
+      "calls": 1,
+      "report": {
+        "title": "Shipment mass, units, and charge",
+        "summary": {
+          "text": "Scale is 60g high, packaging is billed, 500g units cost 7 credits, 12-credit fee applies, and this is one parcel.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Mass=4250. Correct the scale reading by removing the 60g excess.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Units=9. Bill the corrected shipment mass in 500g started units.",
+            "references": [
+              3,
+              4,
+              1,
+              2,
+              5,
+              7
+            ],
+            "heading": "Units"
+          },
+          {
+            "text": "Charge=75. Multiply billable units by 7 credits and add the shipment fee.",
+            "references": [
+              4,
+              5,
+              3,
+              1,
+              2,
+              7
+            ],
+            "heading": "Charge"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 7484
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "4310-60",
+          "result": 4250
+        },
+        {
+          "formula": "ceil((4250)/500)",
+          "result": 9
+        },
+        {
+          "formula": "(9)*7+12",
+          "result": 75
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2256,
+      "usd": 0.006312,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-tours",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 5507,
+      "calls": 1,
+      "report": {
+        "title": "Tour occupancy, guides, and donations",
+        "summary": {
+          "text": "Capacity 80 and 54 people give Occupancy from [1,4]; 65 minus 12 and 19 gives Guides from [5,2,6]; 142 plus 91 gives Donations from [3,7].",
+          "references": [
+            1,
+            4,
+            5,
+            2,
+            6,
+            3,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Occupancy=67.5. Percent of capacity used.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Occupancy"
+          },
+          {
+            "text": "Guides=34. Remaining guides after sales.",
+            "references": [
+              5,
+              2,
+              6
+            ],
+            "heading": "Guides"
+          },
+          {
+            "text": "Donations=233. Net donations in credits.",
+            "references": [
+              3,
+              7
+            ],
+            "heading": "Donations"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 5506
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "(54/80)*100",
+          "result": 67.5
+        },
+        {
+          "formula": "65-12-19",
+          "result": 34
+        },
+        {
+          "formula": "142+91",
+          "result": 233
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2019,
+      "usd": 0.00523425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-guild",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6029,
+      "calls": 3,
+      "report": {
+        "title": "Eligibility Decisions for Pip, Tess, and Mo",
+        "summary": {
+          "text": "Pip — YES · Tess — YES · Mo — NO",
+          "references": [
+            1,
+            3,
+            2,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pip=YES. Meets the rule because the candidate has at least 2 badges and a sponsor.",
+            "references": [
+              1,
+              3
+            ],
+            "heading": "Pip"
+          },
+          {
+            "text": "Tess=YES. Meets the rule because a signed waiver can replace the sponsor, and the candidate has at least 2 badges.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Tess"
+          },
+          {
+            "text": "Mo=NO. Does not meet the rule because the candidate has only 1 badge, which is below the 2-badge minimum.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Mo"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2937
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2466
+        },
+        {
+          "name": "Critic",
+          "startMs": 2938,
+          "endMs": 6026
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4696,
+      "usd": 0.008434500000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-silo",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2155,
+      "calls": 1,
+      "report": {
+        "title": "Dry solids, final mass, and percent",
+        "summary": {
+          "text": "Start with 500 g at 80% solids and 300 g at 40%; drying removes 150 g water only, with container excluded and no solids lost. [1][2][3][4][7]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Solids=520. Add solids from both ingredients; no solid loss applies to the initial solids total.",
+            "references": [
+              1,
+              2,
+              4,
+              3,
+              7
+            ],
+            "heading": "Solids"
+          },
+          {
+            "text": "Final=650. Subtract removed water from the initial mix mass; measurements exclude the container.",
+            "references": [
+              1,
+              2,
+              3,
+              7,
+              4
+            ],
+            "heading": "Final"
+          },
+          {
+            "text": "Percent=80. Divide dry solids by final mass and convert to a percentage.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Percent"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2155
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "(500*0.8)+(300*0.4)",
+          "result": 520
+        },
+        {
+          "formula": "(500+300)-150",
+          "result": 650
+        },
+        {
+          "formula": "((520)/(650))*100",
+          "result": 80
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1439,
+      "usd": 0.002583,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-parcel",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 10339,
+      "calls": 3,
+      "report": {
+        "title": "Shipment mass, units, and charge reconciliation",
+        "summary": {
+          "text": "Mass — 4070 · Units — 9 · Charge — 75",
+          "references": [
+            1,
+            2,
+            6,
+            3,
+            4,
+            7,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Mass=4070. Start with the scale reading, correct the 60-gram calibration error, then subtract the 180-gram box to get the shipment mass.",
+            "references": [
+              1,
+              2,
+              6
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Units=9. Billable mass includes packaging, so use the corrected gross weight before dividing into started 500-gram billing units and round up to the next whole unit.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "heading": "Units"
+          },
+          {
+            "text": "Charge=75. Apply 7 credits per started 500-gram unit, then add the 12-credit handling fee for the single shipment.",
+            "references": [
+              4,
+              5,
+              1,
+              2,
+              3,
+              6,
+              7
+            ],
+            "heading": "Charge"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 6841
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 5823
+        },
+        {
+          "name": "Critic",
+          "startMs": 6842,
+          "endMs": 10338
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Units",
+          "Charge"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "4310-60-180",
+          "result": 4070
+        },
+        {
+          "formula": "ceil((4070)/500)",
+          "result": 9
+        },
+        {
+          "formula": "(9)*7+12",
+          "result": 75
+        },
+        {
+          "formula": "4310-60-180",
+          "result": 4070
+        },
+        {
+          "formula": "ceil(((4070)+180)/500)",
+          "result": 9
+        },
+        {
+          "formula": "(9)*7+12",
+          "result": 75
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Mass=4250"
+      ],
+      "tokens": 6742,
+      "usd": 0.01748775,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Mass=4250"
+        ],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 2,
+          "cited": 1,
+          "missed": [
+            "Mass=4250"
+          ],
+          "uncited": [
+            "Units=9"
+          ]
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-tours",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 6352,
+      "calls": 3,
+      "report": {
+        "title": "Tour occupancy, guide inventory, and donations",
+        "summary": {
+          "text": "Occupancy — 67.5 · Guides — 34 · Donations — 233",
+          "references": [
+            1,
+            4,
+            5,
+            2,
+            6,
+            3,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Occupancy=67.5. Divide the recorded number of people by the capacity and convert to a percentage.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Occupancy"
+          },
+          {
+            "text": "Guides=34. Subtract total guides sold from the starting guide count to get unsold guides.",
+            "references": [
+              5,
+              2,
+              6
+            ],
+            "heading": "Guides"
+          },
+          {
+            "text": "Donations=233. Add cash donations and card donations; the card amount is already stated after fees, so it is used as recorded.",
+            "references": [
+              3,
+              7
+            ],
+            "heading": "Donations"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2795
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2434
+        },
+        {
+          "name": "Critic",
+          "startMs": 2796,
+          "endMs": 6351
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "54/80*100",
+          "result": 67.5
+        },
+        {
+          "formula": "65-(12+19)",
+          "result": 34
+        },
+        {
+          "formula": "142+91",
+          "result": 233
+        },
+        {
+          "formula": "54/80*100",
+          "result": 67.5
+        },
+        {
+          "formula": "65-(12+19)",
+          "result": 34
+        },
+        {
+          "formula": "142+91",
+          "result": 233
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4595,
+      "usd": 0.00822375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-pools",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 4829,
+      "calls": 1,
+      "report": {
+        "title": "Eligible pool choice",
+        "summary": {
+          "text": "23 swimmers need 60 minutes; ORCA 28/50, BELUGA 25/75, SEAL 21/90; booking is 4 credits per swimmer plus 12 credits.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pool=BELUGA. Only BELUGA fits 23 swimmers for 60 minutes.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              2,
+              4
+            ],
+            "heading": "Pool"
+          },
+          {
+            "text": "Spare=2. Subtract class size from BELUGA capacity.",
+            "references": [
+              1,
+              3,
+              5,
+              6,
+              2,
+              4
+            ],
+            "heading": "Spare"
+          },
+          {
+            "text": "Price=104. Multiply per-swimmer rate by 23 and add the fixed fee.",
+            "references": [
+              1,
+              5,
+              6,
+              3,
+              2,
+              4
+            ],
+            "heading": "Price"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 4829
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "25-23",
+          "result": 2
+        },
+        {
+          "formula": "23*4+12",
+          "result": 104
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1920,
+      "usd": 0.00424125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-kiosk",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3497,
+      "calls": 1,
+      "report": {
+        "title": "Cups, Packs, and Float Remaining",
+        "summary": {
+          "text": "7 sleeves made 280 cups; 216 used; 239 napkins; packs need 35; float 90+121-38.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cups=64. Subtract used cups from total cups made.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Cups"
+          },
+          {
+            "text": "Packs=6. Divide loose napkins by pack size and keep only full packs.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "Packs"
+          },
+          {
+            "text": "Float=173. Add sales to starting float, then subtract payout.",
+            "references": [
+              3,
+              4,
+              6
+            ],
+            "heading": "Float"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3497
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "7*40-216",
+          "result": 64
+        },
+        {
+          "formula": "floor(239/35)",
+          "result": 6
+        },
+        {
+          "formula": "90+121-38",
+          "result": 173
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1592,
+      "usd": 0.00332775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-kiosk",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 4930,
+      "calls": 3,
+      "report": {
+        "title": "Cups, Packs, and Float from inventory and cash records",
+        "summary": {
+          "text": "Cups — 64 · Packs — 6 · Float — 173",
+          "references": [
+            1,
+            5,
+            2,
+            7,
+            3,
+            4,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cups=64. Subtract cups used from total cups opened.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Cups"
+          },
+          {
+            "text": "Packs=6. Divide loose napkins by napkins per pack and keep only full packs.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "Packs"
+          },
+          {
+            "text": "Float=173. Add cash sales to starting float, then subtract cash paid out.",
+            "references": [
+              3,
+              4,
+              6
+            ],
+            "heading": "Float"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2180
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2423
+        },
+        {
+          "name": "Critic",
+          "startMs": 2424,
+          "endMs": 4929
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "7*40-216",
+          "result": 64
+        },
+        {
+          "formula": "floor(239/35)",
+          "result": 6
+        },
+        {
+          "formula": "90+121-38",
+          "result": 173
+        },
+        {
+          "formula": "7*40-216",
+          "result": 64
+        },
+        {
+          "formula": "floor(239/35)",
+          "result": 6
+        },
+        {
+          "formula": "90+121-38",
+          "result": 173
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4318,
+      "usd": 0.00710475,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-silo",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7999,
+      "calls": 3,
+      "report": {
+        "title": "Dry solids and final mass after drying",
+        "summary": {
+          "text": "Solids — 520 · Final — 650 · Percent — 80",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Solids=520. Add the dry solids from each ingredient using the given masses and dry-solids percentages.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Solids"
+          },
+          {
+            "text": "Final=650. Start from the ingredient masses, subtract the water removed, and keep the solid mass because no solid material is lost; container mass is excluded.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Final"
+          },
+          {
+            "text": "Percent=80. Divide dry solids by final mixture mass and convert to a per-hundred rate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "heading": "Percent"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 2110
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 4107
+        },
+        {
+          "name": "Critic",
+          "startMs": 4108,
+          "endMs": 7997
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "(500*0.8)+(300*0.4)",
+          "result": 520
+        },
+        {
+          "formula": "(500+300)-150",
+          "result": 650
+        },
+        {
+          "formula": "((520)/(650))*100",
+          "result": 80
+        },
+        {
+          "formula": "500*0.8+300*0.4",
+          "result": 520
+        },
+        {
+          "formula": "500+300-150",
+          "result": 650
+        },
+        {
+          "formula": "((520)/(650))*100",
+          "result": 80
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5057,
+      "usd": 0.010074,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-slots",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2679,
+      "calls": 1,
+      "report": {
+        "title": "Feasible Firing Order",
+        "summary": {
+          "text": "CLAY, SAND, LIME once; CLAY before SAND; LIME not last; CLAY not first.",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=LIME. CLAY cannot be first and must precede SAND, so the first slot is the remaining eligible batch.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Second=CLAY. With LIME first and SAND last, CLAY is forced into the middle slot.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Second"
+          },
+          {
+            "text": "Third=SAND. The only batch left after placing LIME first and CLAY second is SAND, which must come after CLAY.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Third"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2679
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1657,
+      "usd": 0.003669,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-festival",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 5597,
+      "calls": 1,
+      "report": {
+        "title": "Overnight shift minutes and credits",
+        "summary": {
+          "text": "Clock-in 21:40 and clock-out 03:20 define the shift, the 40-minute unpaid break is excluded, and overtime rates are 2 then 3 credits per minute.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Worked=340. Count the minutes from 21;40 to 03;20 across midnight.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Worked"
+          },
+          {
+            "text": "Paid=300. Subtract the unpaid break from Worked.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Paid"
+          },
+          {
+            "text": "Pay=660. Apply 2 credits to the first 240 paid minutes and 3 credits after that.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Pay"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 5597
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "((24*60)-((21*60)+40))+(3*60+20)",
+          "result": 340
+        },
+        {
+          "formula": "(340)-40",
+          "result": 300
+        },
+        {
+          "formula": "min((300),240)*2+max((300)-240,0)*3",
+          "result": 660
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2046,
+      "usd": 0.0053595,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-pools",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 8877,
+      "calls": 3,
+      "report": {
+        "title": "Select the only pool that fits the class",
+        "summary": {
+          "text": "Pool — BELUGA · Spare — 2 · Price — 104",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pool=BELUGA. Choose the pool that has capacity for 23 swimmers and availability for at least 60 minutes; reject pools that fail either constraint.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Pool"
+          },
+          {
+            "text": "Spare=2. Subtract the class size from the chosen pool capacity.",
+            "references": [
+              1,
+              3,
+              2,
+              4
+            ],
+            "heading": "Spare"
+          },
+          {
+            "text": "Price=104. Compute booking cost as 4 credits per swimmer plus a fixed 12-credit fee for 23 swimmers.",
+            "references": [
+              1,
+              5,
+              6
+            ],
+            "heading": "Price"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 3348
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 6284
+        },
+        {
+          "name": "Critic",
+          "startMs": 6285,
+          "endMs": 8877
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Analyst · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "25-23",
+          "result": 2
+        },
+        {
+          "formula": "4*23+12",
+          "result": 104
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5223,
+      "usd": 0.011383500000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-robot",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3982,
+      "calls": 1,
+      "report": {
+        "title": "Official lap, pickup, and battery summary",
+        "summary": {
+          "text": "Official laps are 17, 23, 19, 16, 21; attempts are 38 with 6 failures; battery is 93 minus 27. [1,2,3,5,6,7]",
+          "references": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=19. Median of the official lap times from the two official-lap records.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Pickups=32. Successful pickups equal attempts minus failures.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "Pickups"
+          },
+          {
+            "text": "Battery=66. Remaining battery equals starting battery minus spent percentage points.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Battery"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 3982
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "median(17,23,19,16,21)",
+          "result": 19
+        },
+        {
+          "formula": "38-6",
+          "result": 32
+        },
+        {
+          "formula": "93-27",
+          "result": 66
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Battery=66"
+      ],
+      "tokens": 1796,
+      "usd": 0.004062,
+      "fields": {
+        "total": 3,
+        "correct": 2,
+        "cited": 2,
+        "missed": [
+          "Battery=66"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-slots",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7564,
+      "calls": 3,
+      "report": {
+        "title": "Unique firing order from positional constraints",
+        "summary": {
+          "text": "First — LIME · Second — CLAY · Third — SAND",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "First=LIME. Apply the all-once constraint and eliminate impossible placements until only one batch can occupy slot 1.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "First"
+          },
+          {
+            "text": "Second=CLAY. Use the same constraints; once LIME is fixed in slot 1, CLAY is forced into slot 2 and SAND into slot 3.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Second"
+          },
+          {
+            "text": "Third=SAND. After placing LIME first and CLAY second, the remaining batch must fill the last slot.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Third"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 4459
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 4277
+        },
+        {
+          "name": "Critic",
+          "startMs": 4460,
+          "endMs": 7563
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5020,
+      "usd": 0.01045875,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-robot",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 4624,
+      "calls": 3,
+      "report": {
+        "title": "Official lap median, pickups, and battery remaining",
+        "summary": {
+          "text": "Median — 19 · Pickups — 32 · Battery — 66",
+          "references": [
+            1,
+            5,
+            2,
+            7,
+            3,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=19. Take the official lap times from the first and final official-lap records, sort them, and select the middle value.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Pickups=32. Subtract failed pickups from total pickup attempts to get successful pickups.",
+            "references": [
+              2,
+              7
+            ],
+            "heading": "Pickups"
+          },
+          {
+            "text": "Battery=66. Subtract battery spent from the starting battery percentage to get the remaining battery percentage points.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Battery"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 0,
+          "endMs": 2415
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2452
+        },
+        {
+          "name": "Critic",
+          "startMs": 2453,
+          "endMs": 4621
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "median(17,23,19,16,21)",
+          "result": 19
+        },
+        {
+          "formula": "38-6",
+          "result": 32
+        },
+        {
+          "formula": "93-27",
+          "result": 66
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3983,
+      "usd": 0.006538499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-festival",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 9680,
+      "calls": 3,
+      "report": {
+        "title": "Worked time, paid time, and overtime credits",
+        "summary": {
+          "text": "Worked — 340 · Paid — 300 · Pay — 660",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Worked=340. Elapsed time from clock in to clock out across midnight, before subtracting breaks.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Worked"
+          },
+          {
+            "text": "Paid=300. Subtract the 40-minute unpaid break from Worked.",
+            "references": [
+              1,
+              2,
+              3
+            ],
+            "heading": "Paid"
+          },
+          {
+            "text": "Pay=660. Apply the overtime rule to paid minutes only, with 240 minutes at 2 credits per minute and all remaining paid minutes at 3 credits per minute; no other adjustments apply.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Pay"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 6954
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 6268
+        },
+        {
+          "name": "Critic",
+          "startMs": 6955,
+          "endMs": 9679
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "Time boundaries or billing rules need an independent check."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [
+          "Worked"
+        ],
+        "citations": [
+          "Worked",
+          "Pay"
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "((24*60-21*60-40)+(3*60+20))-40",
+          "result": 300
+        },
+        {
+          "formula": "(300)",
+          "result": 300
+        },
+        {
+          "formula": "min((300),240)*2+max((300)-240,0)*3",
+          "result": 660
+        },
+        {
+          "formula": "((24*60)-(21*60+40))+(3*60+20)",
+          "result": 340
+        },
+        {
+          "formula": "(340)-40",
+          "result": 300
+        },
+        {
+          "formula": "min((300),240)*2+max((300)-240,0)*3",
+          "result": 660
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6208,
+      "usd": 0.015238499999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 2,
+          "cited": 2,
+          "missed": [
+            "Worked=340"
+          ],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-mentor",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3316,
+      "calls": 1,
+      "report": {
+        "title": "Sessions, Weeks, and Unused Slots",
+        "summary": {
+          "text": "Waivers reduce total required sessions from 87 to 80, and weekly capacity is 12 slots. [1,2,3,4]",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sessions=80. Start with 29 learners×3 sessions, then subtract 7 waived sessions.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Sessions"
+          },
+          {
+            "text": "Weeks=7. Divide required sessions by weekly capacity and round up to whole weeks.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Weeks"
+          },
+          {
+            "text": "Unused=4. Multiply whole weeks by weekly capacity, then subtract required sessions.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Unused"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 3316
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "29*3-7",
+          "result": 80
+        },
+        {
+          "formula": "ceil((29*3-7)/(2*6))",
+          "result": 7
+        },
+        {
+          "formula": "(ceil((29*3-7)/(2*6))*(2*6))-(29*3-7)",
+          "result": 4
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1578,
+      "usd": 0.003291,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-refund",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2804,
+      "calls": 1,
+      "report": {
+        "title": "Ticket Refund Outcomes",
+        "summary": {
+          "text": "Running-event cancellations get FULL at least 48 hours ahead, late pass-holder cancellations get HALF, and organiser cancellations get FULL.",
+          "references": [
+            1,
+            2,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "Fern=FULL. 48-hour running-event cancellation qualifies for FULL.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Fern"
+          },
+          {
+            "text": "Moss=HALF. Late running-event cancellation by a pass holder qualifies for HALF.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "Moss"
+          },
+          {
+            "text": "Reed=FULL. Organiser cancellation qualifies for FULL.",
+            "references": [
+              2,
+              6
+            ],
+            "heading": "Reed"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2804
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1454,
+      "usd": 0.002628,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-mentor",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7282,
+      "calls": 3,
+      "report": {
+        "title": "Sessions after waivers, weekly capacity, and unused slots",
+        "summary": {
+          "text": "Sessions — 80 · Weeks — 7 · Unused — 4",
+          "references": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sessions=80. Start with total sessions needed from the initial learner count and sessions per learner, then subtract the waived sessions.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Sessions"
+          },
+          {
+            "text": "Weeks=7. Divide the required sessions by weekly capacity and round up to the next whole week.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Weeks"
+          },
+          {
+            "text": "Unused=4. Multiply full weekly capacity by the number of whole weeks, then subtract the required sessions.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Unused"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 0,
+          "endMs": 3355
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2543
+        },
+        {
+          "name": "Critic",
+          "startMs": 3356,
+          "endMs": 7279
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "(29*3)-7",
+          "result": 80
+        },
+        {
+          "formula": "ceil((80)/(2*6))",
+          "result": 7
+        },
+        {
+          "formula": "((7)*(2*6))-(80)",
+          "result": 4
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4469,
+      "usd": 0.00931425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": true,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[\"Sessions — 80 · Weeks — 7\"] Use the required field format in the paragraph as Sessions=80, Weeks=7, and Unused=4."
+        ]
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-refund",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5283,
+      "calls": 3,
+      "report": {
+        "title": "Refund policy outcomes for Fern, Moss, and Reed",
+        "summary": {
+          "text": "Fern — FULL · Moss — HALF · Reed — FULL",
+          "references": [
+            1,
+            4,
+            3,
+            5,
+            2,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Fern=FULL. Running event; cancellation was 48 hours ahead, which meets the FULL refund threshold.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Fern"
+          },
+          {
+            "text": "Moss=HALF. Running event; late cancellation would normally be NONE, but pass holders get HALF instead.",
+            "references": [
+              1,
+              3,
+              5
+            ],
+            "heading": "Moss"
+          },
+          {
+            "text": "Reed=FULL. Organiser cancellation always receives a FULL refund.",
+            "references": [
+              2,
+              6
+            ],
+            "heading": "Reed"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 0,
+          "endMs": 2368
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2595
+        },
+        {
+          "name": "Critic",
+          "startMs": 2595,
+          "endMs": 5280
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4137,
+      "usd": 0.006354,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-track",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3372,
+      "calls": 1,
+      "report": {
+        "title": "Words, Storage, and Net Fee",
+        "summary": {
+          "text": "Interview words, disk usage, sessions, and discount determine the three outputs. [1][2][3][4][5][6][7]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Words=1715. Add the interview words and the intro words.",
+            "references": [
+              1,
+              6
+            ],
+            "heading": "Words"
+          },
+          {
+            "text": "Free=675. Subtract both file sizes from starting free storage.",
+            "references": [
+              3,
+              5
+            ],
+            "heading": "Free"
+          },
+          {
+            "text": "Fee=369. Multiply sessions by the session rate, then apply the discount.",
+            "references": [
+              2,
+              4,
+              7
+            ],
+            "heading": "Fee"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3372
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "1580+135",
+          "result": 1715
+        },
+        {
+          "formula": "1500-740-85",
+          "result": 675
+        },
+        {
+          "formula": "5*82*(1-0.10)",
+          "result": 369
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1523,
+      "usd": 0.003006,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-pallet",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3587,
+      "calls": 1,
+      "report": {
+        "title": "Outbound crates, mass, and trips",
+        "summary": {
+          "text": "Draft 87 crates minus 9 duplicates; each crate weighs 11 kg, pallets weigh 6×7 kg, and trips allow 400 kg with free splitting.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Crates=78. Subtract duplicate crates from the draft count.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Crates"
+          },
+          {
+            "text": "Mass=900. Multiply crates by crate weight and add pallet weight.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Trips=3. Divide total mass by the trip limit and round up because freight may split freely.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Trips"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 3587
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "87-9",
+          "result": 78
+        },
+        {
+          "formula": "((78)*11)+(6*7)",
+          "result": 900
+        },
+        {
+          "formula": "ceil((900)/400)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1700,
+      "usd": 0.003585,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-switch",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2542,
+      "calls": 1,
+      "report": {
+        "title": "Final Switch Colours",
+        "summary": {
+          "text": "Signed store overrides cache; missing signed entries use cache. [1][5]",
+          "references": [
+            1,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Oak=RED. Use signed store value because it has priority over cache.",
+            "references": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "heading": "Oak"
+          },
+          {
+            "text": "Ash=GREEN. No signed entry exists, so keep the cache value.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Elm=BLUE. Use signed store value because it overrides the cache.",
+            "references": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "heading": "Elm"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2542
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1604,
+      "usd": 0.0033555,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-track",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7128,
+      "calls": 3,
+      "report": {
+        "title": "Spoken words, storage balance, and discounted voice fee",
+        "summary": {
+          "text": "Words — 1715 · Free — 675 · Fee — 369",
+          "references": [
+            1,
+            6,
+            3,
+            5,
+            2,
+            4,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Words=1715. Add the interview words and the intro words to get the total spoken words.",
+            "references": [
+              1,
+              6
+            ],
+            "heading": "Words"
+          },
+          {
+            "text": "Free=675. Subtract both file-size reductions from the starting free storage to get the remaining MB.",
+            "references": [
+              3,
+              5
+            ],
+            "heading": "Free"
+          },
+          {
+            "text": "Fee=369. Multiply sessions by the per-session rate, then apply the 10 percent discount to the full fee.",
+            "references": [
+              2,
+              4,
+              7
+            ],
+            "heading": "Fee"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 0,
+          "endMs": 2134
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2495
+        },
+        {
+          "name": "Critic",
+          "startMs": 2496,
+          "endMs": 7127
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "1580+135",
+          "result": 1715
+        },
+        {
+          "formula": "1500-740-85",
+          "result": 675
+        },
+        {
+          "formula": "5*82*(1-0.1)",
+          "result": 369
+        },
+        {
+          "formula": "1580+135",
+          "result": 1715
+        },
+        {
+          "formula": "1500-740-85",
+          "result": 675
+        },
+        {
+          "formula": "(5*82)*(1-10/100)",
+          "result": 369
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4691,
+      "usd": 0.008670750000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-loans",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2596,
+      "calls": 1,
+      "report": {
+        "title": "Site Counts and Cable Cost",
+        "summary": {
+          "text": "14 cameras on site; 3 need repair; tripods 9 out, 2 more out, 4 returned; cables 7*11+8.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cameras=11. Subtract repairs from on-site cameras.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Cameras"
+          },
+          {
+            "text": "Tripods=7. Add outgoing loans and subtract returns.",
+            "references": [
+              2,
+              4,
+              6
+            ],
+            "heading": "Tripods"
+          },
+          {
+            "text": "Cost=85. Multiply cables by unit price and add shipping.",
+            "references": [
+              3,
+              7
+            ],
+            "heading": "Cost"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2596
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "14-3",
+          "result": 11
+        },
+        {
+          "formula": "9+2-4",
+          "result": 7
+        },
+        {
+          "formula": "7*11+8",
+          "result": 85
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1574,
+      "usd": 0.00326175,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-pallet",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7340,
+      "calls": 3,
+      "report": {
+        "title": "Outbound crate reconciliation",
+        "summary": {
+          "text": "Crates — 78 · Mass — 900 · Trips — 3",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Crates=78. Start from the draft manifest count and apply the duplicate-crate correction.",
+            "references": [
+              1,
+              2
+            ],
+            "heading": "Crates"
+          },
+          {
+            "text": "Mass=900. Compute total loaded mass from the reconciled crate count plus pallet weight.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Mass"
+          },
+          {
+            "text": "Trips=3. Take the smallest whole number of trips that can carry the loaded mass under the 400 kg limit, with free splitting allowed.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Trips"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 5532
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 3114
+        },
+        {
+          "name": "Critic",
+          "startMs": 5533,
+          "endMs": 7336
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Writer · The formula did not produce a single finite result."
+      ],
+      "calculations": [
+        {
+          "formula": "87-9",
+          "result": 78
+        },
+        {
+          "formula": "((78)*11)+(6*7)",
+          "result": 900
+        },
+        {
+          "formula": "ceil((900)/400)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4936,
+      "usd": 0.01067325,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-switch",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 6436,
+      "calls": 3,
+      "report": {
+        "title": "Resolved switch colour precedence",
+        "summary": {
+          "text": "Oak — RED · Ash — GREEN · Elm — BLUE",
+          "references": [
+            1,
+            2,
+            4,
+            5,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "Oak=RED. Use signed-store value because it overrides cache when both exist.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Oak"
+          },
+          {
+            "text": "Ash=GREEN. No signed-store entry exists, so keep the cache value.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Ash"
+          },
+          {
+            "text": "Elm=BLUE. Use signed-store value because it overrides cache when both exist.",
+            "references": [
+              1,
+              3,
+              4
+            ],
+            "heading": "Elm"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 3326
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 3598
+        },
+        {
+          "name": "Critic",
+          "startMs": 3599,
+          "endMs": 6434
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The question asks about conflicting evidence."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": [
+          "Ash"
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4629,
+      "usd": 0.00883425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-points",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2931,
+      "calls": 1,
+      "report": {
+        "title": "Posted points, vouchers, and remainder",
+        "summary": {
+          "text": "Opening 695 already includes welcome gift; 12 purchases earned 35 each, one reversed, 65 expired; pending promo unposted.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Closing=1015. Start with opening balance, add posted purchase points, subtract the reversed purchase and expired points.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Closing"
+          },
+          {
+            "text": "Vouchers=6. Divide closing points by the voucher cost and keep only whole vouchers.",
+            "references": [
+              6,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Vouchers"
+          },
+          {
+            "text": "Left=115. Subtract the redeemed voucher cost from closing points to find the leftover balance.",
+            "references": [
+              6,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2930
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "695+12*35-35-65",
+          "result": 1015
+        },
+        {
+          "formula": "floor((1015)/150)",
+          "result": 6
+        },
+        {
+          "formula": "(1015)-(6)*150",
+          "result": 115
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1697,
+      "usd": 0.0037815,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-loans",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 5665,
+      "calls": 3,
+      "report": {
+        "title": "Site equipment counts and cable replacement cost",
+        "summary": {
+          "text": "Cameras — 11 · Tripods — 7 · Cost — 85",
+          "references": [
+            1,
+            5,
+            2,
+            4,
+            6,
+            3,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cameras=11. Start from cameras on site, then subtract the cameras marked for repair.",
+            "references": [
+              1,
+              5
+            ],
+            "heading": "Cameras"
+          },
+          {
+            "text": "Tripods=7. Add tripods loaned out, then subtract returns.",
+            "references": [
+              2,
+              4,
+              6
+            ],
+            "heading": "Tripods"
+          },
+          {
+            "text": "Cost=85. Multiply the number of cables by the unit price, then add shipping.",
+            "references": [
+              3,
+              7
+            ],
+            "heading": "Cost"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 1847
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2552
+        },
+        {
+          "name": "Critic",
+          "startMs": 2552,
+          "endMs": 5663
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "14-3",
+          "result": 11
+        },
+        {
+          "formula": "9+2-4",
+          "result": 7
+        },
+        {
+          "formula": "7*11+8",
+          "result": 85
+        },
+        {
+          "formula": "14-3",
+          "result": 11
+        },
+        {
+          "formula": "9+2-4",
+          "result": 7
+        },
+        {
+          "formula": "7*11+8",
+          "result": 85
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4380,
+      "usd": 0.0074775,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-points",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7034,
+      "calls": 3,
+      "report": {
+        "title": "Reconciled points, vouchers, and remainder",
+        "summary": {
+          "text": "Closing — 1015 · Vouchers — 6 · Left — 115",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Closing=1015. Start from the opening balance, add the posted purchase points, subtract the reversed purchase and expired points, and ignore the unposted promotion.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Closing"
+          },
+          {
+            "text": "Vouchers=6. Convert the closing points into whole vouchers by taking the number of complete 150-point blocks.",
+            "references": [
+              6,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Vouchers"
+          },
+          {
+            "text": "Left=115. Subtract the points used for the whole vouchers from the closing balance to get the remainder.",
+            "references": [
+              6,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 4084
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 4301
+        },
+        {
+          "name": "Critic",
+          "startMs": 4302,
+          "endMs": 7033
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "695 + (12 * 35) - 35 - 65",
+          "result": 1015
+        },
+        {
+          "formula": "floor((1015) / 150)",
+          "result": 6
+        },
+        {
+          "formula": "(1015) - ((6) * 150)",
+          "result": 115
+        },
+        {
+          "formula": "695 + (12*35) - 35 - 65",
+          "result": 1015
+        },
+        {
+          "formula": "floor((1015)/150)",
+          "result": 6
+        },
+        {
+          "formula": "(1015) - ((6)*150)",
+          "result": 115
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5176,
+      "usd": 0.010485749999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-marina",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2894,
+      "calls": 1,
+      "report": {
+        "title": "Nautical Miles, Wind, and Berths",
+        "summary": {
+          "text": "Outbound 23 and return 31 give sailed; readings 7, 11, 18 give mean wind; 73 berths minus 52 occupied gives vacant. [1][3][4][5][6][2]",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sailed=54. Add outbound and return legs.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Sailed"
+          },
+          {
+            "text": "Wind=12. Average the three wind readings.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Wind"
+          },
+          {
+            "text": "Vacant=21. Subtract occupied berths from total berths.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Vacant"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2893
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "23+31",
+          "result": 54
+        },
+        {
+          "formula": "(7+11+18)/3",
+          "result": 12
+        },
+        {
+          "formula": "73-52",
+          "result": 21
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1491,
+      "usd": 0.00283575,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-rover",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 7656,
+      "calls": 1,
+      "report": {
+        "title": "Best Valid Pair",
+        "summary": {
+          "text": "Two-pack mass limit is 12 and energies add; expired 14-budget is ignored. [1,6,7]",
+          "references": [
+            1,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pair=BC. Check all two-pack combinations under mass 12; BC has the highest total energy.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "heading": "Pair"
+          },
+          {
+            "text": "Energy=96. Add the energies for the chosen pair.",
+            "references": [
+              1,
+              3,
+              4,
+              6,
+              2,
+              5,
+              7
+            ],
+            "heading": "Energy"
+          },
+          {
+            "text": "Spare=0. Subtract the chosen pair mass from the 12-unit budget.",
+            "references": [
+              1,
+              3,
+              4,
+              2,
+              5,
+              6,
+              7
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 7655
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "sum(42,54)",
+          "result": 96
+        },
+        {
+          "formula": "12-(5+7)",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2507,
+      "usd": 0.00692025,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-marina",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7025,
+      "calls": 3,
+      "report": {
+        "title": "Nautical miles, wind mean, and vacant berths",
+        "summary": {
+          "text": "Sailed — 54 · Wind — 12 · Vacant — 21",
+          "references": [
+            1,
+            4,
+            3,
+            6,
+            2,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Sailed=54. Add the two sailed legs to get the actual distance sailed.",
+            "references": [
+              1,
+              4
+            ],
+            "heading": "Sailed"
+          },
+          {
+            "text": "Wind=12. Average the three wind readings from the cited records.",
+            "references": [
+              3,
+              6
+            ],
+            "heading": "Wind"
+          },
+          {
+            "text": "Vacant=21. Subtract occupied berths from total berths to find the remaining vacant berths.",
+            "references": [
+              2,
+              5
+            ],
+            "heading": "Vacant"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 0,
+          "endMs": 2007
+        },
+        {
+          "name": "Writer",
+          "startMs": 5,
+          "endMs": 4106
+        },
+        {
+          "name": "Critic",
+          "startMs": 4108,
+          "endMs": 7023
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "23+31",
+          "result": 54
+        },
+        {
+          "formula": "mean(7,11,18)",
+          "result": 12
+        },
+        {
+          "formula": "73-52",
+          "result": 21
+        },
+        {
+          "formula": "23+31",
+          "result": 54
+        },
+        {
+          "formula": "mean(7,11,18)",
+          "result": 12
+        },
+        {
+          "formula": "73-52",
+          "result": 21
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4511,
+      "usd": 0.007797,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-braid",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 4288,
+      "calls": 1,
+      "report": {
+        "title": "Cord and braid counts",
+        "summary": {
+          "text": "17m cord, 22cm frayed per end, and 100cm per metre give the usable length. [1,2,6]",
+          "references": [
+            1,
+            2,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=1656. Convert metres to centimetres, then subtract both frayed ends.",
+            "references": [
+              1,
+              2,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Braids=12. Divide usable cord by the cord needed for one braid and keep only whole braids.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Braids"
+          },
+          {
+            "text": "Remainder=0. Take the leftover cord after the last complete braid.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Remainder"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 4288
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "17*100-2*22",
+          "result": 1656
+        },
+        {
+          "formula": "floor((1656)/(3*(45+1)))",
+          "result": 12
+        },
+        {
+          "formula": "mod((1656),3*(45+1))",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1786,
+      "usd": 0.00412575,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-picks",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3612,
+      "calls": 1,
+      "report": {
+        "title": "Retained-score winner",
+        "summary": {
+          "text": "Drop one highest and one lowest per sample; practice scores never count; highest retained sum wins.",
+          "references": [
+            5,
+            7,
+            1
+          ]
+        },
+        "sections": [
+          {
+            "text": "Winner=RYE. Compare retained sums after dropping one high and one low.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "heading": "Winner"
+          },
+          {
+            "text": "Sum=33. Drop the highest and lowest scores, then add the rest.",
+            "references": [
+              4,
+              5,
+              7,
+              1
+            ],
+            "heading": "Sum"
+          },
+          {
+            "text": "Margin=3. Subtract the runner-up retained sum from the winner's retained sum.",
+            "references": [
+              2,
+              3,
+              4,
+              5,
+              1,
+              7
+            ],
+            "heading": "Margin"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3611
+        }
+      ],
+      "decision": {
+        "mode": "single",
+        "reason": "One Writer can use the records and calculator directly."
+      },
+      "calculations": [
+        {
+          "formula": "9+7+9+8",
+          "result": 33
+        },
+        {
+          "formula": "33-30",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Sum=24",
+        "Missing, conflicting or incorrect · Margin=1"
+      ],
+      "tokens": 2189,
+      "usd": 0.00528675,
+      "fields": {
+        "total": 3,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "Sum=24",
+          "Margin=1"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-braid",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 7192,
+      "calls": 3,
+      "report": {
+        "title": "Cord length, braids, and remainder",
+        "summary": {
+          "text": "Usable — 1656 · Braids — 12 · Remainder — 0",
+          "references": [
+            1,
+            2,
+            6,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=1656. Convert metres to centimetres, then subtract the frayed ends from both sides.",
+            "references": [
+              1,
+              2,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Braids=12. Find the cord needed per braid from 3 pieces at 45 cm each plus 1 cm tying allowance per piece, then divide usable cord by that braid length and take the whole-number count.",
+            "references": [
+              3,
+              4,
+              5,
+              1,
+              2,
+              6
+            ],
+            "heading": "Braids"
+          },
+          {
+            "text": "Remainder=0. Subtract the cord used by the complete braids from the usable cord.",
+            "references": [
+              3,
+              4,
+              5,
+              1,
+              2,
+              6
+            ],
+            "heading": "Remainder"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 4222
+        },
+        {
+          "name": "Writer",
+          "startMs": 5,
+          "endMs": 4200
+        },
+        {
+          "name": "Critic",
+          "startMs": 4223,
+          "endMs": 7189
+        }
+      ],
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "17*100-22-22",
+          "result": 1656
+        },
+        {
+          "formula": "floor((1656)/(3*(45+1)))",
+          "result": 12
+        },
+        {
+          "formula": "(1656)-((12)*(3*(45+1)))",
+          "result": 0
+        },
+        {
+          "formula": "17*100-22-22",
+          "result": 1656
+        },
+        {
+          "formula": "floor((1656)/(3*(45+1)))",
+          "result": 12
+        },
+        {
+          "formula": "(1656)-((12)*(3*(45+1)))",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5365,
+      "usd": 0.011145,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-picks",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9910,
+      "calls": 3,
+      "report": {
+        "title": "Retained-score winner by dropping extremes",
+        "summary": {
+          "text": "Winner — RYE · Sum — 24 · Margin — 1",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "Winner=RYE. Compare each sample’s retained sum after dropping one highest and one lowest score; the highest retained sum wins.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Winner"
+          },
+          {
+            "text": "Sum=24. For the winning sample, drop one highest and one lowest score, then add the remaining three scores.",
+            "references": [
+              4,
+              5
+            ],
+            "heading": "Sum"
+          },
+          {
+            "text": "Margin=1. Subtract the runner-up’s retained sum from the winner’s retained sum.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "Margin"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 0,
+          "endMs": 2945
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 6067
+        },
+        {
+          "name": "Critic",
+          "startMs": 6070,
+          "endMs": 9910
+        }
+      ],
+      "crossCheck": {
+        "selected": "Writer",
+        "candidates": 1,
+        "changed": [],
+        "citations": []
+      },
+      "branchErrors": [
+        "Analyst · A calculation contained an invalid expression."
+      ],
+      "calculations": [
+        {
+          "formula": "9+7+8",
+          "result": 24
+        },
+        {
+          "formula": "24-23",
+          "result": 1
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5575,
+      "usd": 0.012495,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "u36-rover",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 18153,
+      "calls": 5,
+      "report": {
+        "title": "Best two-pack combination under the mass cap",
+        "summary": {
+          "text": "Pair — BC · Energy — 96 · Spare — 0",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pair=BC. Compare all two-pack combinations that satisfy the 12-unit mass cap and choose the highest total energy; break ties by the alphabetic pair code.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Pair"
+          },
+          {
+            "text": "Energy=96. Add the energies of the selected packs.",
+            "references": [
+              3,
+              4,
+              6,
+              1,
+              2,
+              5
+            ],
+            "heading": "Energy"
+          },
+          {
+            "text": "Spare=0. Subtract the selected pair mass from the 12-unit budget.",
+            "references": [
+              1,
+              3,
+              4,
+              2,
+              5,
+              6
+            ],
+            "heading": "Spare"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Analyst",
+          "startMs": 1,
+          "endMs": 6022
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 4552
+        },
+        {
+          "name": "Critic",
+          "startMs": 6022,
+          "endMs": 9714
+        },
+        {
+          "name": "Writer",
+          "startMs": 9715,
+          "endMs": 15545
+        },
+        {
+          "name": "Critic",
+          "startMs": 15546,
+          "endMs": 18152
+        }
+      ],
+      "decision": {
+        "mode": "reviewed",
+        "reason": "The decision involves alternatives or constraints."
+      },
+      "crossCheck": {
+        "selected": "Analyst",
+        "candidates": 2,
+        "changed": [],
+        "citations": []
+      },
+      "calculations": [
+        {
+          "formula": "42+54",
+          "result": 96
+        },
+        {
+          "formula": "12-(5+7)",
+          "result": 0
+        },
+        {
+          "formula": "42+54",
+          "result": 96
+        },
+        {
+          "formula": "12-(5+7)",
+          "result": 0
+        },
+        {
+          "formula": "42+54",
+          "result": 96
+        },
+        {
+          "formula": "12-(5+7)",
+          "result": 0
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 9534,
+      "usd": 0.02071425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 2,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": [
+          "[1] \"Carry exactly two different packs\" Use the required paragraph fields as Name=value, with uppercase pair code in alphabetical order and no separators: Pair=BC Energy=96 Spare=0. The values are supported, but the summary formatting does not match the requested format."
+        ]
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 72,
+    "passed": 64,
+    "completed": 70,
+    "meanMs": 5744.305555555556,
+    "calls": 148,
+    "tokens": 244385,
+    "usd": 0.5001862500000002
+  }
+}

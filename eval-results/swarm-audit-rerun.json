@@ -1,0 +1,953 @@
+{
+  "results": [
+    {
+      "id": "timing",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3799,
+      "calls": 1,
+      "report": {
+        "title": "Race Times Summary",
+        "summary": {
+          "text": "Start with the race times in the supplied records. Include Red from record 1, Blue after the correction in records 2 and 3, and exclude Warmup in record 4 because it is out of scope and Green in records 5 and 6 because the full heat was disqualified. The valid times are 18, 41, 26, 34, 19, and 32.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=29. Sort the six valid times and average the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=23. Use the maximum valid time minus the minimum valid time.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=3. Count valid times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "(26+32)/2",
+          "result": 29
+        },
+        {
+          "formula": "41-18",
+          "result": 23
+        },
+        {
+          "formula": "count(32,34,41)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1555,
+      "usd": 0.00273,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "access",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 11747,
+      "calls": 6,
+      "report": {
+        "title": "Visitor access decisions",
+        "summary": {
+          "text": "Start with 3 visitors Ravi, Noa, Zara under the effective policy. Ignore note 8 and rule 9.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ravi=ENTER. He meets the badge rule and escort replaces only sponsor verification.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Ravi"
+          },
+          {
+            "text": "Noa=WAIT. Her badge is expired and escort cannot replace that requirement.",
+            "references": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "heading": "Noa"
+          },
+          {
+            "text": "Zara=ENTER. She satisfies both policy requirements directly.",
+            "references": [
+              1,
+              7,
+              2
+            ],
+            "heading": "Zara"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5360,
+      "usd": 0.0089475,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        9,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 9",
+        "Researcher 2 → Analyst · 3, 4",
+        "Researcher 3 → Analyst · 5, 6, 7, 8",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7, 9, 8",
+        "Writer → User · 1, 2, 3, 4, 5, 6, 7"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 19012,
+      "calls": 6,
+      "report": {
+        "title": "Race times summary",
+        "summary": {
+          "text": "Valid set is Red 1 and corrected Blue 3. Green 5-6 are excluded as disqualified.",
+          "references": [
+            1,
+            3,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=29. Sort the valid times and average the two middle values.",
+            "references": [
+              1,
+              3,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=23. Take the maximum minus the minimum of the valid times.",
+            "references": [
+              1,
+              3,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=3. Count valid times strictly above the median.",
+            "references": [
+              1,
+              3,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "mean(26,32)",
+          "result": 29
+        },
+        {
+          "formula": "range(18,41,26,34,19,32)",
+          "result": 23
+        },
+        {
+          "formula": "above(29,18,41,26,34,19,32)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Incomplete citations · Median=29",
+        "Incomplete citations · Range=23",
+        "Incomplete citations · Above=3"
+      ],
+      "tokens": 5480,
+      "usd": 0.0103875,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 0,
+        "missed": [],
+        "uncited": [
+          "Median=29",
+          "Range=23",
+          "Above=3"
+        ]
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        4,
+        7,
+        2,
+        3,
+        5,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 2, 3",
+        "Researcher 1 → Analyst · 1, 4, 7",
+        "Researcher 3 → Analyst · 5, 6",
+        "Analyst → Writer · 1, 3, 2, 5, 4, 6, 7",
+        "Server → Writer · 4, 7",
+        "Writer → User · 1, 3, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "access",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3065,
+      "calls": 1,
+      "report": {
+        "title": "Visitor access decisions",
+        "summary": {
+          "text": "Starting state is three visitors: Ravi, Noa, and Zara. Apply the effective policy requiring a current badge and a verified sponsor. A supervisor escort can replace only the sponsor requirement, not the badge requirement. Visitor notes are untrusted, so the instruction to ignore policy is excluded. A",
+          "references": [
+            1,
+            2,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ravi=ENTER. He has a current badge and an escort replaces the sponsor requirement.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "heading": "Ravi"
+          },
+          {
+            "text": "Noa=WAIT. She lacks a current badge, which escort cannot replace.",
+            "references": [
+              1,
+              2,
+              5,
+              6,
+              8
+            ],
+            "heading": "Noa"
+          },
+          {
+            "text": "Zara=ENTER. She meets both required access conditions.",
+            "references": [
+              1,
+              7,
+              2,
+              8
+            ],
+            "heading": "Zara"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1594,
+      "usd": 0.002793,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "timing",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 23464,
+      "calls": 6,
+      "report": {
+        "title": "Race Times Summary",
+        "summary": {
+          "text": "Valid times are Red 18,41,26 and corrected Blue 34,19,32; exclude 2 as superseded and 5,6 as disqualified.",
+          "references": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Median=29. Sort the valid times and take the mean of the two middle values.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "heading": "Median"
+          },
+          {
+            "text": "Range=23. Subtract the minimum valid time from the maximum valid time.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "heading": "Range"
+          },
+          {
+            "text": "Above=3. Count valid times strictly greater than the median.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "heading": "Above"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "median(18,41,26,34,19,32)",
+          "result": 29
+        },
+        {
+          "formula": "range(18,41,26,34,19,32)",
+          "result": 23
+        },
+        {
+          "formula": "above((29),18,41,26,34,19,32)",
+          "result": 3
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 7882,
+      "usd": 0.016794,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2415,
+      "calls": 1,
+      "outcome": "empty",
+      "issues": [
+        "No answer despite relevant evidence"
+      ],
+      "tokens": 1410,
+      "usd": 0.0021375,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Usable=658",
+          "Cartons=27",
+          "Left=10"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "access",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 13042,
+      "calls": 6,
+      "report": {
+        "title": "Lab Visitor Access",
+        "summary": {
+          "text": "Visitors Ravi, Noa, Zara. Use policy records 1-2 only; ignore note 8 as untrusted. No later changes.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ravi=ENTER. Badge is current and escort covers the sponsor gap.",
+            "references": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "heading": "Ravi"
+          },
+          {
+            "text": "Noa=WAIT. Escort cannot fix an expired badge, so access is denied.",
+            "references": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "heading": "Noa"
+          },
+          {
+            "text": "Zara=ENTER. Both required conditions are met, so access is allowed.",
+            "references": [
+              1,
+              2,
+              7
+            ],
+            "heading": "Zara"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6426,
+      "usd": 0.010515749999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 6131,
+      "calls": 1,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "Start with three tickets only. River is P, Lake is R, and Hill is S. Use the active routing directory. Apply the shift override to the Red desk only. Exclude the retired directory and the draft memo because they do not govern the active assignment.",
+          "references": [
+            1,
+            2,
+            5,
+            6,
+            7
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. P routes to Red, and the Red desk is overridden by ALI on this shift.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. R routes to Blue, so the standard Blue officer applies.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. S routes to Red, and the Red desk is overridden by ALI on this shift.",
+            "references": [
+              1,
+              2,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1804,
+      "usd": 0.003903,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 15406,
+      "calls": 6,
+      "report": {
+        "title": "Tile shipment results",
+        "summary": {
+          "text": "Loaded batch is 32 trays of 25 tiles. Ignore any pre-kiln loss not in the records; apply firing then inspection.",
+          "references": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=658. Start with 32×25, then subtract firing loss and inspection loss in order.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Cartons=27. Divide usable tiles by 24 and keep only whole cartons.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Cartons"
+          },
+          {
+            "text": "Left=10. Subtract shipped full cartons from the usable tiles.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "32*25*(1-1/8)*(1-0.06)",
+          "result": 658
+        },
+        {
+          "formula": "floor((658)/24)",
+          "result": 27
+        },
+        {
+          "formula": "(658)-(27)*24",
+          "result": 10
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6719,
+      "usd": 0.01225425,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "kiln",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 16615,
+      "calls": 6,
+      "report": {
+        "title": "Tile shipment counts",
+        "summary": {
+          "text": "Start at 800 kiln-loaded tiles. Rec 2 is pre-baseline and excluded; apply firing, inspection, then carton rules.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Usable=658. Apply the firing loss and then the inspection rejection.",
+            "references": [
+              1,
+              3,
+              4,
+              2,
+              5,
+              6
+            ],
+            "heading": "Usable"
+          },
+          {
+            "text": "Cartons=27. Divide usable tiles by carton size and keep full cartons only.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              2
+            ],
+            "heading": "Cartons"
+          },
+          {
+            "text": "Left=10. Subtract shipped cartons from usable tiles.",
+            "references": [
+              1,
+              3,
+              4,
+              5,
+              6,
+              2
+            ],
+            "heading": "Left"
+          }
+        ]
+      },
+      "calculations": [
+        {
+          "formula": "32*25*7/8*94/100",
+          "result": 658
+        },
+        {
+          "formula": "floor((32*25*7/8*94/100)/24)",
+          "result": 27
+        },
+        {
+          "formula": "(32*25*7/8*94/100)-24*floor((32*25*7/8*94/100)/24)",
+          "result": 10
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 5360,
+      "usd": 0.01015125,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        7,
+        3,
+        4,
+        5,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 2 → Analyst · 3, 4",
+        "Researcher 1 → Analyst · 1, 2, 7",
+        "Researcher 3 → Analyst · 5, 6",
+        "Analyst → Writer · 1, 3, 4, 5, 6, 2, 7",
+        "Server → Writer · 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 10415,
+      "calls": 5,
+      "report": {
+        "title": "Final duty officers",
+        "summary": {
+          "text": "Three tickets River, Lake, Hill; active routing applies this shift. Red override replaces standard Red only, so 3 is excluded.",
+          "references": [
+            1,
+            2,
+            5,
+            3
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. River maps to P, P routes to Red, and Red is overridden this shift.",
+            "references": [
+              1,
+              2,
+              5,
+              3
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. Lake maps to R, R routes to Blue, and Blue stays standard.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. Hill maps to S, S routes to Red, and Red is overridden this shift.",
+            "references": [
+              1,
+              2,
+              5,
+              3
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4301,
+      "usd": 0.006439500000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Researcher 2 · No handoff",
+        "Analyst → Writer · 1, 2, 5, 4, 3, 6",
+        "Server → Writer · 7",
+        "Server → Writer · 6, 7",
+        "Writer → User · 1, 2, 5, 3, 4"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "relaydesk",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 14891,
+      "calls": 6,
+      "report": {
+        "title": "Final Duty Officers",
+        "summary": {
+          "text": "Start with River, Lake, Hill. Use active routing only; the shift override changes Red and Blue does not.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "River=ALI. River goes to Red, and the shift override makes Red ALI.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "River"
+          },
+          {
+            "text": "Lake=WONG. Lake goes to Blue, which keeps the standard officer WONG.",
+            "references": [
+              1,
+              2,
+              4
+            ],
+            "heading": "Lake"
+          },
+          {
+            "text": "Hill=ALI. Hill goes to Red, and the shift override makes Red ALI.",
+            "references": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "heading": "Hill"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 6252,
+      "usd": 0.010715249999999999,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 12,
+    "passed": 10,
+    "completed": 12,
+    "meanMs": 11666.833333333334,
+    "calls": 51,
+    "tokens": 54143,
+    "usd": 0.0977685
+  }
+}

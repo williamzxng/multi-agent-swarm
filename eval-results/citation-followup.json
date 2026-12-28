@@ -1,0 +1,715 @@
+{
+  "results": [
+    {
+      "id": "wards",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 5490,
+      "calls": 1,
+      "report": {
+        "title": "Final on-call role assignment",
+        "summary": {
+          "text": "Only ASA, BEA, and CAL are available; role qualifications and the no-double-assignment rule, plus the final dispatch requirement, force a unique roster.",
+          "references": [
+            1,
+            4,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Driver=CAL. ASA is qualified to drive, but ASA must be the medic and no one may hold two roles, so the driver must be the remaining qualified candidate.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "heading": "Driver"
+          },
+          {
+            "text": "Medic=ASA. BEA must dispatch and roles cannot be duplicated, so among the medic-qualified people only ASA remains available for medic.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "heading": "Medic"
+          },
+          {
+            "text": "Dispatch=BEA. BEA is explicitly required to dispatch, and the no-double-assignment rule prevents any other role conflict.",
+            "references": [
+              1,
+              4,
+              8
+            ],
+            "heading": "Dispatch"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1906,
+      "usd": 0.0043395,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "wards",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 9741,
+      "calls": 3,
+      "report": {
+        "title": "Final on-call roles",
+        "summary": {
+          "text": "The final roster fixes BEA to Dispatch, only ASA/BEA and ASA/CAL are qualified for the other roles, and no one may hold two roles.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Driver=CAL. BEA is already Dispatch and roles must be distinct, so the remaining qualified driver is CAL.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "heading": "Driver"
+          },
+          {
+            "text": "Medic=ASA. BEA is already Dispatch, and among the qualified medics that leaves ASA.",
+            "references": [
+              1,
+              3,
+              4,
+              8,
+              2
+            ],
+            "heading": "Medic"
+          },
+          {
+            "text": "Dispatch=BEA. BEA is assigned Dispatch by the final roster rule.",
+            "references": [
+              1,
+              4,
+              8,
+              2,
+              3
+            ],
+            "heading": "Dispatch"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4101,
+      "usd": 0.009207,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        5,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 7, 8",
+        "Researcher 2 → Analyst · 5, 6",
+        "Analyst → Writer · 1, 2, 3, 4, 8, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 8"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "wards",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9797,
+      "calls": 3,
+      "report": {
+        "title": "On-call role assignment",
+        "summary": {
+          "text": "Using the final constraints only: the available people are ASA, BEA, and CAL; only ASA and CAL qualify as drivers; only ASA and BEA qualify as medics; BEA must dispatch; and no one may hold two roles.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Driver=CAL. CAL is the only remaining qualified person for Driver once BEA is fixed to Dispatch and ASA is needed for Medic.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "heading": "Driver"
+          },
+          {
+            "text": "Medic=ASA. ASA is the only medic-qualified person left after BEA is assigned to Dispatch and roles must be distinct.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "heading": "Medic"
+          },
+          {
+            "text": "Dispatch=BEA. BEA is explicitly required to Dispatch under the final roster.",
+            "references": [
+              1,
+              4,
+              8,
+              2,
+              3
+            ],
+            "heading": "Dispatch"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4247,
+      "usd": 0.00879525,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "masters",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 6552,
+      "calls": 3,
+      "report": {
+        "title": "Latest approved master by region",
+        "summary": {
+          "text": "Use the release sequence ASH→BIRCH→CEDAR→ELM and the regional approval limits to select the latest approved master each region may screen.",
+          "references": [
+            1
+          ]
+        },
+        "sections": [
+          {
+            "text": "East=BIRCH. Follow the sequence, keep only masters approved in East, and choose the latest remaining option.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=CEDAR. Follow the sequence, keep only masters approved in West, and choose the latest remaining option.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "South=ASH. Follow the sequence, apply the South approval limits, ignore the nonbinding recommendation, and choose the latest approved option.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              3
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3767,
+      "usd": 0.0076665,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 1, 2, 3, 4, 5, 6",
+        "Researcher 2 → Analyst · 7",
+        "Analyst → Writer · 1, 2, 3, 4, 5, 6, 7",
+        "Writer → User · 1, 2, 3, 4, 5, 6"
+      ],
+      "retries": 0
+    },
+    {
+      "id": "masters",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 2807,
+      "calls": 1,
+      "report": {
+        "title": "Latest approved master by region",
+        "summary": {
+          "text": "Use the release sequence and each region’s approval limits to select the latest approved master each region may screen.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sections": [
+          {
+            "text": "East=BIRCH. Latest in the release order among masters approved in East is BIRCH.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=CEDAR. Latest in the release order among masters approved in West is CEDAR.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "South=ASH. Only ASH is approved for South, so it is the latest available there.",
+            "references": [
+              1,
+              2,
+              4,
+              5,
+              3
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1688,
+      "usd": 0.00337725,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "poster",
+      "system": "single",
+      "model": "gpt-5.4-mini",
+      "ms": 3705,
+      "calls": 1,
+      "report": {
+        "title": "Lowest-cost eligible designs",
+        "summary": {
+          "text": "The candidate designs are PEAR, MELON, and PLUM; each brief selects the cheapest design that satisfies all stated requirements.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=PEAR. PEAR is eligible because it supports print and animation, while MELON is ineligible because it cannot print; PLUM is more expensive, so PEAR is the lowest cost choice.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=PLUM. Only PLUM meets both print and audio; PEAR lacks audio and MELON lacks print, so PLUM is the cheapest eligible design.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=MELON. MELON and PLUM both meet animation with audio, but MELON costs less, so MELON is selected.",
+            "references": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1788,
+      "usd": 0.003756,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "masters",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 8652,
+      "calls": 3,
+      "report": {
+        "title": "Latest approved master by region",
+        "summary": {
+          "text": "Use the release order ASH→BIRCH→CEDAR→ELM and the regional approval limits to choose the latest approved master each region may screen.",
+          "references": [
+            1,
+            2
+          ]
+        },
+        "sections": [
+          {
+            "text": "East=BIRCH. Compare the East-approved masters in release order and take the latest allowed one.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=CEDAR. Compare the West-approved masters in release order and take the latest allowed one.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "South=ASH. Exclude BIRCH, CEDAR, and ELM from South, then take the latest remaining approved master.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              4
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4602,
+      "usd": 0.0103365,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "poster",
+      "system": "reviewed",
+      "model": "gpt-5.4-mini",
+      "ms": 9974,
+      "calls": 3,
+      "report": {
+        "title": "Lowest-cost design by brief",
+        "summary": {
+          "text": "Evaluate Alpha, Beta, and Gamma using only records 1-6; ignore the withdrawn fourth design and the obsolete MELON mockup note because they do not change the eligible choice set.",
+          "references": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=PEAR. PEAR is eligible for print and animation and costs less than PLUM; MELON is excluded because it cannot print.",
+            "references": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=PLUM. PLUM is the only eligible design because PEAR has no audio and MELON cannot print.",
+            "references": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=MELON. MELON is eligible for animation and audio and costs less than PLUM.",
+            "references": [
+              2,
+              3,
+              6,
+              1,
+              4,
+              5
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 4646,
+      "usd": 0.010407,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "review": {
+        "rounds": 1,
+        "disputed": false,
+        "initial": {
+          "total": 3,
+          "correct": 3,
+          "cited": 3,
+          "missed": [],
+          "uncited": []
+        },
+        "objections": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "poster",
+      "system": "swarm",
+      "model": "gpt-5.4-mini",
+      "ms": 7341,
+      "calls": 3,
+      "report": {
+        "title": "Lowest-Cost Eligible Designs",
+        "summary": {
+          "text": "Use only active design records: PEAR, MELON, and PLUM are eligible candidates; the withdrawn fourth design is excluded and the earlier MELON print mockup is not an approved design record.",
+          "references": [
+            1,
+            2,
+            3,
+            7,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Alpha=PEAR. Check eligible active designs for print and animation, then pick the cheaper qualifying option.",
+            "references": [
+              1,
+              3,
+              4,
+              2,
+              7,
+              8
+            ],
+            "heading": "Alpha"
+          },
+          {
+            "text": "Beta=PLUM. Check eligible active designs for print and audio, then pick the cheaper qualifying option.",
+            "references": [
+              2,
+              3,
+              5,
+              1,
+              7,
+              8
+            ],
+            "heading": "Beta"
+          },
+          {
+            "text": "Gamma=MELON. Check eligible active designs for animation and audio, then pick the cheaper qualifying option.",
+            "references": [
+              2,
+              3,
+              6,
+              1,
+              7,
+              8
+            ],
+            "heading": "Gamma"
+          }
+        ]
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3916,
+      "usd": 0.008108250000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "route": "analysis",
+      "assigned": [
+        4,
+        1,
+        2,
+        3,
+        7,
+        8,
+        5,
+        6
+      ],
+      "delegation": true,
+      "collaboration": true,
+      "messages": [
+        "Researcher 1 → Analyst · 4, 1, 2, 3, 7, 8",
+        "Researcher 2 → Analyst · 5",
+        "Researcher 3 → Analyst · 6",
+        "Analyst → Writer · 1, 3, 4, 2, 5, 6, 7, 8",
+        "Writer → User · 1, 2, 3, 7, 8, 4, 5, 6"
+      ],
+      "retries": 0
+    }
+  ],
+  "total": {
+    "count": 9,
+    "passed": 9,
+    "completed": 9,
+    "meanMs": 7117.666666666667,
+    "calls": 21,
+    "tokens": 30661,
+    "usd": 0.06599325
+  }
+}

@@ -1,0 +1,3663 @@
+{
+  "results": [
+    {
+      "id": "div-tickets",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3722,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Atrium — 1954 · Garden — 1887",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Atrium=1954. Use the ticket sales and price to get gross receipts, subtract the refunded tickets at the same price, then subtract the flat expense.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Atrium"
+          },
+          {
+            "text": "Garden=1887. Multiply the tickets sold by the ticket cost, subtract the refunded tickets at the same cost, then subtract the flat expense.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Garden"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 3721
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 2645
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(125*17)-(5*17)-153",
+          "result": 1887
+        },
+        {
+          "formula": "(93-7)*24-110",
+          "result": 1954
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1370,
+      "usd": 0.0022162500000000003,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-freight",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2273,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "East — 8 · West — 10 · South — 9",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "East=8. Multiply bins by parcels per bin, subtract cancellations, then divide by vans per truck and round up.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=10. Multiply bins by parcels per bin, subtract cancellations, then divide by van capacity and round up.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "West"
+          },
+          {
+            "text": "South=9. Multiply the bins by parcels per bin, subtract cancelled parcels, then round up after dividing by parcels per van.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "South"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1669
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2272
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1259
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "ceil((19*18-9)/39)",
+          "result": 9
+        },
+        {
+          "formula": "ceil((16*23-17)/44)",
+          "result": 8
+        },
+        {
+          "formula": "ceil((12*31-5)/40)",
+          "result": 10
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2006,
+      "usd": 0.00318825,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-bakery",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2578,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Rye — 14 · Wheat — 28 · Oat — 37 · Corn — 15",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Rye=14. Multiply trays by loaves per tray, subtract the rejected loaves, then divide by loaves per box and keep only complete boxes.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Rye"
+          },
+          {
+            "text": "Wheat=28. Multiply trays by loaves per tray, subtract rejected loaves, then divide by loaves per box and keep only whole boxes.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Wheat"
+          },
+          {
+            "text": "Oat=37. Multiply trays by loaves per tray, subtract rejected loaves, then divide by loaves per box and take the whole number of complete boxes.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Oat"
+          },
+          {
+            "text": "Corn=15. Multiply trays by loaves per tray, subtract rejected loaves, then divide by loaves per box and keep only full boxes.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Corn"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2433
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 2190
+        },
+        {
+          "name": "Writer",
+          "startMs": 5,
+          "endMs": 1316
+        },
+        {
+          "name": "Writer",
+          "startMs": 6,
+          "endMs": 2577
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "floor((18*24-16)/11)",
+          "result": 37
+        },
+        {
+          "formula": "floor((16*28-27)/15)",
+          "result": 28
+        },
+        {
+          "formula": "floor((11*17-14)/12)",
+          "result": 14
+        },
+        {
+          "formula": "floor((13*19-25)/14)",
+          "result": 15
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2967,
+      "usd": 0.0055102499999999995,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-mix",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2683,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Dusk — 50 · Dawn — 65",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Dusk=50. Divide the frame count across the workers, round up to cover the last partial batch, multiply by the per-frame time, then add setup once.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Dusk"
+          },
+          {
+            "text": "Dawn=65. Add setup once, then split the frames across the workers and round up to complete batches.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Dawn"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2451
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2682
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(ceil(103/8)*3)+11",
+          "result": 50
+        },
+        {
+          "formula": "ceil(92/7)*4+9",
+          "result": 65
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1658,
+      "usd": 0.00346725,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-quilt",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2997,
+      "calls": 3,
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2379
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2586
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 2997
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "branchErrors": [
+        "Writer 1 · The formula did not produce a single finite result.",
+        "Writer 2 · The formula did not produce a single finite result.",
+        "Writer 3 · The formula did not produce a single finite result."
+      ],
+      "outcome": "error",
+      "issues": [
+        "Writer · No group returned a valid answer."
+      ],
+      "tokens": 2456,
+      "usd": 0.0051795,
+      "fields": {
+        "total": 3,
+        "correct": 0,
+        "cited": 0,
+        "missed": [
+          "Linen=11",
+          "Wool=11",
+          "Silk=32"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-circuit",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 1607,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Fern — 2757 · Rose — 2615 · Elm — 4272 · Yew — 2742",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Fern=2757. Multiply the circuit length by the laps, then add the outbound and return paths outside the circuit.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Fern"
+          },
+          {
+            "text": "Rose=2615. Multiply the circuit length by the completed laps, then add the outbound approach and the return path outside the circuit.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Rose"
+          },
+          {
+            "text": "Elm=4272. Multiply the circuit length by the number of laps, then add the outbound approach path and the return path.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Elm"
+          },
+          {
+            "text": "Yew=2742. Multiply the circuit length by the completed laps, then add the outbound approach path and the return path outside the circuit.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Yew"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1368
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1402
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1606
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1448
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "6*430+87+90",
+          "result": 2757
+        },
+        {
+          "formula": "12*210+44+51",
+          "result": 2615
+        },
+        {
+          "formula": "9*280+99+123",
+          "result": 2742
+        },
+        {
+          "formula": "560*7+172+180",
+          "result": 4272
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2661,
+      "usd": 0.00410325,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-rental",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2658,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Juniper — 394 · Thyme — 163",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Juniper=394. Subtract the damage cost and late fees from the deposit.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Juniper"
+          },
+          {
+            "text": "Thyme=163. Subtract the damage cost and the late fees from the deposit, using the late fee per day times the number of late days.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Thyme"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2658
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1776
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "265-42-5*12",
+          "result": 163
+        },
+        {
+          "formula": "480-35-(3*17)",
+          "result": 394
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1484,
+      "usd": 0.0027105000000000002,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-cafe",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3365,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Ivy — 265 · Bean — 217 · Fig — 139",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Ivy=265. Start with the float, add cash sales, then subtract cash bills and the bank deposit.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Ivy"
+          },
+          {
+            "text": "Bean=217. Start with the float, add cash sales, then subtract cash bills and the amount moved to the bank.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Bean"
+          },
+          {
+            "text": "Fig=139. Start with the float, add cash sales, then subtract cash bills and the bank deposit.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Fig"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1713
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2218
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 3364
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "145+788-167-501",
+          "result": 265
+        },
+        {
+          "formula": "235+472-162-328",
+          "result": 217
+        },
+        {
+          "formula": "122+485-113-355",
+          "result": 139
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2002,
+      "usd": 0.0031139999999999996,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-band",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3795,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Moss — 212 · Brass — 125 · Neon — 160 · Mint — 180",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Moss=212. Subtract the venue fee and travel cost from the booking amount, then split the remainder equally among the musicians.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Moss"
+          },
+          {
+            "text": "Brass=125. Subtract the venue fee and travel cost from the booking paid, then split the remaining credits equally among the musicians.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Brass"
+          },
+          {
+            "text": "Neon=160. Subtract the venue fee and travel cost from booking, then divide by the number of musicians.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Neon"
+          },
+          {
+            "text": "Mint=180. Subtract the venue fee and travel cost from the booking payment, then split the remainder equally among the musicians.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Mint"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2693
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 3795
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 2210
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1692
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(885-95-70)/4",
+          "result": 180
+        },
+        {
+          "formula": "(1350-135-95)/7",
+          "result": 160
+        },
+        {
+          "formula": "(1250-110-80)/5",
+          "result": 212
+        },
+        {
+          "formula": "(940-105-85)/6",
+          "result": 125
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2896,
+      "usd": 0.0051645,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-weave",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 1720,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Kite — 10 · Lark — 15",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Kite=10. Convert metres to centimetres, subtract the trim loss, add the scarf length and hem allowance, then divide and round down to whole scarves.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Kite"
+          },
+          {
+            "text": "Lark=15. Convert the woven length to centimetres, subtract the trimmed defects, then divide by the fabric needed for one scarf including hems and round down to whole scarves.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Lark"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1193
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1719
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "floor((19*100-70)/(160+15))",
+          "result": 10
+        },
+        {
+          "formula": "floor((27*100-110)/(145+25))",
+          "result": 15
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1379,
+      "usd": 0.00218175,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-sport",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3566,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Joy — 152 · Nell — 157 · Kim — 156",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Joy=152. Use the higher qualifying attempt, add the final round, and deduct the penalty.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Joy"
+          },
+          {
+            "text": "Nell=157. Take the higher qualifying attempt, add the final round, then deduct the penalty.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Nell"
+          },
+          {
+            "text": "Kim=156. Take the better qualifying attempt, add the final round score, then subtract the penalty.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Kim"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3566
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1863
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1209
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "max(62,69)+94-7",
+          "result": 156
+        },
+        {
+          "formula": "max(89,75)+79-11",
+          "result": 157
+        },
+        {
+          "formula": "(max(68,74)+82)-4",
+          "result": 152
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2287,
+      "usd": 0.004374,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-orchard",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2428,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Orange — 13552 · Lemon — 7619 · Lime — 8742 · Pear — 9683",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Orange=13552. Multiply baskets by fruits per basket, subtract the damaged fruit, then multiply the remaining fruit by the juice per good fruit.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Orange"
+          },
+          {
+            "text": "Lemon=7619. Multiply baskets by fruits per basket to get total fruits, subtract damaged fruit, then multiply the good fruit count by juice per fruit.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Lemon"
+          },
+          {
+            "text": "Lime=8742. Multiply baskets by fruits per basket, subtract the damaged fruits, then multiply the remaining fruits by the juice per good fruit.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Lime"
+          },
+          {
+            "text": "Pear=9683. Multiply baskets by fruits per basket, subtract damaged fruit, then multiply the good fruit count by juice per fruit.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Pear"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1946
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2428
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1653
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1810
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(15*21-33)*31",
+          "result": 8742
+        },
+        {
+          "formula": "(17*26-21)*23",
+          "result": 9683
+        },
+        {
+          "formula": "(21*25-41)*28",
+          "result": 13552
+        },
+        {
+          "formula": "(13*32-15)*19",
+          "result": 7619
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2758,
+      "usd": 0.004536,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-water",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2900,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Birch — 22000 · Maple — 34000",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Birch=22000. Subtract the opening reading and the overcount from the closing reading, then convert cubic metres to litres.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Birch"
+          },
+          {
+            "text": "Maple=34000. Subtract the meter overcount from the closed reading minus the opened reading, then convert cubic metres to litres.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Maple"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1828
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2899
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(145-120-3)*1000",
+          "result": 22000
+        },
+        {
+          "formula": "((319-281)-4)*1000",
+          "result": 34000
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1593,
+      "usd": 0.0031335,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-edit",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2108,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Echo — 1852 · Signal — 715 · Wave — 1380",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Echo=1852. Convert the raw minutes to seconds, then add the extra seconds and apply the cut and the added audio.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Echo"
+          },
+          {
+            "text": "Signal=715. Convert the raw minutes to seconds, then add the extra seconds, subtract the cut, and add the new audio.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Signal"
+          },
+          {
+            "text": "Wave=1380. Convert the raw whole minutes to seconds, then add the extra seconds, subtract the cut, and add the new audio.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Wave"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2107
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2033
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1844
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(24*60+53-145+32)",
+          "result": 1380
+        },
+        {
+          "formula": "14*60+35-208+48",
+          "result": 715
+        },
+        {
+          "formula": "32*60+17-106+21",
+          "result": 1852
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2045,
+      "usd": 0.00338625,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-cache",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2498,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Atlas — 1264 · Hermes — 1684 · Apollo — 2990 · Iris — 2906",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Atlas=1264. Subtract the cached files from the requested files to get the downloads, multiply by the megabytes per file, then subtract that from the initial quota.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Atlas"
+          },
+          {
+            "text": "Hermes=1684. Subtract the cached files from the requested files to get the number that need downloading, multiply by the file size, then subtract that from the initial quota.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Hermes"
+          },
+          {
+            "text": "Apollo=2990. Subtract the downloaded file total from the initial quota; cached files do not use quota.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Apollo"
+          },
+          {
+            "text": "Iris=2906. Subtract the cached files from the requested files to get the number that need downloading, then multiply by the file size and subtract that from the initial quota. Cached files still count toward the file count but use no quota.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Iris"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2497
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1893
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2175
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2105
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "4700-(73-15)*52",
+          "result": 1684
+        },
+        {
+          "formula": "5300-(57-19)*63",
+          "result": 2906
+        },
+        {
+          "formula": "9100-(89-24)*94",
+          "result": 2990
+        },
+        {
+          "formula": "2800-(45-13)*48",
+          "result": 1264
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2837,
+      "usd": 0.0047715,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-proof",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3846,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Saga — 6766 · Fable — 8127",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Saga=6766. Start with the original count, subtract the removed words, then add the corrected addition instead of the provisional one.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Saga"
+          },
+          {
+            "text": "Fable=8127. Start with the original count, subtract the removed words, then replace the provisional addition with the corrected addition.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Fable"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3845
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2659
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "8430-905+(710-108)",
+          "result": 8127
+        },
+        {
+          "formula": "(7150-859)+(540-65)",
+          "result": 6766
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1544,
+      "usd": 0.0029767500000000002,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-deals",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3634,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Arch — 496 · Bend — 1508 · Loop — 885",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Arch=496. Apply the discount to the materials, then add the unchanged service fee.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Arch"
+          },
+          {
+            "text": "Bend=1508. For Bend, I multiplied the material units by the unit rate, applied the discount to materials only, then added the unchanged service fee.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Bend"
+          },
+          {
+            "text": "Loop=885. Multiply the material units by the unit price, apply the materials-only discount, then add the unchanged service fee.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Loop"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3633
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1971
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2044
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "24*75*(100-20)/100+68",
+          "result": 1508
+        },
+        {
+          "formula": "14*80*(100-25)/100+45",
+          "result": 885
+        },
+        {
+          "formula": "12*45*(100-15)/100+37",
+          "result": 496
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2144,
+      "usd": 0.0037305000000000003,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-summit",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2775,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "North — 4971 · South — 4665 · East — 4861 · West — 4479",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "North=4971. Multiply adult admissions by the adult rate and student admissions by the student rate, then add the two amounts.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "North"
+          },
+          {
+            "text": "South=4665. Multiply adult admissions by the adult credit rate and student admissions by the student credit rate, then add the two revenue amounts.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "South"
+          },
+          {
+            "text": "East=4861. Multiply adult admissions by the adult rate, multiply student admissions by the student rate, then add the two revenues together.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "East"
+          },
+          {
+            "text": "West=4479. Multiply adult admissions by adult credits and student admissions by student credits, then add the two revenues.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "West"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2775
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1795
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1764
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1414
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "92*39+81*11",
+          "result": 4479
+        },
+        {
+          "formula": "(83*47)+(64*15)",
+          "result": 4861
+        },
+        {
+          "formula": "75*52+45*17",
+          "result": 4665
+        },
+        {
+          "formula": "117*35+73*12",
+          "result": 4971
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2766,
+      "usd": 0.004722,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-membership",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 1853,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Cobalt — 302 · Indigo — 167",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Cobalt=302. Start from the opening membership, add the new members, subtract the resignations, and add back the reversals because those members returned after being removed.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Cobalt"
+          },
+          {
+            "text": "Indigo=167. Start with the opening membership, add new members, subtract resignations, then add back the resignations that were reversed.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Indigo"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1194
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1853
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "283+47-36+8",
+          "result": 302
+        },
+        {
+          "formula": "166+27-32+6",
+          "result": 167
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1368,
+      "usd": 0.00218475,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-parcel",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3477,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Amber — 152 · Jade — 154 · Onyx — 140",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=152. Subtract the first shift from what was waiting, then subtract the second shift after removing the reprocessed duplicates; that leaves the parcels still waiting.[1][4][7][10]",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Jade=154. Subtract the unique parcels handled across both shifts from the starting waiting total, counting the repeated shift-two parcels only once.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Jade"
+          },
+          {
+            "text": "Onyx=140. Subtract the first shift, subtract the second shift, then add back the duplicated items so they are only counted once.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Onyx"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3477
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1971
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2752
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "712-336-249+27",
+          "result": 154
+        },
+        {
+          "formula": "396-161-143+48",
+          "result": 140
+        },
+        {
+          "formula": "520-216-187+35",
+          "result": 152
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2437,
+      "usd": 0.004899000000000001,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-gate",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 1985,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Blue — YES · Gold — NO · Pink — NO · Teal — YES",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Blue=YES. Add the equipment width and both required clearances, then compare that total to the gate width.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Blue"
+          },
+          {
+            "text": "Gold=NO. Compare the equipment width plus the required left and right clearances against the gate width.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Gold"
+          },
+          {
+            "text": "Pink=NO. Add the equipment width and both required clearances, then compare that total with the gate width to see whether it fits.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Pink"
+          },
+          {
+            "text": "Teal=YES. Add the equipment width and both clearances, then compare that total with the gate width to see whether it fits.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Teal"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1984
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1317
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1698
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1877
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2747,
+      "usd": 0.00435525,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-bid",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 2889,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Pine — NO · Reed — YES",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pine=NO. I checked the cost against the ceiling and the warranty against the minimum, then returned YES only if both conditions were met.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Pine"
+          },
+          {
+            "text": "Reed=YES. I checked the quote against the cost ceiling and the warranty offered against the minimum warranty. Both conditions are met, so the supplier is eligible.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Reed"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2888
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2679
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1594,
+      "usd": 0.0031455,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-vessel",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 1777,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Aqua — 541 · Bloom — 398 · Clay — 406",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Aqua=541. Add the added amount to the initial amount, cap it at the tank capacity to discard any overflow, then subtract the drained amount.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Aqua"
+          },
+          {
+            "text": "Bloom=398. Start with the initial amount, add the topping-up amount, cap it at the tank capacity if needed, then subtract the drained amount.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Bloom"
+          },
+          {
+            "text": "Clay=406. Start with the initial amount, add the litres added, cap it at the tank capacity to remove any overflow, then subtract the litres drained at the end.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Clay"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1776
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1408
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1335
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "min(389+171,500)-94",
+          "result": 406
+        },
+        {
+          "formula": "min(320+145,510)-67",
+          "result": 398
+        },
+        {
+          "formula": "min(490+180,600)-59",
+          "result": 541
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2049,
+      "usd": 0.00333675,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-ink",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2868,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Gold — 6 · Leaf — 8 · Sky — 5 · Rain — 6",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Gold=6. Multiply the posters by ink per poster to get total ink needed, subtract the loose ink remaining, then divide by cartridge size and round up to a whole cartridge.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Gold"
+          },
+          {
+            "text": "Leaf=8. Multiply posters by ink per poster to get total ink needed, subtract the loose ink remaining, then divide by cartridge size and round up to cover the job.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Leaf"
+          },
+          {
+            "text": "Sky=5. Multiply posters by ink per poster, subtract the loose ink remaining, then divide by cartridge size and round up. [3][7][11][15]",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Sky"
+          },
+          {
+            "text": "Rain=6. Multiply the number of posters by ink per poster, subtract the loose ink already available, then divide by cartridge size and round up to cover the whole job.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Rain"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1423
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2163
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2867
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2572
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "ceil((91*9-31)/140)",
+          "result": 6
+        },
+        {
+          "formula": "ceil((183*6-108)/135)",
+          "result": 8
+        },
+        {
+          "formula": "ceil((242*4-83)/170)",
+          "result": 6
+        },
+        {
+          "formula": "ceil((129*5-55)/120)",
+          "result": 5
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3032,
+      "usd": 0.0056489999999999995,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-bridge",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2252,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Topaz — GREEN · Pearl — RED",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Topaz=GREEN. Compare each Topaz reading with its matching local maximum and mark GREEN only when both are at or below their limits.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Topaz"
+          },
+          {
+            "text": "Pearl=RED. Compare each reading to its matching local maximum, then return GREEN only if both are at or below their limits; otherwise return RED.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Pearl"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2251
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1947
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1474,
+      "usd": 0.00257175,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-tester",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2857,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Delta — PASS · Kappa — FAIL · Sigma — FAIL",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Delta=PASS. Add the signed adjustment to the raw reading, then compare the corrected value with the stated lower and upper limits using the inclusive range.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Delta"
+          },
+          {
+            "text": "Kappa=FAIL. Add the adjustment to the raw reading, then check whether the corrected value falls within the inclusive lower and upper limits.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Kappa"
+          },
+          {
+            "text": "Sigma=FAIL. Add the adjustment to the raw reading, then compare the corrected value to the lower and upper limits, inclusive.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Sigma"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2002
+        },
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2026
+        },
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2857
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 3,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2359,
+      "usd": 0.00468675,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-archive",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2760,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Pearl — 78 · Opal — 75 · Coral — 93 · Jasper — 100",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Pearl=78. Multiply the number of files by the file size to get total megabytes, divide by the link speed to get transfer seconds, round that transfer part up, then add the preparation time.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Pearl"
+          },
+          {
+            "text": "Opal=75. Multiply the file count by the file size to get total MB, divide by the link speed to get transfer seconds, round that transfer time up, then add the one-off preparation time.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Opal"
+          },
+          {
+            "text": "Coral=93. Multiply the file count by the file size, divide by the link speed, round the transfer time up, then add the preparation time.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Coral"
+          },
+          {
+            "text": "Jasper=100. Multiply the file count by the file size to get total MB, divide by the link speed to get transfer seconds, round those transfer seconds up, then add the preparation time.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Jasper"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2051
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1893
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2760
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 1949
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "ceil((69*14)/19)+24",
+          "result": 75
+        },
+        {
+          "formula": "ceil(57*21/18)+33",
+          "result": 100
+        },
+        {
+          "formula": "ceil(43*36/25)+16",
+          "result": 78
+        },
+        {
+          "formula": "ceil(88*19/33)+42",
+          "result": 93
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3076,
+      "usd": 0.00582825,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-pumps",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2167,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Mica — 741 · Quartz — 657",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Mica=741. Subtract the pause from the first phase, add the second phase, then multiply the combined pumping time by the shared rate.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Mica"
+          },
+          {
+            "text": "Quartz=657. Subtract the pause from the first phase, add the second phase time, then multiply by the pump rate.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Quartz"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2166
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1729
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(48-11+36)*9",
+          "result": 657
+        },
+        {
+          "formula": "(42-8+23)*13",
+          "result": 741
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1512,
+      "usd": 0.00277275,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-studio",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 3269,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Glade — 9 · Stream — 8 · Grove — 5",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Glade=9. Add the booked time and extra minutes, subtract downtime and the free allowance, then round up to the next full hour.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Glade"
+          },
+          {
+            "text": "Stream=8. Add the booked time to the extra minutes, subtract downtime and the free allowance, convert the remaining minutes to hours, then round up to the next whole hour.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Stream"
+          },
+          {
+            "text": "Grove=5. Convert the booked time to minutes, subtract downtime and the free allowance, then round up to the next full hour.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Grove"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 3268
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2245
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2026
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "ceil((6*60+32-42-55)/60)",
+          "result": 5
+        },
+        {
+          "formula": "ceil(7+(51-19-28)/60)",
+          "result": 8
+        },
+        {
+          "formula": "ceil((9*60+14-42-17)/60)",
+          "result": 9
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2370,
+      "usd": 0.00465375,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-repair",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 3371,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Red — OK · Cyan — LATE · Purple — LATE · Orange — OK",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Red=OK. Subtract the paused time from the elapsed time between opening and completion, then compare the active duration with the deadline; exactly meeting the deadline is OK.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Red"
+          },
+          {
+            "text": "Cyan=LATE. I subtracted the paused time from the time between opening and completion, then compared the active time to the maximum allowed active duration. The active time is longer than the limit, so this group is late.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Cyan"
+          },
+          {
+            "text": "Purple=LATE. Subtract the paused time from the elapsed time between opening and completion, then compare the active time to the allowed maximum. If it is over the limit, it is LATE; if it meets the limit exactly or is under it, it is OK.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Purple"
+          },
+          {
+            "text": "Orange=OK. I compared the active time from opening to completion after removing the paused time against the maximum allowed active duration.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Orange"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2130
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 3370
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2234
+        },
+        {
+          "name": "Writer",
+          "startMs": 10,
+          "endMs": 2152
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3145,
+      "usd": 0.006104999999999999,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-prints",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2327,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Reef — 302 · Tide — 251",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Reef=302. Multiply sheets by prints per sheet, subtract the complimentary prints, charge the remaining prints, then add shipping.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Reef"
+          },
+          {
+            "text": "Tide=251. Multiply the sheets by the prints per sheet to get all prints, subtract the complimentary prints, charge the rest at the paid-print rate, then add shipping.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Tide"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2326
+        },
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2032
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 2,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "(16*9-24)*2+11",
+          "result": 251
+        },
+        {
+          "formula": "(18*6-12)*3+14",
+          "result": 302
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 1542,
+      "usd": 0.0028365,
+      "fields": {
+        "total": 2,
+        "correct": 2,
+        "cited": 2,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-sales",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 2490,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Plum — 154 · Peach — 126 · Apple — 181",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Plum=154. Reconcile opening stock with deliveries, then subtract discarded stock and closing stock to find items sold.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Plum"
+          },
+          {
+            "text": "Peach=126. Peach sold items are found by reconciling the opening count with deliveries, discarded stock, and the closing count: start with opening, add delivered, subtract discarded, then subtract closing.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Peach"
+          },
+          {
+            "text": "Apple=181. Add the opening count and deliveries, subtract discarded stock, then subtract the closing count to get items sold.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Apple"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 2009
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1759
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2490
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "(162+43-17-62)",
+          "result": 126
+        },
+        {
+          "formula": "(136+55-8-29)",
+          "result": 154
+        },
+        {
+          "formula": "(240+89-26)-122",
+          "result": 181
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2179,
+      "usd": 0.003888,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-sales2",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 2103,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Aster — YES · Clover — NO · Dahlia — YES · Poppy — NO",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Aster=YES. Subtract refunds from awarded points, add the bonus, then compare the result with the target.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Aster"
+          },
+          {
+            "text": "Clover=NO. Subtract refunds from awarded points, add the bonus, then compare the result to the target for Clover.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Clover"
+          },
+          {
+            "text": "Dahlia=YES. Subtract refunds from awarded points, add the bonus, then compare the result with the target.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Dahlia"
+          },
+          {
+            "text": "Poppy=NO. Start with the awarded points, subtract refunds, then add the bonus, and compare the result with the target.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Poppy"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1385
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1901
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2102
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 1490
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2818,
+      "usd": 0.00456225,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-passes",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 1990,
+      "calls": 2,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Oslo — CASH · Lima — CASH",
+          "references": [
+            1,
+            3,
+            5,
+            7,
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "sections": [
+          {
+            "text": "Oslo=CASH. Compare the total cash fares with the day pass price plus the activation fee, then choose the cheaper option.",
+            "references": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "heading": "Oslo"
+          },
+          {
+            "text": "Lima=CASH. Compare the cash cost for all trips with the pass cost after activation; the pass is cheaper.",
+            "references": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "heading": "Lima"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 1989
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 1961
+        }
+      ],
+      "outcome": "report",
+      "issues": [
+        "Missing, conflicting or incorrect · Lima=PASS"
+      ],
+      "tokens": 1506,
+      "usd": 0.002817,
+      "fields": {
+        "total": 2,
+        "correct": 1,
+        "cited": 1,
+        "missed": [
+          "Lima=PASS"
+        ],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-prize",
+      "system": "parallel",
+      "model": "gpt-5.4-mini",
+      "ms": 2289,
+      "calls": 3,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Leo — YES · Ana — NO · Uma — YES",
+          "references": [
+            1,
+            4,
+            7,
+            10,
+            2,
+            5,
+            8,
+            11,
+            3,
+            6,
+            9,
+            12
+          ]
+        },
+        "sections": [
+          {
+            "text": "Leo=YES. Add the two scores, subtract the penalty, then compare the result with the local threshold to decide YES or NO.",
+            "references": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "heading": "Leo"
+          },
+          {
+            "text": "Ana=NO. I added the two scores, subtracted the penalty, and compared the result with the threshold.",
+            "references": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "heading": "Ana"
+          },
+          {
+            "text": "Uma=YES. Add the two scores, subtract the penalty, and compare the result with the threshold.",
+            "references": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "heading": "Uma"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 0,
+          "endMs": 1768
+        },
+        {
+          "name": "Writer",
+          "startMs": 2,
+          "endMs": 2177
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2288
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 2173,
+      "usd": 0.0038385,
+      "fields": {
+        "total": 3,
+        "correct": 3,
+        "cited": 3,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    },
+    {
+      "id": "div-brew",
+      "system": "auto",
+      "model": "gpt-5.4-mini",
+      "ms": 2534,
+      "calls": 4,
+      "report": {
+        "title": "Results by group",
+        "summary": {
+          "text": "Amber — 619 · Hazel — 609 · Almond — 553 · Ruby — 589",
+          "references": [
+            1,
+            5,
+            9,
+            13,
+            2,
+            6,
+            10,
+            14,
+            3,
+            7,
+            11,
+            15,
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        "sections": [
+          {
+            "text": "Amber=619. Start with the initial amount, subtract the total used to fill the containers, then add the top-up.",
+            "references": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "heading": "Amber"
+          },
+          {
+            "text": "Hazel=609. Subtract the container fill volume from the starting amount, then add the top-up.",
+            "references": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "heading": "Hazel"
+          },
+          {
+            "text": "Almond=553. Start with the initial litres, subtract the litres used to fill all containers, then add the tank top-up.",
+            "references": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "heading": "Almond"
+          },
+          {
+            "text": "Ruby=589. Add the top-up to the starting litres, then subtract the litres used to fill all containers.",
+            "references": [
+              4,
+              8,
+              12,
+              16
+            ],
+            "heading": "Ruby"
+          }
+        ]
+      },
+      "timings": [
+        {
+          "name": "Writer",
+          "startMs": 1,
+          "endMs": 2197
+        },
+        {
+          "name": "Writer",
+          "startMs": 3,
+          "endMs": 2303
+        },
+        {
+          "name": "Writer",
+          "startMs": 4,
+          "endMs": 2533
+        },
+        {
+          "name": "Writer",
+          "startMs": 5,
+          "endMs": 1590
+        }
+      ],
+      "decision": {
+        "mode": "parallel",
+        "workers": 4,
+        "reason": "Each group can be answered from its own records. The server combines the results."
+      },
+      "calculations": [
+        {
+          "formula": "1620+113-88*13",
+          "result": 589
+        },
+        {
+          "formula": "1500-36*28+127",
+          "result": 619
+        },
+        {
+          "formula": "1720-57*22+143",
+          "result": 609
+        },
+        {
+          "formula": "2100-49*35+168",
+          "result": 553
+        }
+      ],
+      "outcome": "report",
+      "issues": [],
+      "tokens": 3039,
+      "usd": 0.0057555,
+      "fields": {
+        "total": 4,
+        "correct": 4,
+        "cited": 4,
+        "missed": [],
+        "uncited": []
+      },
+      "retries": 0
+    }
+  ]
+}
